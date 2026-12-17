@@ -546,7 +546,8 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 <dialog id="imp">
  <form id="imp-form" method="dialog">
   <h3>Import your TBR</h3>
-  <p class="small mute" style="margin:0">Paste one book per line, like “Piranesi by Susanna Clarke”, or upload a file. Goodreads and StoryGraph CSV exports work too: only books on your to-read shelf are added. Books already in your library are skipped.</p>
+  <p class="small mute" style="margin:0">Snap a photo of a list, paste one book per line (like “Piranesi by Susanna Clarke”), or upload a file. Goodreads and StoryGraph CSV exports work too: only books on your to-read shelf are added. Books already in your library are skipped.</p>
+  <div id="imp-photo-box" class="hide"><label>Snap a photo of a list<input id="imp-photo" type="file" accept="image/*"></label><p class="small mute" style="margin:4px 0 0">A handwritten page, a planner spread or a bookstore receipt. Claude reads the titles and authors into the box below so you can fix anything before adding.</p><p id="imp-photo-msg" class="small" role="status" style="margin:4px 0 0"></p></div>
   <label>Upload a list (.csv or .txt)<input id="imp-file" type="file" accept=".csv,.txt,text/csv,text/plain"></label>
   <label>Or paste a list<textarea id="imp-text" rows="7" placeholder="Piranesi by Susanna Clarke&#10;Dune - Frank Herbert&#10;Beloved, Toni Morrison"></textarea></label>
   <div id="imp-prev" class="small"></div>
@@ -983,7 +984,23 @@ function impPreview(){
  $('#imp-prev').innerHTML=impList.length?`<b>${impList.length} book${impList.length>1?'s':''} ready to add</b>${skip?` · ${skip} already in your library or listed twice, skipped`:''}<ul>${impList.slice(0,40).map(b=>`<li>${esc(b.title)}${b.by?' — '+esc(b.by):''}</li>`).join('')}${impList.length>40?`<li>and ${impList.length-40} more</li>`:''}</ul>`:($('#imp-text').value.trim()?(skip?`All ${skip} books are already in your library.`:'No books found. Put one book per line.'):'');
  const go=$('#imp-go');go.disabled=!impList.length;go.textContent=impList.length?`Add ${impList.length} book${impList.length>1?'s':''} to my TBR`:'Add books';
 }
-function openImport(){$('#imp-text').value='';$('#imp-file').value='';impPreview();$('#imp').showModal()}
+let sampler=null;
+if(window.claude?.use)claude.use('sample').then(async sm=>{if(!sm)return;const l=await sm.limits().catch(()=>null);if(!l?.images)return;sampler=sm;$('#imp-photo').accept=l.images.mediaTypes.join(',');$('#imp-photo-box').classList.remove('hide')}).catch(()=>{});
+function openImport(){if(!sampler)$('#imp-photo-box').classList.add('hide');$('#imp-text').value='';$('#imp-file').value='';$('#imp-photo').value='';$('#imp-photo-msg').textContent='';impPreview();$('#imp').showModal()}
+$('#imp-photo').addEventListener('change',async()=>{
+ const f=$('#imp-photo').files[0],m=$('#imp-photo-msg'),go=$('#imp-go');if(!f||!sampler)return;
+ m.textContent='Reading your list… this can take up to a minute.';go.disabled=true;$('#imp-photo').disabled=true;
+ try{
+  const books=await sampler.json('The image is a photo of someone\'s list of books they want to read: it may be handwritten, printed, a planner page or a receipt. Read every book title on it, with its author when one is written. Fix obvious spelling slips in well-known titles, but do not invent authors that are not on the page. Skip anything that is not a book. Reply with only a JSON array like [{"title":"Piranesi","author":"Susanna Clarke"},{"title":"Dune","author":""}]. If there are no books, reply [].',{images:[f]});
+  const lines=(Array.isArray(books)?books:[]).map(b=>({t:String(b?.title||'').replace(/\s+/g,' ').trim(),a:String(b?.author||'').replace(/\s+/g,' ').trim()})).filter(b=>b.t).map(b=>b.a?b.t+' by '+b.a:b.t);
+  if(!lines.length){m.textContent='No book titles found in that photo. Try a closer, brighter shot.'}
+  else{const ta=$('#imp-text');ta.value=(ta.value.trim()?ta.value.trim()+'\n':'')+lines.join('\n');impPreview();m.textContent=`Found ${lines.length} book${lines.length>1?'s':''}. Check the list below, fix anything, then add.`}
+ }catch(e){
+  const c=e?.code;
+  if(c==='not_granted'||c==='sampling_disabled'||c==='not_declared'||c==='capability_disabled'||c==='capability_removed'||c==='images_unavailable'){sampler=null;$('#imp-photo').closest('label').classList.add('hide')}
+  m.textContent=c==='rate_limited'?'Claude is busy right now. Try again in a little while.':c==='image_rejected'?'That image could not be read. Try a JPEG or PNG photo.':c==='not_granted'?'Photo reading needs your OK to use Claude. You can still paste or upload a list.':c==='invalid_json'||c==='empty_completion'?'Claude could not make out a list. Try a clearer photo.':c==='session_expired'?'Please sign in to Claude again, then retry.':'Something went wrong reading the photo. Try again.';
+ }finally{$('#imp-photo').disabled=false;$('#imp-photo').value='';impPreview()}
+});
 $('#imp-text').addEventListener('input',impPreview);
 $('#imp-file').addEventListener('change',async()=>{const f=$('#imp-file').files[0];if(!f)return;try{$('#imp-text').value=await f.text();impPreview()}catch{$('#imp-prev').textContent='That file could not be read.'}});
 $('#imp-cancel').onclick=()=>$('#imp').close();
