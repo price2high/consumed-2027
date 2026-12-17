@@ -227,12 +227,11 @@ h2.room{font:700 clamp(34px,5vw,52px)/1.05 "Chakra Petch",sans-serif;text-shadow
 .memo .btn{margin-top:10px}
 .queue{background:#22113d;border:1px solid #4a2a7a;border-radius:10px;padding:12px}
 .queue h3{font:700 15px "Chakra Petch",sans-serif;color:var(--lil);letter-spacing:.1em;margin-bottom:8px}
-.qrow{display:flex;gap:6px;align-items:center;margin-top:6px}
-.fold{all:unset;cursor:pointer;flex:1;background:var(--paper);color:#1a1026;font-size:13px;padding:8px 10px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
-.fold:focus-visible{outline:2px solid var(--cyan)}
-.qrow .btn{min-height:36px;padding:4px 10px;font-size:13px}
-.qrow a.btn{display:inline-flex;align-items:center;text-decoration:none;box-sizing:border-box}
-#bundle{max-height:440px;overflow:auto}
+#bundle{--ph:158px;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:16px 8px;max-height:660px;overflow:auto;padding:6px 0 6px 2px}
+#bundle>p{grid-column:1/-1}
+.qi{display:flex;flex-direction:column;align-items:center;gap:10px}
+.qi .acts{display:flex;gap:4px;justify-content:center}
+.qi .btn{display:inline-flex;align-items:center;min-height:36px;padding:4px 7px;font-size:13px;text-decoration:none;box-sizing:border-box;white-space:nowrap}
 .walk{height:30px;background:linear-gradient(90deg,#ff3ea522,#a855f733,#38e8ff22);border-top:1px solid #a855f766}
 
 /* theater */
@@ -855,7 +854,7 @@ function rNews(){
  $('#ticker').textContent=readAll.length?readAll.slice(0,8).map(i=>'◆ '+i.title.toUpperCase()+(i.by?' — '+i.by.toUpperCase():'')).join('     '):'◆ STAY CURIOUS     ◆ LOG YOUR FIRST ARTICLE OF 2027     ◆ NEWS · MAGS · MEMOS';
  $('#rack').innerHTML=read.length?read.map(paper).join(''):`<div class="empty-rack">${s?'No article matches that search.':'The racks are empty. Log the first article you read in 2027.'}</div>`;
  $('#notes').innerHTML=ns.length?ns.slice(0,12).map(i=>`<li><button data-open="${esc(i.id)}">${esc(i.title)}</button></li>`).join(''):'<li class="mute" style="font-size:14px">No memos yet.</li>';
- $('#bundle').innerHTML=saved.length?saved.map(i=>`<div class="qrow">${photoSrc(i)?`<img class="thumb" src="${esc(photoSrc(i))}" alt="" loading="lazy">`:''}<button class="fold" data-open="${esc(i.id)}">${esc(i.title)}${i.by?' · '+esc(i.by):''}</button>${/^https?:\/\//i.test(i.url||'')?`<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(i.title)} in a new tab">Open ↗</a>`:''}<button class="btn" data-readnow="${esc(i.id)}" aria-label="Mark ${esc(i.title)} as read">Read ✓</button></div>`).join(''):'<p class="mute" style="margin:0;font-size:14px">Queue is empty. Import your Substack saves, or add an article as Saved for later.</p>';
+ $('#bundle').innerHTML=saved.length?saved.map(i=>`<div class="qi">${paper(i)}<div class="acts">${/^https?:\/\//i.test(i.url||'')?`<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(i.title)} in a new tab">Open ↗</a>`:''}<button class="btn" data-readnow="${esc(i.id)}" aria-label="Mark ${esc(i.title)} as read">Read ✓</button></div></div>`).join(''):'<p class="mute" style="margin:0;font-size:14px">Queue is empty. Import your Substack saves, or add an article as Saved for later.</p>';
 }
 
 function poster(i,big){
@@ -918,7 +917,7 @@ $('#f-pic').addEventListener('change',()=>editorPic($('#f-pic').files[0]));
 $('#f-pic-x').onclick=()=>{edPic=null;drawPic()};
 $('#ed').addEventListener('paste',e=>{const f=imgFile(e.clipboardData);if(f&&edKind==='article'){e.preventDefault();editorPic(f)}});
 $('#ed').addEventListener('close',()=>{edRun++;$('#ed-save').disabled=false});
-const coverAt=e=>e.target.closest?.('#rack .paper,#bundle .fold');
+const coverAt=e=>e.target.closest?.('#rack .paper,#bundle .paper');
 document.addEventListener('dragover',e=>{const c=coverAt(e);$$('.paper.drop').forEach(x=>x!==c&&x.classList.remove('drop'));if(c){e.preventDefault();c.classList.add('drop')}});
 document.addEventListener('dragleave',e=>{const c=coverAt(e);if(c&&!c.contains(e.relatedTarget))c.classList.remove('drop')});
 document.addEventListener('drop',e=>{const c=coverAt(e);if(!c)return;e.preventDefault();c.classList.remove('drop');const f=imgFile(e.dataTransfer);if(f)coverPic(c.dataset.open,f);else toast('Drop an image file onto the cover.')});
