@@ -4,347 +4,386 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Consumed 2027</title>
-<meta name="claude:search" content="A personal media diary for the year: log books, articles, films and YouTube videos, rate them and write reviews and notes. Each kind lives in its own illustrated room: books stand on a wooden bookshelf, articles hang on a pink New York street newsstand with a striped awning, and films and videos play in a rose-curtained movie theater with a lit marquee. Soft blush, lilac and rose-gold colors throughout, with hearts for ratings. A weekly wall of planner photos keeps a paper planner in step with the log.">
+<meta name="claude:search" content="A personal media diary for the year, styled as a purple neon cyberpunk city at night. Log books, articles, films and YouTube videos, rate them with hearts and write reviews and notes. Books glow on lit shelves in The Stacks, articles hang in a neon newsstand with a scrolling ticker, and films play in a theater whose curtains open. It has a quick-log command bar, levels, badges, random next-pick spinners and a weekly wall of planner photos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Dancing+Script:wght@700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Limelight&family=Oswald:wght@400;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Chakra+Petch:wght@500;600;700&family=Monoton&family=Oswald:wght@500;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fdeef3;--ink:#4b2140;--mute:#93667f;--panel:#fffafc;--line:#f2c9d8;--rose:#e2588c;--pink:#f7a8c4;--lilac:#cdb4ec;--gold:#c99a5b;--cream:#fff6ea;--kiosk:#e87aa0;--kiosk2:#c4507a;--paper:#fffaf2}
+:root{color-scheme:dark;--bg:#0c0714;--bg2:#140b22;--panel:#1a1030;--line:#3a2560;--ink:#f1eaff;--mute:#ad9bd0;--vio:#a855f7;--vio2:#7c3aed;--lil:#d8b4fe;--mag:#ff3ea5;--cyan:#38e8ff;--paper:#f4effa}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{scroll-padding-top:72px}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Quicksand,"Work Sans",system-ui,sans-serif;font-weight:500;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
-a{color:var(--rose)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+a{color:var(--lil)}
 h1,h2,h3{line-height:1.05;margin:0}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin-inline:auto}
-.btn{min-height:44px;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;color:var(--ink)}
-.btn:hover{border-color:var(--rose)}
-.btn.y{background:var(--rose);color:#fff;border-color:var(--rose);box-shadow:0 4px 12px #e2588c40}
-.btn.ghost{background:transparent}
-.btn.danger{color:#c0304f;background:transparent;border-color:#f0bfcb}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1f1338;font-weight:600;color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.btn:hover{border-color:var(--vio);box-shadow:0 0 0 1px var(--vio),0 0 18px #a855f755}
+.btn.y{background:linear-gradient(135deg,var(--vio2),var(--mag));border-color:transparent;color:#fff;box-shadow:0 0 20px #a855f766}
+.btn.sm{min-height:36px;padding:6px 10px;font-size:14px}
+.btn.danger{color:#ff8fb8;background:transparent;border-color:#5a2550}
 .hide{display:none!important}
 .mute{color:var(--mute)}
 .small{font-size:14px}
+.hud{font-family:"Chakra Petch",sans-serif;letter-spacing:.02em}
+.enter{animation:in .45s ease-out}
+@keyframes in{from{transform:translateY(14px)}to{transform:none}}
 
 /* top bar */
-#top{position:sticky;top:0;z-index:20;background:#fff8fbee;backdrop-filter:blur(6px);border-bottom:1.5px solid var(--line)}
-#top .wrap{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;padding:8px max(5vw,16px)}
-#brand{font:700 36px/1 "Dancing Script",cursive;color:var(--rose);text-decoration:none;margin-right:auto}
+#top{position:sticky;top:0;z-index:20;background:#0c0714e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+#top .wrap{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+#brand{font:28px/1 Monoton,sans-serif;color:var(--lil);text-decoration:none;margin-right:auto;text-shadow:0 0 12px #a855f7aa,0 0 2px #fff}
 #nav{display:flex;gap:4px;flex-wrap:wrap}
-#nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700;min-height:44px;display:flex;align-items:center}
-#nav a[aria-current=page]{background:#fde0ea;color:var(--rose)}
-#status{font-size:13px;padding:6px max(5vw,16px);background:#ffe9f0;color:var(--ink)}
+#nav a{color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:10px;font:600 15px "Chakra Petch",sans-serif;min-height:44px;display:flex;align-items:center}
+#nav a[aria-current=page]{background:#2a1650;color:var(--lil);box-shadow:inset 0 -2px var(--vio)}
+#kbtn{font:600 13px "Chakra Petch",sans-serif}
+#status{font-size:13px;padding:6px max(5vw,16px);background:#2a1144;color:var(--lil)}
 
 /* street */
-#street{background:linear-gradient(#f6b6cc,#ffe2cf);padding:0}
-#street svg{display:block;width:100%;height:auto;max-height:62vh}
+#street{position:relative;background:#07040d;overflow:hidden}
+#street svg{display:block;width:100%;height:auto;max-height:64vh}
+#rain{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 9px,#d8b4fe1c 9px 10px,transparent 10px 46px);background-size:240px 240px;animation:rain 1s linear infinite;opacity:.8}
+@keyframes rain{to{background-position:-60px 240px}}
+#car{animation:fly 14s linear infinite}
+#car2{animation:fly2 21s linear infinite 4s}
+@keyframes fly{from{transform:translate(-200px,150px)}to{transform:translate(1400px,110px)}}
+@keyframes fly2{from{transform:translate(1400px,70px)}to{transform:translate(-200px,95px)}}
+.flk{animation:flk 6s infinite}
+@keyframes flk{0%,92%,96%,100%{opacity:1}94%{opacity:.35}98%{opacity:.6}}
 #street a{cursor:pointer}
-.sv-l{font:700 15px Quicksand,sans-serif;fill:#4b2140;letter-spacing:.02em}
-.sv-c{font:600 13px Quicksand,sans-serif;fill:#93667f}
-#home-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px}
-@media(max-width:860px){#home-grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 10px 30px #e2588c14}
-#today-date{font:italic 700 clamp(32px,5vw,48px)/1.05 "Playfair Display",serif}
-#quick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-#streak{font-size:15px;color:var(--mute)}
-#streak b{color:var(--rose);font-size:22px}
+#street a .hov{opacity:0;transition:opacity .2s}
+#street a:hover .hov,#street a:focus .hov{opacity:1}
+.sv-l{font:700 15px "Chakra Petch",sans-serif;fill:#f1eaff;letter-spacing:.08em}
+.sv-c{font:500 13px Outfit,sans-serif;fill:#cbb8ee}
+
+/* home hud */
+#home-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}
+@media(max-width:900px){#home-grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:linear-gradient(160deg,#1d1236,#140b26);border:1px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:18px;padding:1px;background:linear-gradient(135deg,#a855f7aa,transparent 35%,transparent 70%,#ff3ea566);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+#today-sub{font:600 14px "Chakra Petch",sans-serif;color:var(--cyan);letter-spacing:.06em}
+#today-date{font:700 clamp(32px,5vw,48px)/1.05 "Chakra Petch",sans-serif;margin:4px 0 10px}
+#lvl{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font:600 15px "Chakra Petch",sans-serif}
+#lvl b{font-size:22px;color:var(--lil)}
+.xp{flex:1 1 180px;height:10px;border-radius:6px;background:#2a1a48;overflow:hidden}
+.xp i{display:block;height:100%;background:linear-gradient(90deg,var(--vio2),var(--mag));box-shadow:0 0 12px var(--mag)}
+#streak{margin-top:8px;color:var(--mute)}
+#streak b{color:var(--mag);font:700 22px "Chakra Petch",sans-serif}
+.cmd{margin:18px 0 6px;display:flex;gap:8px;align-items:center;background:#0d0719;border:1px solid var(--line);border-radius:12px;padding:4px 4px 4px 12px}
+.cmd:focus-within{border-color:var(--vio);box-shadow:0 0 0 1px var(--vio),0 0 24px #a855f744}
+.cmd span{font:700 16px "Chakra Petch",sans-serif;color:var(--mag)}
+.cmd input{flex:1;background:transparent;border:0;outline:0;min-height:44px;font-size:16px}
+.cmd-hint{font-size:14px;color:var(--mute);min-height:22px}
+.cmd-hint b{color:var(--lil);font-weight:600}
+#quick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}
+.card h3{font:700 18px "Chakra Petch",sans-serif;letter-spacing:.03em}
 .feed{list-style:none;padding:0;margin:8px 0 0}
-.feed li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1.5px dashed var(--line)}
-.feed button{all:unset;cursor:pointer;font-weight:700}
-.feed button:focus-visible{outline:3px solid var(--rose)}
-.tag{font-size:13px;padding:2px 10px;border-radius:99px;background:#efe3fb;color:#6b4a8f;white-space:nowrap;font-weight:700}
-.stars{color:var(--rose);letter-spacing:1px;white-space:nowrap}
-.card h3{font:italic 700 22px "Playfair Display",serif}
-#year{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
-#year div b{display:block;font:italic 900 clamp(44px,6vw,64px)/1 "Playfair Display",serif;color:var(--rose)}
+.feed li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid #2a1a48}
+.feed button{all:unset;cursor:pointer;font-weight:600}
+.feed button:hover{color:var(--lil)}
+.feed button:focus-visible{outline:2px solid var(--cyan)}
+.tag{font:600 12px "Chakra Petch",sans-serif;padding:2px 8px;border-radius:6px;background:#2a1650;color:var(--lil);white-space:nowrap;text-transform:uppercase;letter-spacing:.06em}
+.stars{color:var(--mag);letter-spacing:1px;white-space:nowrap}
+#year{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:10px 0 4px}
+#year div b{display:block;font:700 clamp(40px,6vw,58px)/1 "Chakra Petch",sans-serif;background:linear-gradient(180deg,#fff,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent}
 #year div span{color:var(--mute);font-size:15px}
-#techo-due{margin-top:18px;padding:16px;border-radius:18px;background:#fff0f5;border:1.5px dashed var(--pink)}
-h2.room{font:italic 700 clamp(34px,5vw,54px)/1.05 "Playfair Display",serif}
-.roomhead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:22px}
+#badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:12px}
+.bdg{text-align:center;font-size:12px;color:var(--mute);line-height:1.2}
+.bdg i{display:grid;place-items:center;width:56px;height:62px;margin:0 auto 6px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#24163e;color:#5f4a86;font:700 17px "Chakra Petch",sans-serif;font-style:normal}
+.bdg.on i{background:linear-gradient(160deg,var(--vio),var(--mag));color:#fff}
+.bdg.on{color:var(--ink)}
+#techo-due{margin-top:18px;padding:16px;border-radius:14px;background:#22113d;border:1px dashed #7c3aed}
+h2.room{font:700 clamp(34px,5vw,52px)/1.05 "Chakra Petch",sans-serif;text-shadow:0 0 22px #a855f788}
+.roomhead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:20px}
 .roomhead p{margin:6px 0 0;color:var(--mute)}
-.tools{display:flex;gap:8px;flex-wrap:wrap}
-.search{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;width:220px;font-size:16px;color:var(--ink)}
-.search::placeholder{color:#b88ca3}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:#0d0719;width:220px;font-size:16px}
+.seg{display:inline-flex;background:#0d0719;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;min-height:38px;padding:6px 12px;border-radius:8px;font:600 14px "Chakra Petch",sans-serif;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#2a1650;color:var(--lil);box-shadow:inset 0 -2px var(--vio)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chips button{border:1px solid var(--line);background:#140b22;border-radius:99px;padding:6px 14px;min-height:36px;font-size:14px}
+.chips button[aria-pressed=true]{border-color:var(--mag);color:#fff;box-shadow:0 0 12px #ff3ea566}
 
 /* library */
-#library{background:radial-gradient(circle at 14px 14px,#f6bfd1 2.5px,transparent 3.5px) 0 0/30px 30px,radial-gradient(circle at 29px 29px,#e9d5f5 2px,transparent 3px) 0 0/30px 30px,#fbe6ee}
-.lib{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px}
-@media(max-width:900px){.lib{grid-template-columns:minmax(0,1fr)}}
-.case{background:linear-gradient(90deg,#ecd3c8,#fff7f1 3%,#fbeee6 50%,#fff7f1 97%,#ecd3c8);padding:18px 18px 0;border-radius:18px 18px 0 0;box-shadow:0 24px 50px #c4507a30;border:2px solid #e8c3a8}
-.crown{height:28px;margin:-18px -20px 14px;background:linear-gradient(#fffaf5,#efd6ca);border-radius:16px 16px 4px 4px;border-bottom:3px solid #d9aa8c}
-.plate{display:inline-block;font:italic 700 14px/1 "Playfair Display",serif;color:#5a2a3c;background:linear-gradient(#f9d9cc,#e3a995);padding:7px 14px;border-radius:99px;margin:4px 0 8px;box-shadow:inset 0 1px #fff8,0 2px 4px #c4507a30}
-.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;row-gap:18px;padding:0 10px 18px;margin:0 -8px 14px;background:repeating-linear-gradient(180deg,#f7d6e1 0 170px,#fffaf6 170px 172px,#efd6ca 172px 184px,#d9b2a3 184px 188px),#f7d6e1;box-shadow:inset 0 12px 20px #c4507a26;border-radius:6px 6px 0 0}
+#library{background:radial-gradient(ellipse at 20% 0,#2b1150 0,#130a24 55%,#0c0714 100%)}
+.lib{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px}
+@media(max-width:920px){.lib{grid-template-columns:minmax(0,1fr)}}
+.case{background:#120a20;border:1px solid #3a2560;border-radius:14px;padding:16px 16px 0;box-shadow:0 0 0 1px #0006,0 30px 70px #000a,inset 0 0 60px #7c3aed22}
+.plate{display:inline-flex;gap:8px;align-items:center;font:600 13px "Chakra Petch",sans-serif;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin:6px 0 8px}
+.plate::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;row-gap:16px;padding:0 10px 16px;margin:0 -6px 12px;background:repeating-linear-gradient(180deg,#0e0819 0 170px,#2c1b4a 170px 180px,#e9d5ff 180px 181px,#a855f7 181px 183px,#a855f733 183px 186px),#0e0819}
 .slot{height:170px;display:flex;align-items:flex-end}
-.spine{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0 8px;margin-right:2px;border-radius:4px 4px 2px 2px;transition:transform .15s;position:relative;overflow:hidden;
- background-image:linear-gradient(90deg,#0002,#fff5 18%,#fff0 45%,#0001 92%,#0003)}
-.spine::before,.spine::after{content:"";position:absolute;left:0;right:0;height:3px;border-top:1px solid #c99a5bcc;border-bottom:1px solid #c99a5bcc}
-.spine::before{top:14px}.spine::after{bottom:22px}
-.spine:hover,.spine:focus-visible{transform:translateY(-10px)}
-.spine:focus-visible{outline:3px solid var(--rose)}
-.spine .t{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;line-height:1.1;max-height:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-top:4px}
+.spine{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0 8px;margin-right:3px;border-radius:3px 3px 1px 1px;transition:transform .2s cubic-bezier(.3,1.6,.6,1);position:relative;overflow:hidden;background-image:linear-gradient(90deg,#0007,#fff3 16%,#0000 45%,#0005 92%,#0008)}
+.spine::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:currentColor;opacity:.5}
+.spine::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:2px;background:currentColor;opacity:.5}
+.spine:hover,.spine:focus-visible{transform:translateY(-12px)}
+.spine.pull{transform:translateY(-40px) rotate(-6deg)}
+.spine:focus-visible{outline:2px solid var(--cyan)}
+.spine .t{writing-mode:vertical-rl;transform:rotate(180deg);font:600 13px/1.1 "Chakra Petch",sans-serif;max-height:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-top:6px}
 .spine .a{font-size:9.5px;opacity:.85;writing-mode:vertical-rl;transform:rotate(180deg);max-height:40px;overflow:hidden;white-space:nowrap}
-.spine .r{font-size:9px;color:#c4507a}
-.bookend{width:20px;height:110px;background:linear-gradient(90deg,#e3a995,#f9d9cc 45%,#d79580);border-radius:3px 12px 0 0;margin-left:8px}
-.empty-shelf{color:#93667f;font-family:"Playfair Display",serif;font-style:italic;align-self:center;padding:0 16px;height:170px;display:flex;align-items:center}
-.desk{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 14px 30px #c4507a20}
-.desk h3,.tbr h3{font:italic 700 20px "Playfair Display",serif;margin-bottom:12px}
-.lamp{display:block;width:90px;margin:-4px auto 6px}
-.reading{display:grid;gap:10px}
-.rb{all:unset;cursor:pointer;display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;background:#fdeef3;border-radius:14px;padding:10px}
-.rb:focus-visible{outline:3px solid var(--rose)}
-.rb .c{height:64px;border-radius:2px 6px 6px 2px;box-shadow:inset 4px 0 #0002,2px 2px 6px #c4507a40}
-.rb b{display:block;font-family:"Playfair Display",serif;font-size:16px;line-height:1.25}
-.prog{height:7px;background:#f6d3df;border-radius:4px;margin-top:6px;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--rose)}
-.tbr{margin-top:22px}
-.stack{display:flex;flex-direction:column-reverse;align-items:center;gap:0;padding-bottom:10px;border-bottom:10px solid #efd6ca;border-radius:0 0 6px 6px}
-.lying{all:unset;cursor:pointer;height:28px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 0 -3px #0002,inset 0 2px #fff6;max-width:100%}
-.lying:focus-visible{outline:3px solid var(--rose)}
+.spine .r{font-size:9px}
+.endcap{width:6px;height:150px;border-radius:3px;background:linear-gradient(var(--cyan),var(--vio));box-shadow:0 0 12px var(--vio);margin-left:10px}
+.empty-shelf{color:var(--mute);align-self:center;padding:0 16px;height:170px;display:flex;align-items:center}
+.side h3{font:700 17px "Chakra Petch",sans-serif;margin-bottom:12px;letter-spacing:.04em}
+.desk{background:linear-gradient(160deg,#1d1236,#140b26);border:1px solid var(--line);border-radius:16px;padding:16px}
+.reading{display:grid;gap:12px}
+.rb{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;background:#0d0719;border:1px solid #2a1a48;border-radius:12px;padding:10px}
+.ring{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 13px "Chakra Petch",sans-serif;background:conic-gradient(var(--mag) calc(var(--p)*1%),#2a1a48 0);position:relative}
+.ring::after{content:"";position:absolute;inset:5px;border-radius:50%;background:#0d0719}
+.ring span{position:relative;z-index:1}
+.rb .tl{all:unset;cursor:pointer;font-weight:700;line-height:1.25;display:block}
+.rb .tl:hover{color:var(--lil)}
+.rb .tl:focus-visible{outline:2px solid var(--cyan)}
+.rb .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.tbr{margin-top:20px}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;padding-bottom:8px;border-bottom:3px solid var(--vio);box-shadow:0 6px 14px -6px var(--vio)}
+.lying{all:unset;cursor:pointer;height:28px;border-radius:3px;display:flex;align-items:center;justify-content:center;font:600 12px "Chakra Petch",sans-serif;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 0 -3px #0005,inset 0 2px #fff3;max-width:100%;transition:transform .15s}
+.lying:hover{transform:translateX(6px)}
+.lying:focus-visible{outline:2px solid var(--cyan)}
+.spin{margin-top:14px;background:#0d0719;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+.spin output{display:block;font:700 18px "Chakra Petch",sans-serif;min-height:28px;margin-bottom:8px;color:var(--lil);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spin output.won{color:#fff;text-shadow:0 0 14px var(--mag)}
 
 /* newsstand */
-#newsstand{background:linear-gradient(#fde3ec 0,#fbd3e0 70%,#eadde3 70%,#ddd0d7 100%)}
+#newsstand{background:linear-gradient(#0c0714 0,#1a0c2e 72%,#120a20 72%,#0c0714 100%)}
 .kiosk{max-width:1180px;margin:0 auto;position:relative}
-.k-roof{height:30px;margin:0 -16px;border-radius:10px 10px 0 0;background:radial-gradient(circle at 22px 100%,transparent 0 8px,#0000 8px),repeating-linear-gradient(90deg,#fff 0 22px,#f7a8c4 22px 44px);box-shadow:0 6px 0 #c4507a}
-.k-sign{background:var(--kiosk);display:flex;flex-wrap:wrap;justify-content:space-around;gap:4px 18px;padding:12px 18px;border:3px solid var(--kiosk2);border-top:0;font:700 clamp(22px,4.4vw,44px)/1 Oswald,sans-serif;color:#fff6ea;letter-spacing:.06em;text-shadow:0 2px 0 #c4507a}
-.k-sign span:nth-child(2){color:#ffe3a3}
-.k-body{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:12px;background:var(--kiosk);padding:12px;border:3px solid var(--kiosk2);border-top:0}
-@media(max-width:860px){.k-body{grid-template-columns:minmax(0,1fr)}}
-.window{background:radial-gradient(ellipse at 50% -10%,#fffaf0 0,#fbe3ea 40%,#f3c2d4 90%);border:6px solid var(--kiosk2);border-radius:8px;padding:12px 12px 0;box-shadow:inset 0 0 30px #c4507a40}
-.rack{display:flex;flex-wrap:wrap;gap:16px 10px;align-items:flex-start;background:repeating-linear-gradient(180deg,transparent 0 160px,#f3dcae 160px 163px,#c99a5b 163px 166px,transparent 166px 184px);padding-bottom:18px;min-height:184px}
-.paper{all:unset;box-sizing:border-box;cursor:pointer;width:118px;height:160px;padding:7px;overflow:hidden;transform:rotate(var(--r,0deg));box-shadow:2px 4px 10px #c4507a50;transition:transform .15s;display:flex;flex-direction:column;gap:4px;color:#3b1a30;background:var(--paper)}
-.paper:hover,.paper:focus-visible{transform:rotate(0) translateY(-6px) scale(1.04);z-index:2}
-.paper:focus-visible{outline:3px solid var(--rose)}
-.paper .m{font:900 15px/1 "Playfair Display",serif;text-align:center;border-bottom:2px solid #3b1a30;padding-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-roof{height:14px;border-radius:6px;margin:0 -14px;background:#2a1650;box-shadow:0 2px 0 var(--mag),0 6px 22px #ff3ea588}
+.k-sign{background:#1a0f30;display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:6px 18px;padding:14px 18px;border:1px solid #4a2a7a;border-top:0;font:clamp(26px,4.6vw,46px)/1 Monoton,sans-serif;color:#ffd1ea;text-shadow:0 0 6px #ff3ea5,0 0 18px #ff3ea5}
+.k-sign span:nth-child(2){color:#e9d5ff;text-shadow:0 0 6px #a855f7,0 0 18px #a855f7}
+.ticker{overflow:hidden;white-space:nowrap;background:#05030a;border:1px solid #4a2a7a;border-top:0;font:600 15px "Chakra Petch",sans-serif;color:var(--cyan);padding:6px 0;letter-spacing:.06em}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 32s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+.k-body{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;background:#1a0f30;padding:12px;border:1px solid #4a2a7a;border-top:0}
+@media(max-width:880px){.k-body{grid-template-columns:minmax(0,1fr)}}
+.window{background:radial-gradient(ellipse at 50% -20%,#5b2a9a 0,#2a1650 40%,#140b26 90%);border:1px solid #6d3fb0;border-radius:8px;padding:12px 12px 0;box-shadow:inset 0 0 40px #a855f733}
+.rack{display:flex;flex-wrap:wrap;gap:16px 12px;align-items:flex-start;background:repeating-linear-gradient(180deg,transparent 0 160px,#e9d5ff 160px 161px,#a855f7 161px 163px,#a855f740 163px 166px,transparent 166px 176px);padding-bottom:18px;min-height:176px}
+.paper{all:unset;box-sizing:border-box;cursor:pointer;width:118px;height:160px;padding:7px;overflow:hidden;box-shadow:0 6px 16px #000a;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;gap:4px;color:#1a1026;background:var(--paper)}
+.paper:hover{box-shadow:0 0 0 1px var(--lil),0 10px 26px #a855f766;z-index:2}
+.paper:focus-visible{outline:2px solid var(--cyan);z-index:2}
+.paper .m{font:900 15px/1 "Playfair Display",serif;text-align:center;border-bottom:2px solid #1a1026;padding-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .paper .h{font:700 13px/1.1 Oswald,sans-serif;text-transform:uppercase}
-.paper .cols{flex:1;background:repeating-linear-gradient(180deg,#0000 0 5px,#c4507a26 5px 6px);opacity:.9}
-.paper .s{font-size:10px;color:var(--rose)}
+.paper .cols{flex:1;background:repeating-linear-gradient(180deg,#0000 0 5px,#7c3aed22 5px 6px)}
+.paper .s{font-size:10px;color:#c0267a}
 .paper.mag{color:#fff;justify-content:space-between}
 .paper.mag .m{font:700 19px/1 Oswald,sans-serif;border:0;letter-spacing:.02em;text-align:left;white-space:normal;max-height:40px}
 .paper.mag .h{font-size:14px}
-.paper.tab .m{background:var(--rose);color:#fff;border:0;font-family:Oswald,sans-serif;font-weight:700;padding:4px}
+.paper.mag .s{color:#fff}
+.paper.tab .m{background:var(--vio2);color:#fff;border:0;font-family:Oswald,sans-serif;font-weight:700;padding:4px}
 .paper.tab .h{font-size:17px;line-height:1}
-.empty-rack{font:italic 700 19px "Playfair Display",serif;color:#7a3a62;padding:20px;align-self:center}
+.empty-rack{font:600 17px "Chakra Petch",sans-serif;color:var(--lil);padding:20px;align-self:center}
 .counter{display:flex;flex-direction:column;gap:12px}
-.pad{background:linear-gradient(#f7a8c4 0 34px,#fff3f7 34px);color:#4b2140;border-radius:10px;padding:0 0 12px;box-shadow:3px 4px 12px #c4507a40;transform:rotate(-1deg)}
-.pad h3{font:700 24px Caveat,cursive;padding:4px 14px;height:34px;color:#fff}
-.pad ul{list-style:none;margin:0;padding:6px 14px 0;background:repeating-linear-gradient(180deg,#0000 0 27px,#cdb4ecaa 27px 28px)}
-.pad li button{all:unset;cursor:pointer;display:block;font:600 20px/28px Caveat,cursive;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.pad li button:focus-visible{outline:2px solid var(--rose)}
-.pad .btn{margin:10px 14px 0;background:var(--rose);color:#fff;border:0}
-.bundle{background:var(--kiosk2);border-radius:12px;padding:12px}
-.bundle h3{font:italic 700 18px "Playfair Display",serif;color:#fff;margin-bottom:8px}
-.fold{all:unset;cursor:pointer;display:block;background:var(--paper);color:#3b1a30;font-size:13px;font-weight:600;padding:6px 10px;margin-top:-2px;border-bottom:1px solid #f2c9d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 2px #0002;max-width:100%;box-sizing:border-box}
-.fold:focus-visible{outline:3px solid #fff}
-.twine{height:0;border-top:3px dashed #ffd1df;margin:6px 0}
-.k-base{height:22px;background:var(--kiosk2);margin:0 -6px;border-radius:0 0 8px 8px}
-.walk{height:34px;background:repeating-linear-gradient(90deg,#e6d6dd 0 118px,#d4c1ca 118px 121px);border-top:4px solid #f2e4ea}
+.memo{background:#05030a;border:1px solid #38e8ff55;border-radius:10px;padding:12px;font-family:"Chakra Petch",sans-serif;box-shadow:inset 0 0 30px #38e8ff11}
+.memo h3{font:700 15px "Chakra Petch",sans-serif;color:var(--cyan);letter-spacing:.1em;margin-bottom:8px}
+.memo ul{list-style:none;margin:0;padding:0}
+.memo li button{all:unset;cursor:pointer;display:block;font-size:15px;line-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;color:#c9fbff}
+.memo li button::before{content:"> ";color:var(--mag)}
+.memo li button:hover{color:#fff}
+.memo li button:focus-visible{outline:2px solid var(--cyan)}
+.memo .btn{margin-top:10px}
+.queue{background:#22113d;border:1px solid #4a2a7a;border-radius:10px;padding:12px}
+.queue h3{font:700 15px "Chakra Petch",sans-serif;color:var(--lil);letter-spacing:.1em;margin-bottom:8px}
+.qrow{display:flex;gap:6px;align-items:center;margin-top:6px}
+.fold{all:unset;cursor:pointer;flex:1;background:var(--paper);color:#1a1026;font-size:13px;padding:8px 10px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.fold:focus-visible{outline:2px solid var(--cyan)}
+.qrow .btn{min-height:36px;padding:4px 10px;font-size:13px}
+.walk{height:30px;background:linear-gradient(90deg,#ff3ea522,#a855f733,#38e8ff22);border-top:1px solid #a855f766}
 
 /* theater */
-#theater{background:#401a33;color:#fde7ef}
-#theater .mute,#theater .empty{color:#e0aac4}
-#theater h2.room{font-family:Limelight,serif;font-style:normal;font-weight:400;color:#ffd9e6}
-.marquee{position:relative;background:#5a2346;border-radius:18px;padding:22px;max-width:900px;margin:0 auto 26px;box-shadow:0 0 60px #ff9cc040}
-.bulbs{position:absolute;inset:6px;pointer-events:none;background:
- radial-gradient(circle,#fff6fa 0 3px,#f7a8c4 4px,transparent 5px) 0 0/22px 12px repeat-x,
- radial-gradient(circle,#fff6fa 0 3px,#f7a8c4 4px,transparent 5px) 0 100%/22px 12px repeat-x;}
-.mboard{background:#fff6ea;color:#4b2140;text-align:center;padding:14px 10px;border:4px solid #c99a5b;border-radius:6px;font:700 clamp(18px,3.4vw,32px)/1.25 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em}
-.mboard small{display:block;font-size:.55em;letter-spacing:.2em;color:var(--rose)}
-.mname{font:clamp(30px,6vw,54px)/1 Limelight,serif;color:#ffd9e6;text-align:center;margin-bottom:12px;text-shadow:0 0 18px #ff8fb866}
-.stage{position:relative;max-width:1000px;margin:0 auto;padding:46px clamp(50px,13%,140px) 0;background:#2a0f22;border-radius:12px 12px 0 0;overflow:hidden}
-.stage::before,.stage::after{content:"";position:absolute;top:0;bottom:0;width:clamp(44px,12%,130px);background:repeating-linear-gradient(90deg,#b83b6b 0,#f28db0 12px,#c44a78 26px);box-shadow:inset 0 -20px 30px #0004}
+#theater{background:radial-gradient(ellipse at 50% 0,#2b0f45,#0c0714 70%)}
+.marquee{position:relative;background:#140b26;border:1px solid #6d3fb0;border-radius:14px;padding:22px;max-width:900px;margin:0 auto 26px;box-shadow:0 0 40px #a855f744,inset 0 0 30px #a855f722}
+.bulbs{position:absolute;inset:6px;pointer-events:none;background:radial-gradient(circle,#fff 0 2px,#ff3ea5 3px,transparent 4.5px) 0 0/20px 10px repeat-x,radial-gradient(circle,#fff 0 2px,#a855f7 3px,transparent 4.5px) 10px 100%/20px 10px repeat-x;animation:chase 1.2s steps(2) infinite}
+@keyframes chase{to{background-position:20px 0,-10px 100%}}
+.mname{font:clamp(30px,6vw,54px)/1 Monoton,sans-serif;color:#f5e8ff;text-align:center;margin-bottom:12px;text-shadow:0 0 6px #a855f7,0 0 22px #a855f7}
+.mboard{background:#05030a;color:var(--cyan);text-align:center;padding:12px 10px;border:1px solid #38e8ff55;border-radius:6px;font:700 clamp(18px,3.4vw,30px)/1.25 "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.06em;text-shadow:0 0 10px #38e8ff99}
+.mboard small{display:block;font-size:.5em;letter-spacing:.2em;color:var(--mag);text-shadow:none}
+.stage{position:relative;max-width:1000px;margin:0 auto;padding:46px clamp(50px,13%,140px) 0;background:#07040d;border-radius:12px 12px 0 0;overflow:hidden}
+.stage::before,.stage::after{content:"";position:absolute;top:0;bottom:0;width:clamp(44px,12%,130px);background:repeating-linear-gradient(90deg,#3b0f6b 0,#7c3aed 12px,#4c1d95 26px);z-index:3}
 .stage::before{left:0;border-radius:0 0 60% 0}
 .stage::after{right:0;border-radius:0 0 0 60%}
-.valance{position:absolute;left:0;right:0;top:0;height:40px;background:radial-gradient(ellipse 30px 22px at 50% 0,#f28db0 98%,transparent) 0 0/60px 40px repeat-x,linear-gradient(#c44a78,#c44a78) 0 0/100% 18px no-repeat;z-index:2}
-.screen{background:linear-gradient(#fffaf5,#f6dfe6);color:#4b2140;aspect-ratio:16/8;border-radius:8px;box-shadow:0 0 70px #ffd1e055;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:clamp(14px,3vw,34px);overflow:hidden}
+.valance{position:absolute;left:0;right:0;top:0;height:40px;background:radial-gradient(ellipse 30px 22px at 50% 0,#7c3aed 98%,transparent) 0 0/60px 40px repeat-x,linear-gradient(#4c1d95,#4c1d95) 0 0/100% 18px no-repeat;z-index:4}
+.drape{position:absolute;top:0;bottom:70px;width:50%;z-index:2;background:repeating-linear-gradient(90deg,#3b0f6b 0,#8b47f0 14px,#4c1d95 30px);transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.drape.l{left:0}.drape.r{right:0}
+.stage.open .drape.l{transform:translateX(-100%)}.stage.open .drape.r{transform:translateX(100%)}
+.screen{background:linear-gradient(160deg,#efe6ff,#cdb8f0);color:#1a1026;aspect-ratio:16/8;border-radius:4px;box-shadow:0 0 80px #c084fc66;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding:clamp(14px,3vw,34px);overflow:hidden}
 .screen .poster{width:clamp(80px,14vw,150px)}
-.screen h3{font:italic 700 clamp(22px,3.6vw,40px)/1.05 "Playfair Display",serif}
-.screen q{display:block;font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(13px,1.6vw,17px);margin-top:10px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
-.seats{height:70px;margin:0 -40px;background:
- radial-gradient(ellipse 22px 30px at 50% 100%,#8a2f5c 96%,transparent) 0 8px/50px 40px repeat-x,
- radial-gradient(ellipse 22px 30px at 50% 100%,#a83d70 96%,transparent) 25px 34px/50px 40px repeat-x}
+.screen h3{font:700 clamp(22px,3.6vw,40px)/1.05 "Chakra Petch",sans-serif}
+.screen q{display:block;font-style:italic;font-size:clamp(13px,1.6vw,17px);margin-top:10px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical}
+.seats{height:70px;margin:0 -40px;position:relative;z-index:3;background:radial-gradient(ellipse 22px 30px at 50% 100%,#1e0b38 96%,transparent) 0 8px/50px 40px repeat-x,radial-gradient(ellipse 22px 30px at 50% 100%,#2c1150 96%,transparent) 25px 34px/50px 40px repeat-x}
 .lobby{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:34px}
-@media(max-width:860px){.lobby{grid-template-columns:minmax(0,1fr)}}
-.lobby h3{font:italic 700 24px "Playfair Display",serif;color:#ffc7da;margin-bottom:12px}
+@media(max-width:880px){.lobby{grid-template-columns:minmax(0,1fr)}}
+.lobby h3{font:700 19px "Chakra Petch",sans-serif;color:var(--lil);margin-bottom:12px;letter-spacing:.04em}
 .posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px}
-.poster{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:2/3;border:6px solid #e3b878;border-radius:4px;box-shadow:inset 0 0 0 2px #a8773a,0 8px 20px #0006;padding:10px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;position:relative}
-.poster:focus-visible{outline:3px solid #fff}
-.poster .pt{font:700 19px/1 Oswald,sans-serif;text-transform:uppercase;overflow-wrap:break-word;text-shadow:0 1px 3px #0005}
-.poster .pd{font-size:12px;opacity:.95}
-.poster .stars{font-size:13px;color:#fff}
+.poster{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:2/3;border:1px solid #e9d5ff88;border-radius:6px;box-shadow:0 0 0 3px #1a1030,0 0 18px #a855f766;padding:10px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;position:relative;transition:transform .2s}
+.poster:focus-visible{outline:2px solid var(--cyan)}
+.poster .pt{font:700 19px/1 "Chakra Petch",sans-serif;text-transform:uppercase;overflow-wrap:break-word;text-shadow:0 2px 8px #0008}
+.poster .pd{font-size:12px;opacity:.9}
+.poster .stars{color:#fff;font-size:13px}
 .screen .poster{cursor:default}
 .tickets{display:grid;gap:10px}
-.ticket{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr);background:#ffd3e2;color:#4b2140;border-radius:8px;overflow:hidden;
- -webkit-mask:radial-gradient(circle 8px at 56px 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 56px 100%,transparent 98%,#000) bottom/100% 51% no-repeat;
- mask:radial-gradient(circle 8px at 56px 0,transparent 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at 56px 100%,transparent 98%,#000) bottom/100% 51% no-repeat}
-.ticket:focus-visible{outline:3px solid #fff}
-.ticket .stub{writing-mode:vertical-rl;transform:rotate(180deg);font:700 13px Oswald,sans-serif;letter-spacing:.1em;text-align:center;border-left:2px dashed #c4507a60;background:#f7a8c4;color:#fff}
+.ticket{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr);background:linear-gradient(90deg,#2a1650,#3b1a6e);color:var(--ink);border:1px solid #6d3fb0;border-radius:8px;overflow:hidden;transition:transform .15s}
+.ticket:hover{transform:translateX(4px)}
+.ticket:focus-visible{outline:2px solid var(--cyan)}
+.ticket .stub{writing-mode:vertical-rl;transform:rotate(180deg);font:700 12px "Chakra Petch",sans-serif;letter-spacing:.14em;text-align:center;border-left:2px dashed #a855f788;background:#1a0f30;color:var(--mag)}
 .ticket .tb{padding:10px 12px}
-.ticket b{display:block;font-family:Oswald,sans-serif;font-size:17px;line-height:1.15}
-.ticket .stars{color:var(--rose)}
-.soon{background:#2a0f22;border:6px solid #5a2346;border-radius:10px;padding:12px 14px;font:600 16px/1.7 Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;background-image:repeating-linear-gradient(180deg,#0000 0 26px,#ffffff14 26px 27px)}
-.soon button{all:unset;cursor:pointer;display:block;color:#fff6ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.soon button:focus-visible{outline:2px solid #fff}
+.ticket b{display:block;font-family:"Chakra Petch",sans-serif;font-size:16px;line-height:1.15}
+.soon{background:#05030a;border:1px solid #4a2a7a;border-radius:10px;padding:12px 14px;font:600 15px/1.8 "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.soon button{all:unset;cursor:pointer;display:block;color:#e9d5ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.soon button:hover{color:var(--mag)}
+.soon button:focus-visible{outline:2px solid var(--cyan)}
 
 /* techo */
-#techo{background:repeating-linear-gradient(0deg,#f9cfdd66 0 16px,transparent 16px 32px),repeating-linear-gradient(90deg,#f9cfdd66 0 16px,transparent 16px 32px),#fff4f8}
-#techo h2.room{font:700 clamp(44px,6vw,68px)/1 Caveat,cursive;color:var(--rose)}
+#techo{background:linear-gradient(#a855f712 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#a855f712 1px,transparent 1px) 0 0/28px 28px,#0e0819}
+#yearbar{display:grid;grid-template-columns:repeat(53,minmax(0,1fr));gap:2px;margin:0 0 24px}
+#yearbar i{height:14px;border-radius:2px;background:#24163e}
+#yearbar i.on{background:linear-gradient(var(--mag),var(--vio));box-shadow:0 0 8px #ff3ea588}
+#yearbar i.now{outline:1px solid var(--cyan)}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:26px 20px}
-.pol{all:unset;box-sizing:border-box;cursor:pointer;background:#fff;color:#4b2140;padding:10px 10px 8px;box-shadow:0 8px 18px #c4507a30;position:relative;transform:rotate(var(--r,0deg));transition:transform .15s}
+.pol{all:unset;box-sizing:border-box;cursor:pointer;background:#f6f0ff;color:#1a1026;padding:10px 10px 8px;box-shadow:0 8px 20px #000a;position:relative;transform:rotate(var(--r,0deg));transition:transform .15s,box-shadow .15s}
 .pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.03)}
-.pol:focus-visible{outline:3px solid var(--rose)}
-.pol::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:var(--tape,#e9b8b0c0);transform:rotate(-3deg);opacity:.9}
-.pol .ph{aspect-ratio:4/3;background:repeating-linear-gradient(0deg,#f6dbe5 0 1px,#0000 1px 12px),repeating-linear-gradient(90deg,#f6dbe5 0 1px,#fffafc 1px 12px);display:flex;align-items:center;justify-content:center;color:#b07a98;font-size:14px;overflow:hidden}
+.pol:focus-visible{outline:2px solid var(--cyan)}
+.pol.drop{box-shadow:0 0 0 3px var(--cyan),0 0 30px #38e8ff88}
+.pol::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:linear-gradient(90deg,#ff3ea5aa,#a855f7aa,#38e8ffaa);transform:rotate(-3deg)}
+.pol .ph{aspect-ratio:4/3;background:linear-gradient(#a855f722 1px,transparent 1px) 0 0/12px 12px,linear-gradient(90deg,#a855f722 1px,#fbf8ff 1px) 0 0/12px 12px;display:flex;align-items:center;justify-content:center;color:#7a5aa6;font-size:13px;overflow:hidden;text-align:center;padding:6px}
 .pol .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .pol .wl{font:700 21px/1.1 Caveat,cursive;margin-top:6px;display:flex;justify-content:space-between;gap:6px}
-.pol .wd{font-size:13px;color:#93667f}
-.pol.now{box-shadow:0 0 0 4px var(--rose),0 8px 18px #c4507a40}
-.pol.fut{opacity:.6}
-.check{color:var(--rose);font-weight:700}
+.pol .wd{font-size:13px;color:#5f4a86}
+.pol.now{box-shadow:0 0 0 3px var(--mag),0 0 28px #ff3ea577}
+.pol.fut{opacity:.45}
+.check{color:var(--mag);font-weight:700}
 
 /* dialogs */
-dialog{border:0;border-radius:24px;padding:0;background:#fffafc;color:var(--ink);width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 20px 60px #4b214040}
-dialog::backdrop{background:#4b214080}
-dialog form{padding:24px;display:grid;gap:14px}
-dialog h3{font:italic 700 30px/1.1 "Playfair Display",serif}
-dialog label{display:grid;gap:4px;font-weight:700;font-size:14px}
-dialog input,dialog select,dialog textarea{font-size:16px;min-height:44px;padding:9px 14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:500}
+dialog{border:1px solid #6d3fb0;border-radius:18px;padding:0;background:#160d2a;color:var(--ink);width:min(640px,calc(100% - 24px));max-height:calc(100% - 24px);box-shadow:0 0 60px #a855f755}
+dialog::backdrop{background:#05030acc}
+dialog form{padding:22px;display:grid;gap:14px}
+dialog h3{font:700 26px/1.1 "Chakra Petch",sans-serif}
+dialog label{display:grid;gap:4px;font-weight:600;font-size:14px;color:#cbb8ee}
+dialog input,dialog select,dialog textarea{font-size:16px;min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#0d0719;color:var(--ink);font-weight:400}
+dialog input:focus,dialog select:focus,dialog textarea:focus{outline:0;border-color:var(--vio);box-shadow:0 0 0 1px var(--vio)}
 dialog textarea{min-height:96px;resize:vertical}
 dialog .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
 dialog .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 dialog .btn.danger{margin-right:auto}
 #rate{display:flex;gap:2px;align-items:center}
-#rate button{all:unset;cursor:pointer;font-size:30px;line-height:44px;width:40px;text-align:center;color:#f2c9d8}
-#rate button.on{color:var(--rose)}
-#rate button:focus-visible{outline:3px solid var(--rose);border-radius:8px}
-#wk-img{width:100%;max-height:50vh;object-fit:contain;background:#fdeef3;border-radius:14px}
+#rate button{all:unset;cursor:pointer;font-size:30px;line-height:44px;width:40px;text-align:center;color:#3a2560;transition:transform .12s}
+#rate button:hover{transform:scale(1.2)}
+#rate button.on{color:var(--mag);text-shadow:0 0 12px #ff3ea5}
+#rate button:focus-visible{outline:2px solid var(--cyan);border-radius:6px}
+#wk-img{width:100%;max-height:50vh;object-fit:contain;background:#0d0719;border-radius:10px}
 #wk-list{margin:0;padding-left:18px;font-size:15px}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 12px 10px 18px;border-radius:999px;box-shadow:0 10px 30px #4b214050;display:flex;gap:12px;align-items:center;z-index:50;max-width:calc(100% - 24px)}
-#toast button{min-height:40px;border:0;background:var(--rose);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d1236;border:1px solid var(--vio);color:var(--ink);padding:10px 12px 10px 18px;border-radius:12px;box-shadow:0 0 30px #a855f766;display:flex;gap:12px;align-items:center;z-index:60;max-width:calc(100% - 24px)}
+#toast button{min-height:40px;border:0;background:linear-gradient(135deg,var(--vio2),var(--mag));color:#fff;border-radius:8px;padding:6px 12px;font-weight:600}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:70}
+#fx i{position:absolute;width:8px;height:8px;border-radius:2px;animation:pop .8s ease-out forwards}
+@keyframes pop{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(240deg);opacity:0}}
 footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header id="top"><div class="wrap">
- <a id="brand" href="#">Consumed ’27</a>
+ <a id="brand" href="#">Consumed 27</a>
  <nav id="nav" aria-label="Rooms">
-  <a href="#" data-r="">Street</a><a href="#library" data-r="library">Library</a><a href="#newsstand" data-r="newsstand">Newsstand</a><a href="#theater" data-r="theater">Theater</a><a href="#techo" data-r="techo">Techo</a>
+  <a href="#" data-r="">Street</a><a href="#library" data-r="library">Stacks</a><a href="#newsstand" data-r="newsstand">Newsstand</a><a href="#theater" data-r="theater">Theater</a><a href="#techo" data-r="techo">Techo</a>
  </nav>
+ <button class="btn sm" id="kbtn" title="Quick log (Ctrl or Cmd + K)">Quick log</button>
 </div><div id="status" class="hide"></div></header>
 
 <main>
 <!-- HOME -->
 <section id="v-home">
  <div id="street">
- <svg viewBox="0 0 1200 470" role="img" aria-label="An evening city street with a library, a newsstand and a movie theater">
+ <svg id="city" viewBox="0 0 1200 500" role="img" aria-label="A purple neon city at night with The Stacks library, a newsstand and the Bijou theater">
   <defs>
-   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b6cc"/><stop offset="1" stop-color="#ffe2cf"/></linearGradient>
-   <linearGradient id="lime" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbe7ec"/><stop offset="1" stop-color="#efc9d4"/></linearGradient>
-   <linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4dc"/><stop offset="1" stop-color="#f9bf98"/></linearGradient>
-   <linearGradient id="brick" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c993b8"/><stop offset="1" stop-color="#a873a0"/></linearGradient>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07040d"/><stop offset=".6" stop-color="#2b0f4f"/><stop offset="1" stop-color="#6b2397"/></linearGradient>
+   <linearGradient id="wet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1048"/><stop offset="1" stop-color="#0a0612"/></linearGradient>
+   <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3ea5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+   <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1a6e"/><stop offset="1" stop-color="#1a0f30"/></linearGradient>
   </defs>
-  <rect width="1200" height="470" fill="url(#sky)"/>
-  <circle cx="1100" cy="70" r="34" fill="#fff6e8" opacity=".95"/><circle cx="1100" cy="70" r="58" fill="#fff6e8" opacity=".25"/>
-  <!-- far skyline -->
-  <g fill="#ecc0d4">
-   <rect x="0" y="150" width="90" height="250"/><rect x="80" y="110" width="70" height="290"/><rect x="420" y="90" width="80" height="310"/>
-   <rect x="490" y="140" width="60" height="260"/><rect x="560" y="60" width="54" height="340"/><polygon points="560,60 587,18 614,60"/><rect x="584" y="4" width="4" height="16"/>
-   <rect x="620" y="120" width="90" height="280"/><rect x="700" y="150" width="70" height="250"/><rect x="1160" y="120" width="60" height="280"/>
-  </g>
-  <g fill="#e2adc8">
-   <rect x="636" y="96" width="22" height="24"/><polygon points="632,96 647,82 662,96"/><rect x="636" y="120" width="3" height="10"/><rect x="655" y="120" width="3" height="10"/>
-   <rect x="436" y="68" width="20" height="22"/><polygon points="432,68 446,55 460,68"/>
-  </g>
-  <g fill="#fff" opacity=".7"><rect x="440" y="120" width="8" height="10"/><rect x="470" y="150" width="8" height="10"/><rect x="580" y="120" width="8" height="10"/><rect x="640" y="170" width="8" height="10"/><rect x="680" y="210" width="8" height="10"/><rect x="100" y="150" width="8" height="10"/><rect x="20" y="200" width="8" height="10"/></g>
-
-  <!-- library -->
-  <a href="#library" aria-label="Enter the library">
-   <rect x="20" y="120" width="400" height="275" fill="url(#lime)"/>
-   <rect x="10" y="108" width="420" height="20" fill="#fff4f6"/><rect x="10" y="128" width="420" height="6" fill="#e0a9bd"/>
-   <text x="220" y="160" text-anchor="middle" font-family="Libre Baskerville,serif" font-size="20" letter-spacing="6" fill="#b05a82">READING ROOM</text>
-   <g class="glow">
-    <g id="libwin">
-     <path d="M58 340V215a40 40 0 0 1 80 0v125z" fill="url(#warm)"/>
-     <path d="M180 340V205a40 40 0 0 1 80 0v135z" fill="url(#warm)"/>
-     <path d="M302 340V215a40 40 0 0 1 80 0v125z" fill="url(#warm)"/>
-    </g>
-    <g fill="#d79580"><rect x="58" y="250" width="80" height="4"/><rect x="58" y="295" width="80" height="4"/><rect x="180" y="245" width="80" height="4"/><rect x="180" y="292" width="80" height="4"/><rect x="302" y="250" width="80" height="4"/><rect x="302" y="295" width="80" height="4"/></g>
+  <rect width="1200" height="500" fill="url(#sky)"/>
+  <circle cx="985" cy="100" r="56" fill="#f3e3ff" opacity=".12"/><circle cx="985" cy="100" r="40" fill="none" stroke="#d8b4fe" stroke-width="2" opacity=".5"/><circle cx="985" cy="100" r="70" fill="none" stroke="#d8b4fe" stroke-width="1" opacity=".2"/>
+  <g id="far"></g>
+  <g id="mid"></g>
+  <g><g id="car"><ellipse cx="40" cy="22" rx="46" ry="6" fill="#38e8ff" opacity=".25"/><path d="M0 14q10-14 40-14t40 14q-2 6-12 6H12Q2 20 0 14z" fill="#e9d5ff"/><path d="M24 6q16-6 32 0v6H24z" fill="#38e8ff" opacity=".7"/></g><g id="car2"><ellipse cx="30" cy="16" rx="34" ry="5" fill="#ff3ea5" opacity=".3"/><path d="M0 10q8-10 30-10t30 10q-2 5-9 5H9Q2 15 0 10z" fill="#c084fc"/></g></g>
+  <rect x="0" y="400" width="1200" height="100" fill="url(#wet)" opacity=".85" pointer-events="none"/>
+  <g opacity=".22" pointer-events="none"><rect x="56" y="462" width="338" height="30" fill="#a855f7"/><rect x="500" y="462" width="240" height="30" fill="#ff3ea5"/><rect x="826" y="462" width="58" height="34" fill="#38e8ff"/><rect x="802" y="462" width="356" height="12" fill="#a855f7"/></g>
+  <rect x="0" y="400" width="1200" height="2" fill="#a855f7" opacity=".6"/>
+  <g id="front">
+   <a href="#library" aria-label="Enter The Stacks library">
+    <rect x="30" y="150" width="390" height="250" fill="#170d2c"/>
+    <rect x="30" y="150" width="390" height="250" fill="none" stroke="#a855f7" stroke-width="2"/>
+    <rect class="hov" x="26" y="146" width="398" height="258" fill="none" stroke="#e9d5ff" stroke-width="2"/>
+    <rect x="30" y="150" width="390" height="40" fill="#0d0719"/>
+    <text x="225" y="178" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="22" letter-spacing="8" fill="#a855f7" opacity=".45" stroke="#a855f7" stroke-width="5">THE STACKS</text>
+    <text class="flk" x="225" y="178" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="22" letter-spacing="8" fill="#f3e8ff">THE STACKS</text>
+    <rect x="56" y="210" width="338" height="160" fill="url(#glass)" stroke="#6d3fb0"/>
+    <g fill="#a855f7"><rect x="56" y="262" width="338" height="3"/><rect x="56" y="316" width="338" height="3"/><rect x="56" y="367" width="338" height="3"/></g>
     <g id="libspines"></g>
-   </g>
-   <g fill="#fff3f6"><rect x="146" y="180" width="18" height="170"/><rect x="268" y="180" width="18" height="170"/><rect x="26" y="180" width="18" height="170"/><rect x="396" y="180" width="18" height="170"/></g>
-   <rect x="20" y="350" width="400" height="16" fill="#e0a9bd"/><rect x="40" y="366" width="360" height="12" fill="#ecc3d1"/><rect x="60" y="378" width="320" height="12" fill="#f6dbe4"/>
-   <rect x="28" y="404" width="200" height="40" rx="14" fill="#fffafc" opacity=".92"/>
-   <text class="sv-l" x="40" y="422">LIBRARY</text><text class="sv-c" id="c-lib" x="40" y="438">Books</text>
-  </a>
-
-  <!-- newsstand -->
-  <g><rect x="458" y="190" width="6" height="200" fill="#b07a98"/><circle cx="461" cy="186" r="12" fill="#fff6e8"/><circle cx="461" cy="186" r="30" fill="#fff6e8" opacity=".35"/></g>
-  <a href="#newsstand" aria-label="Go to the newsstand">
-   <rect x="482" y="226" width="276" height="20" rx="6" fill="#fff"/><g fill="#f7a8c4"><rect x="494" y="226" width="20" height="20"/><rect x="534" y="226" width="20" height="20"/><rect x="574" y="226" width="20" height="20"/><rect x="614" y="226" width="20" height="20"/><rect x="654" y="226" width="20" height="20"/><rect x="694" y="226" width="20" height="20"/><rect x="734" y="226" width="20" height="20"/></g>
-   <rect x="490" y="246" width="260" height="34" fill="#e87aa0"/>
-   <text x="620" y="272" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="24" letter-spacing="3" fill="#fff6ea">NEWS · MAGS</text>
-   <rect x="490" y="280" width="260" height="110" fill="#e87aa0"/>
-   <rect x="502" y="290" width="236" height="78" fill="url(#warm)"/>
-   <g id="newsmags"></g>
-   <rect x="502" y="368" width="236" height="6" fill="#c4507a"/>
-   <rect x="486" y="388" width="268" height="6" fill="#c4507a"/>
-   <rect x="520" y="404" width="210" height="40" rx="14" fill="#fffafc" opacity=".92"/>
-   <text class="sv-l" x="532" y="422">NEWSSTAND</text><text class="sv-c" id="c-news" x="532" y="438">Articles</text>
-  </a>
-
-  <!-- theater -->
-  <a href="#theater" aria-label="Enter the movie theater">
-   <rect x="790" y="70" width="380" height="325" fill="url(#brick)"/>
-   <g fill="#0000" stroke="#ffffff30"><path d="M790 100h380M790 130h380M790 160h380M790 190h380"/></g>
-   <rect x="826" y="40" width="56" height="190" rx="6" fill="#e2588c" stroke="#fff3d6" stroke-width="3"/>
-   <g font-family="Limelight,serif" font-size="30" fill="#fff6ea" text-anchor="middle"><text x="854" y="80">B</text><text x="854" y="118">I</text><text x="854" y="156">J</text><text x="854" y="194">O</text><text x="854" y="224" font-size="22">U</text></g>
-   <polygon points="800,236 1160,236 1176,262 784,262" fill="#7a3a62"/>
-   <rect x="800" y="262" width="360" height="62" fill="#fff6ea"/>
-   <g fill="#ffe0ec"><circle cx="812" cy="252" r="4"/><circle cx="842" cy="252" r="4"/><circle cx="872" cy="252" r="4"/><circle cx="902" cy="252" r="4"/><circle cx="932" cy="252" r="4"/><circle cx="962" cy="252" r="4"/><circle cx="992" cy="252" r="4"/><circle cx="1022" cy="252" r="4"/><circle cx="1052" cy="252" r="4"/><circle cx="1082" cy="252" r="4"/><circle cx="1112" cy="252" r="4"/><circle cx="1142" cy="252" r="4"/></g>
-   <text x="980" y="285" text-anchor="middle" font-family="Oswald,sans-serif" font-size="14" letter-spacing="4" fill="#c4507a">NOW SHOWING</text>
-   <text id="mq" x="980" y="313" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="24" fill="#4b2140">YOUR 2027 PICTURES</text>
-   <rect x="800" y="324" width="360" height="8" fill="#7a3a62"/>
-   <rect x="900" y="332" width="160" height="63" fill="url(#warm)" opacity=".9"/>
-   <g fill="#7a3a62"><rect x="978" y="332" width="4" height="63"/></g>
-   <rect x="820" y="340" width="56" height="50" fill="#b8893a"/><rect x="825" y="345" width="46" height="40" fill="#e2588c"/>
-   <rect x="1084" y="340" width="56" height="50" fill="#b8893a"/><rect x="1089" y="345" width="46" height="40" fill="#9fc3e8"/>
-   <rect x="930" y="404" width="210" height="40" rx="14" fill="#fffafc" opacity=".92"/>
-   <text class="sv-l" x="942" y="422">THEATER</text><text class="sv-c" id="c-thr" x="942" y="438">Films and videos</text>
-  </a>
-  <!-- street -->
-  <rect x="0" y="395" width="1200" height="8" fill="#f6e3ea"/>
-  <rect x="0" y="403" width="1200" height="67" fill="#c9a3b6"/>
-  <g transform="translate(300 440)">
-   <path d="M0 18h150v-14l-18-4-16-18h-74l-18 18-24 4z" fill="#f7a6c1"/>
-   <path d="M48 -14h28v14h-38zM82 -14h28l12 14h-40z" fill="#6b3a5c"/>
-   <rect x="62" y="-26" width="26" height="9" rx="2" fill="#fff4c0"/>
-   <g fill="#111"><rect x="0" y="6" width="150" height="3"/><circle cx="32" cy="20" r="11"/><circle cx="118" cy="20" r="11"/></g>
-   <g fill="#777"><circle cx="32" cy="20" r="4"/><circle cx="118" cy="20" r="4"/></g>
+    <rect x="180" y="210" width="2" height="160" fill="#6d3fb0"/><rect x="290" y="210" width="2" height="160" fill="#6d3fb0"/>
+    <rect x="40" y="408" width="214" height="44" rx="8" fill="#0d0719" stroke="#a855f7"/>
+    <text class="sv-l" x="54" y="426">THE STACKS</text><text class="sv-c" id="c-lib" x="54" y="443">Books</text>
+   </a>
+   <rect x="455" y="200" width="4" height="200" fill="#3a2560"/><rect x="440" y="196" width="34" height="6" rx="3" fill="#38e8ff"/><ellipse cx="457" cy="210" rx="40" ry="16" fill="#38e8ff" opacity=".12"/>
+   <a href="#newsstand" aria-label="Go to the newsstand">
+    <rect x="490" y="246" width="262" height="154" fill="#1a0f30" stroke="#ff3ea5" stroke-width="2"/>
+    <rect class="hov" x="486" y="242" width="270" height="162" fill="none" stroke="#ffd1ea" stroke-width="2"/>
+    <rect x="480" y="236" width="282" height="12" rx="4" fill="#2a1650"/><rect x="480" y="246" width="282" height="3" fill="#ff3ea5"/>
+    <text x="621" y="288" text-anchor="middle" font-family="Monoton,sans-serif" font-size="30" fill="#ff3ea5" opacity=".4" stroke="#ff3ea5" stroke-width="5">NEWS</text>
+    <text class="flk" x="621" y="288" text-anchor="middle" font-family="Monoton,sans-serif" font-size="30" fill="#ffe1f1">NEWS</text>
+    <rect x="502" y="300" width="238" height="70" fill="#2a1650"/>
+    <g id="newsmags"></g>
+    <rect x="502" y="372" width="238" height="14" fill="#05030a"/><text id="tk" x="508" y="383" font-family="Chakra Petch,sans-serif" font-size="10" fill="#38e8ff">LATEST HEADLINES</text>
+    <rect x="512" y="408" width="214" height="44" rx="8" fill="#0d0719" stroke="#ff3ea5"/>
+    <text class="sv-l" x="526" y="426">NEWSSTAND</text><text class="sv-c" id="c-news" x="526" y="443">Articles</text>
+   </a>
+   <a href="#theater" aria-label="Enter the Bijou theater">
+    <rect x="790" y="90" width="380" height="310" fill="#140b26" stroke="#7c3aed" stroke-width="2"/>
+    <rect class="hov" x="786" y="86" width="388" height="318" fill="none" stroke="#e9d5ff" stroke-width="2"/>
+    <g stroke="#a855f722"><path d="M790 120h380M790 150h380M790 180h380M790 210h380"/></g>
+    <rect x="826" y="50" width="58" height="190" rx="8" fill="#0d0719" stroke="#38e8ff" stroke-width="2"/>
+    <g font-family="Monoton,sans-serif" font-size="28" text-anchor="middle" fill="#38e8ff" opacity=".4" stroke="#38e8ff" stroke-width="5"><text x="855" y="92">B</text><text x="855" y="128">I</text><text x="855" y="164">J</text><text x="855" y="200">O</text><text x="855" y="232">U</text></g>
+    <g class="flk" font-family="Monoton,sans-serif" font-size="28" text-anchor="middle" fill="#e6fdff"><text x="855" y="92">B</text><text x="855" y="128">I</text><text x="855" y="164">J</text><text x="855" y="200">O</text><text x="855" y="232">U</text></g>
+    <polygon points="800,244 1160,244 1176,268 784,268" fill="#2a1650"/>
+    <g id="bulbs" fill="#ff3ea5"></g>
+    <rect x="802" y="268" width="356" height="58" fill="#05030a" stroke="#a855f7"/>
+    <text x="980" y="288" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-size="12" letter-spacing="5" fill="#ff3ea5">NOW SHOWING</text>
+    <text id="mq" x="980" y="315" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="22" fill="#38e8ff">YOUR 2027 PICTURES</text>
+    <rect x="900" y="334" width="160" height="66" fill="#5b2a9a" opacity=".6"/><rect x="978" y="334" width="4" height="66" fill="#140b26"/>
+    <rect x="820" y="340" width="56" height="54" fill="url(#holo)" opacity=".85"/><rect x="1084" y="340" width="56" height="54" fill="#38e8ff" opacity=".5"/>
+    <rect x="932" y="408" width="214" height="44" rx="8" fill="#0d0719" stroke="#38e8ff"/>
+    <text class="sv-l" x="946" y="426">BIJOU THEATER</text><text class="sv-c" id="c-thr" x="946" y="443">Films and videos</text>
+   </a>
   </g>
  </svg>
+ <div id="rain"></div>
  </div>
  <div class="band"><div class="wrap" id="home-grid">
   <div class="card">
-   <div class="mute" id="today-sub">Today</div>
+   <div id="today-sub">TODAY</div>
    <h1 id="today-date">Today</h1>
+   <div id="lvl"></div>
    <div id="streak"></div>
+   <label class="cmd" for="cmd-in"><span>&gt;</span><input id="cmd-in" autocomplete="off" placeholder="book Piranesi by Susanna Clarke 5/5" aria-label="Quick log"></label>
+   <div class="cmd-hint" id="cmd-hint">Type and press Enter. Start with <b>book</b>, <b>article</b>, <b>film</b>, <b>video</b> or <b>note</b>.</div>
    <div id="quick" aria-label="Log something">
-    <button class="btn y" data-add="book">Log a book</button>
-    <button class="btn" data-add="article">Article</button>
-    <button class="btn" data-add="film">Film</button>
-    <button class="btn" data-add="video">YouTube video</button>
-    <button class="btn" data-add="note">Note</button>
+    <button class="btn y" data-add="book">+ Book</button>
+    <button class="btn" data-add="article">+ Article</button>
+    <button class="btn" data-add="film">+ Film</button>
+    <button class="btn" data-add="video">+ YouTube</button>
+    <button class="btn" data-add="note">+ Note</button>
    </div>
-   <h3 style="font-size:20px">Latest in your diary</h3>
+   <h3>Recent activity</h3>
    <ul class="feed" id="feed"></ul>
   </div>
   <div class="card">
    <h3>2027 so far</h3>
    <div id="year"></div>
+   <h3 style="margin-top:20px">Badges</h3>
+   <div id="badges"></div>
    <div id="techo-due"></div>
   </div>
  </div></div>
@@ -354,18 +393,19 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 <section id="v-library" class="hide">
  <div id="library" class="band"><div class="wrap">
   <div class="roomhead">
-   <div><h2 class="room">The library</h2><p id="lib-sub">Finished books are shelved by the month you closed them.</p></div>
-   <div class="tools"><input id="q-lib" class="search" type="search" placeholder="Search books" aria-label="Search books"><button class="btn y" data-add="book">Add a book</button></div>
+   <div><h2 class="room">The Stacks</h2><p id="lib-sub">Click a spine to pull it off the shelf.</p></div>
+   <div class="tools">
+    <div class="seg" role="group" aria-label="Shelve by" id="libmode"><button data-m="month" aria-pressed="true">Month</button><button data-m="rating" aria-pressed="false">Rating</button><button data-m="color" aria-pressed="false">Color</button><button data-m="author" aria-pressed="false">Author</button></div>
+    <input id="q-lib" class="search" type="search" placeholder="Search books" aria-label="Search books"><button class="btn y" data-add="book">+ Book</button>
+   </div>
   </div>
   <div class="lib">
-   <div class="case"><div class="crown"></div><div id="shelves"></div></div>
-   <aside>
-    <div class="desk">
-     <svg class="lamp" viewBox="0 0 90 60" aria-hidden="true"><path d="M10 30Q45 0 80 30z" fill="#f7a8c4"/><path d="M10 30h70" stroke="#e2588c" stroke-width="3"/><rect x="43" y="30" width="4" height="22" fill="#d9a77e"/><rect x="28" y="52" width="34" height="6" rx="3" fill="#d9a77e"/><ellipse cx="45" cy="32" rx="30" ry="5" fill="#fff1d6" opacity=".8"/></svg>
-     <h3>On the desk</h3>
-     <div class="reading" id="reading"></div>
+   <div class="case"><div id="shelves"></div></div>
+   <aside class="side">
+    <div class="desk"><h3>Reading now</h3><div class="reading" id="reading"></div></div>
+    <div class="tbr"><h3>To be read</h3><div class="stack" id="tbr"></div>
+     <div class="spin"><output id="spin-b">Can’t decide?</output><button class="btn y" id="spin-b-btn">Spin for my next read</button></div>
     </div>
-    <div class="tbr"><h3>To be read</h3><div class="stack" id="tbr"></div></div>
    </aside>
   </div>
  </div></div>
@@ -375,20 +415,21 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 <section id="v-newsstand" class="hide">
  <div id="newsstand" class="band"><div class="wrap">
   <div class="roomhead">
-   <div><h2 class="room">The corner newsstand</h2><p>Every article you finish goes up on the racks. Saved ones wait in the bundle; loose thoughts go on the pad.</p></div>
-   <div class="tools"><input id="q-news" class="search" type="search" placeholder="Search articles and notes" aria-label="Search articles and notes"><button class="btn y" data-add="article">Add an article</button></div>
+   <div><h2 class="room">Neon newsstand</h2><p>Finished articles go up on the racks. Your reading queue and memos sit at the counter.</p></div>
+   <div class="tools"><input id="q-news" class="search" type="search" placeholder="Search articles and notes" aria-label="Search articles and notes"><button class="btn y" data-add="article">+ Article</button></div>
   </div>
+  <div class="chips" id="pubs"></div>
   <div class="kiosk">
    <div class="k-roof"></div>
-   <div class="k-sign"><span>NEWS</span><span>MAGAZINES</span><span>NOTES</span></div>
+   <div class="k-sign"><span class="flk">NEWS</span><span>MAGS</span><span class="flk">MEMOS</span></div>
+   <div class="ticker" aria-hidden="true"><span id="ticker">STAY CURIOUS</span></div>
    <div class="k-body">
     <div class="window"><div class="rack" id="rack"></div></div>
     <div class="counter">
-     <div class="pad"><h3>Notepad</h3><ul id="notes"></ul><button class="btn" data-add="note">New note</button></div>
-     <div class="bundle"><h3>Saved for later</h3><div id="bundle"></div><div class="twine"></div></div>
+     <div class="queue"><h3>READING QUEUE</h3><div id="bundle"></div></div>
+     <div class="memo"><h3>MEMOS</h3><ul id="notes"></ul><button class="btn sm" data-add="note">+ New memo</button></div>
     </div>
    </div>
-   <div class="k-base"></div>
   </div>
   <div class="walk"></div>
  </div></div>
@@ -399,15 +440,16 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
  <div id="theater" class="band"><div class="wrap">
   <div class="roomhead">
    <div><h2 class="room">The Bijou</h2><p class="mute">Films play on Screen 1. YouTube gets Screen 2.</p></div>
-   <div class="tools"><input id="q-thr" class="search" type="search" placeholder="Search films and videos" aria-label="Search films and videos"><button class="btn y" data-add="film">Add a film</button><button class="btn" data-add="video">Add a video</button></div>
+   <div class="tools"><input id="q-thr" class="search" type="search" placeholder="Search films and videos" aria-label="Search films and videos"><button class="btn y" data-add="film">+ Film</button><button class="btn" data-add="video">+ YouTube</button></div>
   </div>
   <div class="marquee"><div class="bulbs"></div><div class="mname">BIJOU</div><div class="mboard" id="mboard"></div></div>
-  <div class="stage"><div class="valance"></div><div class="screen" id="screen"></div><div class="seats"></div></div>
+  <div class="stage" id="stage"><div class="valance"></div><div class="drape l"></div><div class="drape r"></div><div class="screen" id="screen"></div><div class="seats"></div></div>
   <div class="lobby">
    <div><h3>Screen 1 · Films</h3><div class="posters" id="posters"></div></div>
    <div>
     <h3>Screen 2 · YouTube</h3><div class="tickets" id="tickets"></div>
     <h3 style="margin-top:26px">Coming soon</h3><div class="soon" id="soon"></div>
+    <div class="spin"><output id="spin-f">Movie night?</output><button class="btn y" id="spin-f-btn">Roll the reel</button></div>
    </div>
   </div>
  </div></div>
@@ -417,20 +459,23 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 <section id="v-techo" class="hide">
  <div id="techo" class="band"><div class="wrap">
   <div class="roomhead">
-   <div><h2 class="room">Techo wall</h2><p class="mute">One photo of your planner spread each week. Open a week to see everything you logged in it, ready to copy onto paper.</p></div>
+   <div><h2 class="room">Techo wall</h2><p class="mute">One photo of your planner spread each week. Drop a photo onto a week, or open it to see everything you logged, ready to copy onto paper.</p></div>
+   <div class="hud" id="techo-count"></div>
   </div>
+  <div id="yearbar" aria-hidden="true"></div>
   <div class="wall" id="wall"></div>
  </div></div>
 </section>
 </main>
 <footer id="foot">Your diary is private to you.</footer>
+<div id="fx" aria-hidden="true"></div>
 
 <dialog id="ed">
  <form id="ed-form" method="dialog">
   <h3 id="ed-h">Add</h3>
   <label>Title<input id="f-title" required autocomplete="off"></label>
   <div class="two">
-   <label id="l-by"><span id="t-by">Author</span><input id="f-by" autocomplete="off"></label>
+   <label><span id="t-by">Author</span><input id="f-by" autocomplete="off"></label>
    <label>Status<select id="f-status"></select></label>
   </div>
   <label data-k="article video"><span>Link</span><input id="f-url" type="url" placeholder="https://" autocomplete="off"></label>
@@ -442,7 +487,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
    <label data-k="book">Started<input id="f-start" type="date"></label>
    <label><span id="t-date">Finished on</span><input id="f-date" type="date"></label>
   </div>
-  <div data-k="book article film video"><div style="font-weight:600;font-size:14px">Your rating</div><div id="rate" role="group" aria-label="Rating"></div></div>
+  <div data-k="book article film video"><div style="font-weight:600;font-size:14px;color:#cbb8ee">Your rating</div><div id="rate" role="group" aria-label="Rating"></div></div>
   <label data-k="book article film video">Your review<textarea id="f-review" placeholder="What did you make of it?"></textarea></label>
   <label><span id="t-notes">Notes</span><textarea id="f-notes" placeholder="Quotes, ideas, things to look up"></textarea></label>
   <div class="row">
@@ -457,12 +502,21 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
  <form id="wk-form" method="dialog">
   <h3 id="wk-h">Week</h3>
   <img id="wk-img" alt="Planner photo for this week" class="hide">
-  <label id="wk-up">Photo of this week's spread<input id="wk-file" type="file" accept="image/*"></label>
+  <label>Photo of this week's spread<input id="wk-file" type="file" accept="image/*"></label>
   <p id="wk-msg" class="small" style="margin:0"></p>
-  <div><div style="font-weight:600;font-size:14px">Logged this week</div><ul id="wk-list"></ul></div>
+  <div><div style="font-weight:600;font-size:14px;color:#cbb8ee">Logged this week</div><ul id="wk-list"></ul></div>
   <label>Planner notes<textarea id="wk-note" placeholder="Anything that only lives on paper"></textarea></label>
   <label style="display:flex;gap:10px;align-items:center;font-weight:500"><input id="wk-copied" type="checkbox" style="width:22px;min-height:22px"> Everything is copied into my Techo</label>
   <div class="row"><button type="button" class="btn" id="wk-cancel">Cancel</button><button type="submit" class="btn y" id="wk-save">Save week</button></div>
+ </form>
+</dialog>
+
+<dialog id="cmdd">
+ <form id="cmdd-form" method="dialog">
+  <h3>Quick log</h3>
+  <label class="cmd" for="cmdd-in" style="margin:0"><span>&gt;</span><input id="cmdd-in" autocomplete="off" placeholder="film Past Lives by Celine Song 5/5" aria-label="Quick log"></label>
+  <div class="cmd-hint" id="cmdd-hint"></div>
+  <p class="small mute" style="margin:0">Start with book, article, film, video or note. Add “reading”, “want”, “saved” or “watchlist” after it to queue instead of finish. End with “by Name” and a rating like 4/5.</p>
  </form>
 </dialog>
 <div id="toast" class="hide" role="status"></div>
@@ -478,24 +532,28 @@ const today=()=>iso(new Date());
 const fmt=s=>s?parse(s).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'';
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
-const stars=n=>n?'\u2665\uFE0E'.repeat(n)+'\u2661'.repeat(5-n):'';
+const H='♥︎',HO='♡';
+const stars=n=>n?H.repeat(n)+HO.repeat(5-n):'';
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const KINDS={
- book:{label:'book',by:'Author',st:[['want','Want to read'],['reading','Reading'],['finished','Finished']],done:'finished',dl:'Finished on',room:'library'},
- article:{label:'article',by:'Publication',st:[['saved','Saved for later'],['read','Read']],done:'read',dl:'Read on',room:'newsstand'},
- note:{label:'note',by:'Topic',st:[['note','Note']],done:'note',dl:'Date',room:'newsstand'},
- film:{label:'film',by:'Director',st:[['watchlist','Watchlist'],['watched','Watched']],done:'watched',dl:'Watched on',room:'theater'},
- video:{label:'YouTube video',by:'Channel',st:[['watchlist','Watch later'],['watched','Watched']],done:'watched',dl:'Watched on',room:'theater'}};
-const CLOTH=['#f4a7b9','#c9a7e8','#a7d8de','#f7d08a','#e8a0bf','#b5e3c4','#d4b5f0','#fbe3a1','#f6c1d0','#9fc3e8','#e07a9f','#b48ad6','#fff3e6','#f2b8a0'];
-const MAG=['#e2588c','#b48ad6','#7fb8c9','#f2a65a','#d46a9a','#8e6bbf','#e8b04a'];
-const TAPE=['#e9b8b0c0','#b9d3e0c0','#e8dc9ac0','#c9b8e0c0','#b7dcc0c0'];
+ book:{label:'book',by:'Author',st:[['want','Want to read'],['reading','Reading'],['finished','Finished']],done:'finished',dl:'Finished on'},
+ article:{label:'article',by:'Publication',st:[['saved','Saved for later'],['read','Read']],done:'read',dl:'Read on'},
+ note:{label:'note',by:'Topic',st:[['note','Note']],done:'note',dl:'Date'},
+ film:{label:'film',by:'Director',st:[['watchlist','Watchlist'],['watched','Watched']],done:'watched',dl:'Watched on'},
+ video:{label:'YouTube video',by:'Channel',st:[['watchlist','Watch later'],['watched','Watched']],done:'watched',dl:'Watched on'}};
+const CLOTH=['#7c3aed','#a855f7','#c084fc','#4c1d95','#ff3ea5','#db2777','#38e8ff','#0ea5b7','#6d28d9','#e9d5ff','#312e81','#9d174d','#f0abfc','#22d3ee'];
+const MAG=['#7c3aed','#ff3ea5','#0ea5b7','#a855f7','#db2777','#4c1d95','#0891b2'];
 const WEEKS=Array.from({length:53},(_,i)=>({key:'w'+pad(i+1),n:i+1,a:iso(new Date(2026,11,28+7*i)),b:iso(new Date(2026,11,34+7*i))}));
 const weekOf=s=>WEEKS.find(w=>s>=w.a&&s<=w.b);
-const lum=hex=>{const n=parseInt(hex.slice(1),16);return(0.3*(n>>16)+0.59*(n>>8&255)+0.11*(n&255))/255};
+const rgb=hex=>{const n=parseInt(hex.slice(1),16);return[n>>16,n>>8&255,n&255]};
+const lum=hex=>{const[r,g,b]=rgb(hex);return(0.3*r+0.59*g+0.11*b)/255};
+const hue=hex=>{const[r,g,b]=rgb(hex).map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return 0;const h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return(h*60+360)%360};
+const colorOf=i=>CLOTH[hash(i.title+(i.by||''))%CLOTH.length];
 
 const S={items:{},weeks:{},visits:[]};
-let mode='loading',db=null,base='',assets=null,loaded={items:false,visits:false},visitDone=false;
+let mode='loading',db=null,base='',assets=null,loaded={items:false},visitDone=false;
 
-/* ---------- storage ---------- */
+/* ---------- storage (same keys and paths as before) ---------- */
 const LS='consumed27';
 function local(msg){
  mode='local';
@@ -544,10 +602,23 @@ async function putWeek(key,obj){
  S.weeks[key]=obj;render();
  if(mode==='db'){try{await db.collection(base+'/lists/weeks').doc(key).set(obj)}catch{toast('That week did not save. Try again.')}}else persist();
 }
-let tt;function toast(msg,undo){
+let tt;function toast(msg,act,label='Undo'){
  const t=$('#toast');t.innerHTML='';const sp=document.createElement('span');sp.textContent=msg;t.append(sp);
- if(undo){const b=document.createElement('button');b.textContent='Undo';b.onclick=()=>{undo();t.classList.add('hide')};t.append(b)}
+ if(act){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{t.classList.add('hide');act()};t.append(b)}
  t.classList.remove('hide');clearTimeout(tt);tt=setTimeout(()=>t.classList.add('hide'),6000);
+}
+
+/* ---------- effects ---------- */
+let px=innerWidth/2,py=innerHeight/2;
+addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY},true);
+function burst(x=px,y=py){
+ if(RM)return;const fx=$('#fx'),cols=['#ff3ea5','#a855f7','#38e8ff','#e9d5ff','#f0abfc'];
+ for(let k=0;k<24;k++){const i=document.createElement('i'),a=Math.random()*Math.PI*2,r=60+Math.random()*90;
+  i.style.cssText=`left:${x}px;top:${y}px;background:${cols[k%5]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;fx.append(i);setTimeout(()=>i.remove(),850)}
+}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM){
+ document.addEventListener('pointermove',e=>{const el=e.target.closest('.paper,.posters .poster');if(!el)return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(600px) rotateY(${(x*18).toFixed(1)}deg) rotateX(${(-y*18).toFixed(1)}deg) scale(1.06)`});
+ document.addEventListener('pointerout',e=>{const el=e.target.closest?.('.paper,.posters .poster');if(el&&!el.contains(e.relatedTarget))el.style.transform=el.dataset.rot?`rotate(${el.dataset.rot}deg)`:''});
 }
 
 /* ---------- data helpers ---------- */
@@ -556,47 +627,75 @@ const of=(...k)=>all().filter(i=>k.includes(i.kind));
 const done=i=>i.status===KINDS[i.kind]?.done;
 const when=i=>i.date||(i.created?iso(new Date(i.created)):'');
 const byDate=(a,b)=>(when(b)+String(b.updated||0)).localeCompare(when(a)+String(a.updated||0));
-const q={lib:'',news:'',thr:''};
+const q={lib:'',news:'',thr:''};let libMode='month',pub='';
 const match=(i,s)=>!s||[i.title,i.by,i.review,i.notes].join(' ').toLowerCase().includes(s);
-const empty=(t)=>'<p class="mute small">'+t+'</p>';
+const empty=t=>'<p class="mute small">'+t+'</p>';
+function streak(){const set=new Set(S.visits);let n=0;const d=new Date();while(set.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
+function stats(){
+ const c={book:0,article:0,film:0,video:0,note:0,reviews:0,five:0,xp:0};
+ for(const i of all()){
+  if(i.kind==='note'){c.note++;c.xp+=3;continue}
+  if(!done(i))continue;c[i.kind]++;
+  c.xp+={book:50,article:10,film:25,video:5}[i.kind]+(i.kind==='book'&&i.pages?Math.round(i.pages/20):0);
+  if((i.review||'').trim()){c.reviews++;c.xp+=5}if(i.rating===5)c.five++;
+ }
+ c.photos=Object.values(S.weeks).filter(w=>w.assetId||w.photo).length;c.xp+=c.photos*20;
+ c.streak=streak();c.xp+=Math.min(S.visits.length,400)*2;
+ return c;
+}
+const RANKS=['Rookie','Scanner','Collector','Curator','Archivist','Oracle','Legend','Mythic'];
+const level=xp=>{const l=Math.floor(Math.sqrt(xp/60))+1,lo=60*(l-1)**2,hi=60*l**2;return{l,p:Math.round(100*(xp-lo)/(hi-lo)),need:hi-xp,rank:RANKS[Math.min(RANKS.length-1,Math.floor((l-1)/2))]}};
+const BADGES=[['FC','First chapter','Finish a book',c=>c.book>=1],['BW','Bookworm','Finish 12 books',c=>c.book>=12],['PT','Paper trail','Read 25 articles',c=>c.article>=25],['NO','Night owl','Watch 10 films',c=>c.film>=10],
+ ['BM','Binge mode','Watch 30 videos',c=>c.video>=30],['CR','Critic','Write 10 reviews',c=>c.reviews>=10],['5'+H,'Perfect 5','Give 5 hearts',c=>c.five>=1],['7D','On fire','7-day streak',c=>c.streak>=7],
+ ['TK','Techo keeper','Photograph 4 weeks',c=>c.photos>=4],['PM','Polymath','Log every kind',c=>c.book&&c.article&&c.film&&c.video&&c.note]];
+
+/* ---------- city skyline (drawn once) ---------- */
+{
+ let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const tower=(x,w,h,fill,win)=>{let s=`<rect x="${x|0}" y="${(400-h)|0}" width="${w|0}" height="${h|0}" fill="${fill}"/>`;
+  for(let y=400-h+12;y<392;y+=14)for(let xx=x+6;xx<x+w-6;xx+=12)if(rnd()<.32)s+=`<rect x="${xx|0}" y="${y|0}" width="5" height="6" fill="${win}" opacity="${(.3+rnd()*.6).toFixed(2)}"/>`;
+  return s};
+ let f='';for(let x=-20;x<1220;x+=60+rnd()*40)f+=tower(x,50+rnd()*50,180+rnd()*170,'#1a0d33','#c084fc');
+ let m='';for(let x=-30;x<1230;x+=90+rnd()*70){const w=70+rnd()*60,h=130+rnd()*160;m+=tower(x,w,h,'#120926','#ff8fd0');if(rnd()<.5)m+=`<rect x="${x|0}" y="${(400-h)|0}" width="${w|0}" height="2" fill="#a855f7"/>`}
+ m+=`<rect x="600" y="70" width="150" height="64" rx="4" fill="url(#holo)" opacity=".85"/><text x="675" y="100" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="18" fill="#fff">CONSUME</text><text x="675" y="122" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-size="13" letter-spacing="6" fill="#fff">2027</text><rect x="672" y="134" width="6" height="40" fill="#120926"/>`;
+ $('#far').innerHTML=f;$('#mid').innerHTML=m;
+ $('#bulbs').innerHTML=Array.from({length:12},(_,i)=>`<circle cx="${812+i*30}" cy="256" r="4"${i%2?' class="flk"':''}/>`).join('');
+ const city=$('#city');
+ if(!RM)city.addEventListener('pointermove',e=>{const r=city.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;$('#far').setAttribute('transform',`translate(${(-x*14).toFixed(1)} 0)`);$('#mid').setAttribute('transform',`translate(${(-x*28).toFixed(1)} 0)`)});
+}
 
 /* ---------- render ---------- */
-let route='';
+let route='',lastRoute=null;
 function render(){
  const r=['library','newsstand','theater','techo'].includes(route)?route:'home';
  for(const v of['home','library','newsstand','theater','techo'])$('#v-'+v).classList.toggle('hide',v!==r);
  $$('#nav a').forEach(a=>a.dataset.r===(r==='home'?'':r)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(lastRoute!==r){const el=$('#v-'+r);el.classList.remove('enter');void el.offsetWidth;el.classList.add('enter');
+  const st=$('#stage');st.classList.remove('open');if(r==='theater')setTimeout(()=>st.classList.add('open'),RM?0:350);lastRoute=r}
  ({home:rHome,library:rLib,newsstand:rNews,theater:rThr,techo:rTecho})[r]();
  $('#foot').textContent=mode==='db'?'Your diary is saved to your Claude account and private to you.':mode==='local'?'Entries are saved in this browser.':'Opening your diary…';
 }
 
-function streak(){
- const set=new Set(S.visits);let n=0;const d=new Date();
- while(set.has(iso(d))){n++;d.setDate(d.getDate()-1)}
- return n;
-}
 function rHome(){
- const now=new Date();
+ const now=new Date(),wk=weekOf(today()),c=stats(),L=level(c.xp);
  $('#today-date').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
- const wk=weekOf(today());
- $('#today-sub').textContent=wk?'Week '+wk.n+' of 2027':'2027 starts Friday, January 1';
- const n=streak();
- $('#streak').innerHTML=n>1?'<b>'+n+'</b> days in a row you have stopped by':'Come back tomorrow to start a streak.';
+ $('#today-sub').textContent=wk?'WEEK '+wk.n+' OF 2027':'2027 BOOTS UP FRIDAY, JAN 1';
+ $('#lvl').innerHTML=`<b>LV ${L.l}</b><span>${L.rank}</span><span class="xp" title="${c.xp} XP"><i style="width:${L.p}%"></i></span><span class="mute small">${L.need} XP to LV ${L.l+1}</span>`;
+ $('#streak').innerHTML=c.streak>1?`<b>${c.streak}</b> day streak. Keep it glowing.`:'Visit again tomorrow to start a streak.';
  const b=of('book'),a=of('article'),f=of('film'),v=of('video');
  const y=x=>x.filter(i=>done(i)&&String(i.date).startsWith('2027'));
- $('#c-lib').textContent=b.filter(done).length+' read · '+b.filter(i=>i.status==='reading').length+' on the desk';
- $('#c-news').textContent=a.filter(done).length+' read · '+of('note').length+' notes';
+ $('#c-lib').textContent=b.filter(done).length+' read · '+b.filter(i=>i.status==='reading').length+' open';
+ $('#c-news').textContent=a.filter(done).length+' read · '+of('note').length+' memos';
  $('#c-thr').textContent=f.filter(done).length+' films · '+v.filter(done).length+' videos';
  const lastFilm=f.filter(done).sort(byDate)[0];
- $('#mq').textContent=(lastFilm?lastFilm.title:'Your 2027 pictures').toUpperCase().slice(0,26);
- // window spines & mags reflect real counts
- const sp=b.filter(done).slice(0,24);
- $('#libspines').innerHTML=sp.map((x,i)=>{const w=[58,180,302][i%3],row=Math.floor(i/3)%2,k=Math.floor(i/6);const h=hash(x.title);return `<rect x="${w+6+k*9}" y="${row?262:216+((i/3|0)%2)}" width="7" height="${row?30:30}" fill="${CLOTH[h%CLOTH.length]}"/>`}).join('');
- $('#newsmags').innerHTML=a.filter(done).slice(0,10).map((x,i)=>`<rect x="${508+i*23}" y="${298+(i%2)*6}" width="20" height="28" fill="${MAG[hash(x.title)%MAG.length]}"/>`).join('');
- const vals=[[y(b).length,'books finished'],[y(a).length,'articles read'],[y(f).length,'films watched'],[y(v).length,'videos watched']];
- $('#year').innerHTML=vals.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+ $('#mq').textContent=(lastFilm?lastFilm.title:'Your 2027 pictures').toUpperCase().slice(0,24);
+ const lastArt=a.filter(done).sort(byDate)[0];$('#tk').textContent=(lastArt?lastArt.title:'Latest headlines').toUpperCase().slice(0,40);
+ $('#libspines').innerHTML=b.filter(done).slice(0,36).map((x,i)=>{const col=i%3,row=Math.floor(i/3)%3,k=Math.floor(i/9);return `<rect x="${66+col*110+k*9}" y="${[234,288,339][row]}" width="7" height="28" fill="${colorOf(x)}"/>`}).join('');
+ $('#newsmags').innerHTML=a.filter(done).slice(0,10).map((x,i)=>`<rect x="${508+i*23}" y="${306+(i%2)*6}" width="20" height="28" fill="${MAG[hash(x.title)%MAG.length]}"/>`).join('');
+ $('#year').innerHTML=[[y(b).length,'books finished'],[y(a).length,'articles read'],[y(f).length,'films watched'],[y(v).length,'videos watched']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+ $('#badges').innerHTML=BADGES.map(([ic,n,d,t])=>`<div class="bdg${t(c)?' on':''}" title="${d}"><i>${ic}</i>${n}</div>`).join('');
  const feed=all().sort((p,q)=>(q.updated||0)-(p.updated||0)).slice(0,6);
- $('#feed').innerHTML=feed.length?feed.map(i=>`<li><span class="tag">${esc(KINDS[i.kind]?.label||i.kind)}</span><button data-open="${esc(i.id)}">${esc(i.title)}</button><span class="stars">${stars(i.rating)}</span></li>`).join(''):'<li class="mute">Nothing logged yet. Start with whatever you are reading right now.</li>';
+ $('#feed').innerHTML=feed.length?feed.map(i=>`<li><span class="tag">${esc(i.kind==='video'?'YouTube':KINDS[i.kind]?.label||i.kind)}</span><button data-open="${esc(i.id)}">${esc(i.title)}</button><span class="stars">${stars(i.rating)}</span></li>`).join(''):'<li class="mute">Nothing logged yet. Try the command bar above.</li>';
  const t=$('#techo-due');
  if(!wk){t.innerHTML='<b>Techo wall</b><br><span class="mute">Your weekly photo wall opens with Week 1, starting Monday, December 28.</span> <a href="#techo">See the wall</a>';return}
  const w=S.weeks[wk.key],day=now.getDay();
@@ -607,68 +706,79 @@ function rHome(){
 function rLib(){
  const s=q.lib,bs=of('book').filter(i=>match(i,s));
  const reading=bs.filter(i=>i.status==='reading'),want=bs.filter(i=>i.status==='want'),fin=bs.filter(done).sort((a,b)=>when(a).localeCompare(when(b)));
- $('#reading').innerHTML=reading.length?reading.map(i=>{const c=CLOTH[hash(i.title)%CLOTH.length],p=i.pages?Math.min(100,Math.round(100*(i.progress||0)/i.pages)):0;
-  return `<button class="rb" data-open="${esc(i.id)}"><span class="c" style="background:${c}"></span><span><b>${esc(i.title)}</b><span class="small" style="opacity:.85">${esc(i.by)}${i.pages?' · p. '+(i.progress||0)+' of '+i.pages:''}</span>${i.pages?`<span class="prog"><i style="width:${p}%"></i></span>`:''}</span></button>`}).join(''):empty('Nothing open on the desk. Mark a book as Reading to set it here.');
- $('#tbr').innerHTML=want.length?want.slice(0,12).map(i=>{const h=hash(i.title),c=CLOTH[h%CLOTH.length];return `<button class="lying" data-open="${esc(i.id)}" style="background:${c};color:${lum(c)>.6?'#4b2140':'#fff'};width:${70+h%30}%">${esc(i.title)}</button>`}).join('')+(want.length>12?`<span class="small mute">and ${want.length-12} more</span>`:''):empty('Your to-be-read pile is empty.');
- const groups={};for(const i of fin){const k=i.date?parse(i.date).getFullYear()+'-'+pad(parse(i.date).getMonth()):'x';(groups[k]??=[]).push(i)}
- const keys=Object.keys(groups).sort();
- const spine=i=>{const h=hash(i.title+i.by),c=CLOTH[h%CLOTH.length],dark=lum(c)<.6,w=i.pages?Math.max(26,Math.min(60,i.pages/11)):28+h%22,ht=128+(h>>5)%40,ser=(h>>9)%2;
-  return `<div class="slot"><button class="spine" data-open="${esc(i.id)}" aria-label="${esc(i.title)}${i.by?' by '+esc(i.by):''}" style="width:${w|0}px;height:${ht}px;background-color:${c};color:${dark?'#fff':'#4b2140'};font-family:${ser?'Libre Baskerville,serif':'Oswald,sans-serif'}"><span class="t">${esc(i.title)}</span><span class="a">${esc((i.by||'').split(' ').pop())}</span><span class="r">${i.rating?'\u2665\uFE0E'+i.rating:''}</span></button></div>`};
- $('#shelves').innerHTML=keys.length?keys.map(k=>{const [y,m]=k.split('-');const l=k==='x'?'Undated':MONTHS[+m]+' '+y;
-  return `<div class="plate">${l} · ${groups[k].length}</div><div class="shelf">${groups[k].map(spine).join('')}<div class="slot"><div class="bookend"></div></div></div>`}).join('')
-  :`<div class="plate">${s?'No match':MONTHS[new Date().getMonth()]}</div><div class="shelf"><div class="empty-shelf">${s?'No finished book matches that search.':'Your first finished book of 2027 goes here.'}</div><div class="slot"><div class="bookend"></div></div></div><div class="shelf"><div class="slot" style="width:100%"></div></div>`;
- $('#lib-sub').textContent=fin.length?fin.length+' finished · '+reading.length+' reading · '+want.length+' waiting':'Finished books are shelved by the month you closed them.';
+ $$('#libmode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===libMode));
+ $('#reading').innerHTML=reading.length?reading.map(i=>{const p=i.pages?Math.min(100,Math.round(100*(i.progress||0)/i.pages)):0;
+  return `<div class="rb"><div class="ring" style="--p:${p}"><span>${i.pages?p+'%':'—'}</span></div><div><button class="tl" data-open="${esc(i.id)}">${esc(i.title)}</button><span class="small mute">${esc(i.by)}${i.pages?' · p. '+(i.progress||0)+' of '+i.pages:''}</span>
+   <div class="acts">${i.pages?`<button class="btn sm" data-pg="${esc(i.id)}" data-n="10">+10 p</button><button class="btn sm" data-pg="${esc(i.id)}" data-n="25">+25 p</button>`:''}<button class="btn sm" data-finish="${esc(i.id)}">Finished</button></div></div></div>`}).join(''):empty('Nothing open. Mark a book as Reading to track it here.');
+ $('#tbr').innerHTML=want.length?want.slice(0,12).map(i=>{const h=hash(i.title),c=colorOf(i);return `<button class="lying" data-open="${esc(i.id)}" style="background:${c};color:${lum(c)>.6?'#1a1026':'#fff'};width:${70+h%30}%">${esc(i.title)}</button>`}).join('')+(want.length>12?`<span class="small mute">and ${want.length-12} more</span>`:''):empty('Your to-be-read pile is empty.');
+ const groups=new Map(),add=(k,l,i)=>{if(!groups.has(k))groups.set(k,{l,items:[]});groups.get(k).items.push(i)};
+ if(libMode==='month')for(const i of fin){if(i.date){const d=parse(i.date);add(d.getFullYear()+'-'+pad(d.getMonth()),MONTHS[d.getMonth()]+' '+d.getFullYear(),i)}else add('x','Undated',i)}
+ if(libMode==='rating')for(const i of [...fin].sort((a,b)=>(b.rating||0)-(a.rating||0)))add(i.rating||0,i.rating?stars(i.rating):'Unrated',i);
+ if(libMode==='color')for(const i of [...fin].sort((a,b)=>hue(colorOf(a))-hue(colorOf(b))))add('c','Spectrum',i);
+ if(libMode==='author')for(const i of [...fin].sort((a,b)=>(a.by||'~').localeCompare(b.by||'~')))add(i.by||'~',i.by||'Unknown author',i);
+ const keys=[...groups.keys()];if(libMode==='month')keys.sort();
+ const spine=i=>{const h=hash(i.title+i.by),c=colorOf(i),dark=lum(c)<.6,w=i.pages?Math.max(26,Math.min(60,i.pages/11)):28+h%22,ht=128+(h>>5)%40;
+  return `<div class="slot"><button class="spine" data-open="${esc(i.id)}" aria-label="${esc(i.title)}${i.by?' by '+esc(i.by):''}" style="width:${w|0}px;height:${ht}px;background-color:${c};color:${dark?'#fff':'#1a1026'};box-shadow:0 0 12px ${c}66"><span class="t">${esc(i.title)}</span><span class="a">${esc((i.by||'').split(' ').pop())}</span><span class="r">${i.rating?H+i.rating:''}</span></button></div>`};
+ $('#shelves').innerHTML=keys.length?keys.map(k=>{const g=groups.get(k);return `<div class="plate">${esc(g.l)} · ${g.items.length}</div><div class="shelf">${g.items.map(spine).join('')}<div class="slot"><div class="endcap"></div></div></div>`}).join('')
+  :`<div class="plate">${s?'No match':MONTHS[new Date().getMonth()]}</div><div class="shelf"><div class="empty-shelf">${s?'No finished book matches that search.':'Your first finished book of 2027 lights up here.'}</div><div class="slot"><div class="endcap"></div></div></div><div class="shelf"><div class="slot" style="width:100%"></div></div>`;
+ $('#lib-sub').textContent=fin.length?fin.length+' finished · '+reading.length+' reading · '+want.length+' waiting':'Click a spine to pull it off the shelf.';
 }
 
 function paper(i){
- const h=hash(i.title+i.by),t=h%3,r=((h>>4)%7-3)*.8;
- const s=stars(i.rating);
- if(t===1){const c=MAG[h%MAG.length];return `<button class="paper mag" data-open="${esc(i.id)}" style="--r:${r}deg;background:linear-gradient(160deg,${c},#4b214055)"><span class="m">${esc(i.by||'Magazine')}</span><span class="h">${esc(i.title)}</span><span class="s" style="color:#fff">${s}</span></button>`}
- if(t===2)return `<button class="paper tab" data-open="${esc(i.id)}" style="--r:${r}deg"><span class="m">${esc(i.by||'Daily')}</span><span class="h">${esc(i.title)}</span><span class="cols"></span><span class="s">${s}</span></button>`;
- return `<button class="paper" data-open="${esc(i.id)}" style="--r:${r}deg"><span class="m">${esc(i.by||'The Daily')}</span><span class="h">${esc(i.title)}</span><span class="cols"></span><span class="s">${s} ${fmt(i.date)}</span></button>`;
+ const h=hash(i.title+i.by),t=h%3,r=(((h>>4)%7)-3)*.8,s=stars(i.rating),st=`data-rot="${r}" style="transform:rotate(${r}deg)`;
+ if(t===1){const c=MAG[h%MAG.length];return `<button class="paper mag" data-open="${esc(i.id)}" ${st};background:linear-gradient(160deg,${c},#1a1026)"><span class="m">${esc(i.by||'Magazine')}</span><span class="h">${esc(i.title)}</span><span class="s">${s}</span></button>`}
+ if(t===2)return `<button class="paper tab" data-open="${esc(i.id)}" ${st}"><span class="m">${esc(i.by||'Daily')}</span><span class="h">${esc(i.title)}</span><span class="cols"></span><span class="s">${s}</span></button>`;
+ return `<button class="paper" data-open="${esc(i.id)}" ${st}"><span class="m">${esc(i.by||'The Daily')}</span><span class="h">${esc(i.title)}</span><span class="cols"></span><span class="s">${s} ${fmt(i.date)}</span></button>`;
 }
 function rNews(){
  const s=q.news,as=of('article').filter(i=>match(i,s)),ns=of('note').filter(i=>match(i,s)).sort((a,b)=>(b.updated||0)-(a.updated||0));
- const read=as.filter(done).sort(byDate),saved=as.filter(i=>!done(i)).sort(byDate);
+ const readAll=as.filter(done).sort(byDate),saved=as.filter(i=>!done(i)).sort(byDate);
+ const pubs=[...new Set(readAll.map(i=>i.by).filter(Boolean))].sort();
+ if(pub&&!pubs.includes(pub))pub='';
+ $('#pubs').innerHTML=pubs.length>1?[['','All']].concat(pubs.map(p=>[p,p])).map(([v,l])=>`<button data-pub="${esc(v)}" aria-pressed="${v===pub}">${esc(l)}</button>`).join(''):'';
+ const read=pub?readAll.filter(i=>i.by===pub):readAll;
+ $('#ticker').textContent=readAll.length?readAll.slice(0,8).map(i=>'◆ '+i.title.toUpperCase()+(i.by?' — '+i.by.toUpperCase():'')).join('     '):'◆ STAY CURIOUS     ◆ LOG YOUR FIRST ARTICLE OF 2027     ◆ NEWS · MAGS · MEMOS';
  $('#rack').innerHTML=read.length?read.map(paper).join(''):`<div class="empty-rack">${s?'No article matches that search.':'The racks are empty. Log the first article you read in 2027.'}</div>`;
- $('#notes').innerHTML=ns.length?ns.slice(0,12).map(i=>`<li><button data-open="${esc(i.id)}">${esc(i.title)}</button></li>`).join(''):'<li style="font:500 20px/28px Caveat,cursive;opacity:.7">Jot anything here…</li>';
- $('#bundle').innerHTML=saved.length?saved.map(i=>`<button class="fold" data-open="${esc(i.id)}">${esc(i.title)}${i.by?' · '+esc(i.by):''}</button>`).join(''):'<p style="color:#ffe3ec;margin:0;font-size:14px">Nothing saved. Add an article as Saved for later.</p>';
+ $('#notes').innerHTML=ns.length?ns.slice(0,12).map(i=>`<li><button data-open="${esc(i.id)}">${esc(i.title)}</button></li>`).join(''):'<li class="mute" style="font-size:14px">No memos yet.</li>';
+ $('#bundle').innerHTML=saved.length?saved.map(i=>`<div class="qrow"><button class="fold" data-open="${esc(i.id)}">${esc(i.title)}${i.by?' · '+esc(i.by):''}</button><button class="btn" data-readnow="${esc(i.id)}" aria-label="Mark ${esc(i.title)} as read">Read ✓</button></div>`).join(''):'<p class="mute" style="margin:0;font-size:14px">Queue is empty. Add an article as Saved for later.</p>';
 }
 
 function poster(i,big){
- const h=hash(i.title+i.by),c1=MAG[h%MAG.length],c2=CLOTH[(h>>3)%CLOTH.length];
- return `<${big?'div':'button'} class="poster"${big?'':` data-open="${esc(i.id)}"`} style="background:linear-gradient(${150+h%60}deg,${c1},${c2} 75%,#7a3a62)"><span class="pd">${esc(i.by||'')}</span><span class="pt">${esc(i.title)}</span><span><span class="stars">${stars(i.rating)}</span><br><span class="pd">${fmt(i.date)}</span></span></${big?'div':'button'}>`;
+ const h=hash(i.title+i.by),c1=MAG[h%MAG.length],c2=CLOTH[(h>>3)%CLOTH.length],tag=big?'div':'button';
+ return `<${tag} class="poster"${big?'':` data-open="${esc(i.id)}"`} style="background:linear-gradient(${150+h%60}deg,${c1},${c2} 65%,#0c0714)"><span class="pd">${esc(i.by||'')}</span><span class="pt">${esc(i.title)}</span><span><span class="stars">${stars(i.rating)}</span><br><span class="pd">${fmt(i.date)}</span></span></${tag}>`;
 }
 function rThr(){
  const s=q.thr,fs=of('film').filter(i=>match(i,s)),vs=of('video').filter(i=>match(i,s));
- const wf=fs.filter(done).sort(byDate),wv=vs.filter(done).sort(byDate);
- const latest=[...wf,...wv].sort(byDate)[0];
- const wkN=weekOf(today());const thisWeek=wkN?[...wf,...wv].filter(i=>i.date>=wkN.a&&i.date<=wkN.b).length:0;
- $('#mboard').innerHTML=latest?`<small>Now showing</small>${esc(latest.title)}<small style="color:#4b2140;letter-spacing:.1em">${stars(latest.rating)||'Not yet rated'} · ${thisWeek} this week</small>`:'<small>Now showing</small>Your 2027 pictures<small style="color:#4b2140;letter-spacing:.1em">Log a film to light the marquee</small>';
- $('#screen').innerHTML=latest?`${poster(latest,true)}<div><div class="small" style="opacity:.7">${latest.kind==='video'?'Screen 2 · YouTube':'Screen 1 · Feature'} · ${fmt(latest.date)}</div><h3>${esc(latest.title)}</h3><div class="stars" style="font-size:20px">${stars(latest.rating)}</div>${latest.review?`<q>${esc(latest.review)}</q>`:''}<button class="btn" style="margin-top:12px;background:#4b2140;color:#fff6ea;border-color:#4b2140" data-open="${esc(latest.id)}">Open review</button></div>`
-  :`<div></div><div><h3>The house lights are up</h3><p>Add a film or a YouTube video you watched and it plays here.</p></div>`;
+ const wf=fs.filter(done).sort(byDate),wv=vs.filter(done).sort(byDate),latest=[...wf,...wv].sort(byDate)[0];
+ const wkN=weekOf(today()),thisWeek=wkN?[...wf,...wv].filter(i=>i.date>=wkN.a&&i.date<=wkN.b).length:0;
+ $('#mboard').innerHTML=latest?`<small>Now showing</small>${esc(latest.title)}<small style="color:#e9d5ff">${stars(latest.rating)||'Not yet rated'} · ${thisWeek} this week</small>`:'<small>Now showing</small>Your 2027 pictures<small style="color:#e9d5ff">Log a film to light the marquee</small>';
+ $('#screen').innerHTML=latest?`${poster(latest,true)}<div><div class="small" style="opacity:.7">${latest.kind==='video'?'Screen 2 · YouTube':'Screen 1 · Feature'} · ${fmt(latest.date)}</div><h3>${esc(latest.title)}</h3><div class="stars" style="font-size:20px;color:#c0267a">${stars(latest.rating)}</div>${latest.review?`<q>${esc(latest.review)}</q>`:''}<button class="btn y" style="margin-top:12px" data-open="${esc(latest.id)}">Open review</button></div>`
+  :`<div></div><div><h3>House lights are up</h3><p>Add a film or a YouTube video you watched and it plays here.</p></div>`;
  $('#posters').innerHTML=wf.length?wf.map(i=>poster(i)).join(''):empty(s?'No film matches that search.':'No films yet. Your posters will hang here.');
- $('#tickets').innerHTML=wv.length?wv.slice(0,30).map(i=>`<button class="ticket" data-open="${esc(i.id)}"><span class="stub">ADMIT ONE</span><span class="tb"><b>${esc(i.title)}</b><span class="small">${esc(i.by)} · ${fmt(i.date)}</span> <span class="stars">${stars(i.rating)}</span></span></button>`).join(''):empty('No videos yet. Each one you log prints a ticket.');
+ $('#tickets').innerHTML=wv.length?wv.slice(0,30).map(i=>`<button class="ticket" data-open="${esc(i.id)}"><span class="stub">ADMIT ONE</span><span class="tb"><b>${esc(i.title)}</b><span class="small mute">${esc(i.by)} · ${fmt(i.date)}</span> <span class="stars">${stars(i.rating)}</span></span></button>`).join(''):empty('No videos yet. Each one you log prints a ticket.');
  const soon=[...fs,...vs].filter(i=>!done(i));
- $('#soon').innerHTML=soon.length?soon.map(i=>`<button data-open="${esc(i.id)}">${esc(i.title)}${i.kind==='video'?' · YT':''}</button>`).join(''):'<span style="opacity:.6">Nothing on the watchlist</span>';
+ $('#soon').innerHTML=soon.length?soon.map(i=>`<button data-open="${esc(i.id)}">${esc(i.title)}${i.kind==='video'?' · YT':''}</button>`).join(''):'<span class="mute">Nothing on the watchlist</span>';
 }
 
 function weekItems(w){return all().filter(i=>i.kind!=='note'?(done(i)&&i.date>=w.a&&i.date<=w.b):(when(i)>=w.a&&when(i)<=w.b))}
 const photoSrc=w=>w?.assetId?'/_blob/'+encodeURIComponent(w.assetId):(w?.photo||'');
 function rTecho(){
- const t=today();
- $('#wall').innerHTML=WEEKS.map(w=>{const d=S.weeks[w.key],src=photoSrc(d),n=weekItems(w).length,h=hash(w.key);
+ const t=today();let n=0;
+ $('#yearbar').innerHTML=WEEKS.map(w=>{const on=!!photoSrc(S.weeks[w.key]);n+=on;return `<i class="${on?'on':''}${t>=w.a&&t<=w.b?' now':''}"></i>`}).join('');
+ $('#techo-count').innerHTML=`<b style="font-size:28px;color:var(--mag)">${n}</b> / 53 weeks photographed`;
+ $('#wall').innerHTML=WEEKS.map(w=>{const d=S.weeks[w.key],src=photoSrc(d),c=weekItems(w).length,h=hash(w.key);
   const cls=(t>=w.a&&t<=w.b?' now':'')+(w.a>t?' fut':'');
-  return `<button class="pol${cls}" data-week="${w.key}" style="--r:${(h%7-3)*.6}deg;--tape:${TAPE[h%TAPE.length]}" aria-label="Week ${w.n}"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:(w.a>t?'':'Add photo')}</div><div class="wl"><span>Week ${w.n}</span><span>${d?.copied?'<span class="check">✓</span>':''}</span></div><div class="wd">${fmt(w.a)} – ${fmt(w.b)}${n?' · '+n+' logged':''}</div></button>`}).join('');
+  return `<button class="pol${cls}" data-week="${w.key}" style="--r:${(h%7-3)*.6}deg" aria-label="Week ${w.n}"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:(w.a>t?'':'Drop a photo<br>or tap to add')}</div><div class="wl"><span>Week ${w.n}</span><span>${d?.copied?'<span class="check">✓</span>':''}</span></div><div class="wd">${fmt(w.a)} – ${fmt(w.b)}${c?' · '+c+' logged':''}</div></button>`}).join('');
 }
 
 /* ---------- editor ---------- */
 let edId=null,edKind='book',edRating=0;
-function drawRate(){$('#rate').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-r="${n}" class="${n<=edRating?'on':''}" aria-label="${n} star${n>1?'s':''}" aria-pressed="${n===edRating}">\u2665\uFE0E</button>`).join('')}
+function drawRate(){$('#rate').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-r="${n}" class="${n<=edRating?'on':''}" aria-label="${n} heart${n>1?'s':''}" aria-pressed="${n===edRating}">${H}</button>`).join('')}
 function openEditor(id,kind,draft){
  const it=draft||(id?S.items[id]:null)||{kind};edId=id;edKind=it.kind||kind;const K=KINDS[edKind];
+ if(!K)return;
  $('#ed-h').textContent=(id?'Edit ':'Log a ')+K.label;
- $('#t-by').textContent=K.by;$('#t-date').textContent=K.dl;$('#t-notes').textContent=edKind==='note'?'Note':'Notes';
+ $('#t-by').textContent=K.by;$('#t-date').textContent=K.dl;$('#t-notes').textContent=edKind==='note'?'Memo':'Notes';
  $('#f-status').innerHTML=K.st.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
  $('#f-status').closest('label').classList.toggle('hide',edKind==='note');
  $$('#ed [data-k]').forEach(e=>e.classList.toggle('hide',!e.dataset.k.split(' ').includes(edKind)));
@@ -687,23 +797,69 @@ function readEditor(){
  return{kind:edKind,title:$('#f-title').value.trim(),by:$('#f-by').value.trim(),status:edKind==='note'?'note':$('#f-status').value,url:$('#f-url').value.trim(),
   pages:num($('#f-pages').value),progress:num($('#f-progress').value),start:$('#f-start').value,date:$('#f-date').value,rating:edRating,review:$('#f-review').value,notes:$('#f-notes').value};
 }
+function finalize(o,old){
+ if(o.status===KINDS[o.kind].done&&!o.date)o.date=today();
+ if(o.kind==='note'&&!o.date)o.date=today();
+ if(o.url&&!/^https:\/\//i.test(o.url))o.url=/^[a-z]+:/i.test(o.url)?'':'https://'+o.url;
+ if(o.kind==='book'&&o.status==='finished'&&o.pages)o.progress=o.pages;
+ o.created=old?.created||Date.now();o.updated=Date.now();
+ return o.kind!=='note'&&((done(o)&&!(old&&done(old)))||(o.rating===5&&old?.rating!==5));
+}
 $('#f-status').addEventListener('change',()=>{if($('#f-status').value===KINDS[edKind].done&&!$('#f-date').value)$('#f-date').value=today()});
 $('#rate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.r;edRating=edRating===n?0:n;drawRate();$(`#rate [data-r="${n}"]`).focus()});
 $('#ed-form').addEventListener('submit',e=>{
  e.preventDefault();const o=readEditor();
  if(!o.title){$('#f-title').focus();return}
- if(o.status===KINDS[o.kind].done&&!o.date)o.date=today();
- if(o.kind==='note'&&!o.date)o.date=today();
- if(o.url&&!/^https:\/\//i.test(o.url))o.url=/^[a-z]+:/i.test(o.url)?'':'https://'+o.url;
- if(o.kind==='book'&&o.status==='finished'&&o.pages)o.progress=o.pages;
- const old=edId?S.items[edId]:null,id=edId||newId();
- o.created=old?.created||Date.now();o.updated=Date.now();
- $('#ed').close();edId=null;put(id,o);
+ const old=edId?S.items[edId]:null,id=edId||newId(),cel=finalize(o,old);
+ $('#ed').close();edId=null;put(id,o);if(cel)burst();
 });
 $('#ed-cancel').onclick=()=>{$('#ed').close();edId=null};
+$('#ed').addEventListener('close',()=>$$('.spine.pull').forEach(s=>s.classList.remove('pull')));
 $('#ed-del').onclick=()=>{const id=edId;$('#ed').close();edId=null;if(id)del(id)};
 
-/* ---------- week dialog ---------- */
+/* ---------- quick log command ---------- */
+const KW={book:'book',b:'book',books:'book',article:'article',a:'article',art:'article',film:'film',f:'film',movie:'film',m:'film',video:'video',v:'video',yt:'video',youtube:'video',note:'note',n:'note',memo:'note'};
+const QSTAT={book:{reading:'reading',want:'want',tbr:'want'},article:{saved:'saved',later:'saved',queue:'saved'},film:{watchlist:'watchlist',later:'watchlist'},video:{watchlist:'watchlist',later:'watchlist'}};
+function parseCmd(str){
+ let t=str.trim();if(!t)return null;
+ const w0=t.split(/\s+/)[0],kind0=KW[w0.toLowerCase()],kind=kind0||'note';
+ if(kind0)t=t.slice(w0.length).trim();
+ let status=KINDS[kind].done;const w2=(t.split(/\s+/)[0]||'').toLowerCase();
+ if(QSTAT[kind]?.[w2]){status=QSTAT[kind][w2];t=t.slice(w2.length).trim()}
+ let rating=0;const rm=t.match(/\s*([1-5])\s*\/\s*5\s*$/);
+ if(rm){rating=+rm[1];t=t.slice(0,rm.index).trim()}
+ let by='';const bm=t.match(/\s+by\s+(.+)$/i);if(bm){by=bm[1].trim();t=t.slice(0,bm.index).trim()}
+ if(!t)return null;
+ return{kind,title:t,by,status:kind==='note'?'note':status,rating,url:'',pages:null,progress:null,start:kind==='book'&&status==='reading'?today():'',date:'',review:'',notes:''};
+}
+const describe=o=>o?`Will log <b>${esc(KINDS[o.kind].label)}</b> · ${esc(o.title)}${o.by?' · '+esc(o.by):''}${o.rating?' · '+stars(o.rating):''} · ${esc(KINDS[o.kind].st.find(s=>s[0]===o.status)?.[1]||'')}${o.status===KINDS[o.kind].done&&o.kind!=='note'?' today':''}. Press Enter.`:'';
+function runCmd(input,hint){
+ const o=parseCmd(input.value);if(!o){input.focus();return false}
+ const id=newId(),cel=finalize(o,null);put(id,o);input.value='';hint.innerHTML='Logged. Type the next one.';
+ if(cel)burst();toast('Logged “'+o.title+'”',()=>openEditor(id),'Edit');return true;
+}
+$('#cmd-in').addEventListener('input',e=>{$('#cmd-hint').innerHTML=describe(parseCmd(e.target.value))||'Type and press Enter. Start with <b>book</b>, <b>article</b>, <b>film</b>, <b>video</b> or <b>note</b>.'});
+$('#cmd-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runCmd(e.target,$('#cmd-hint'))}});
+$('#cmdd-in').addEventListener('input',e=>{$('#cmdd-hint').innerHTML=describe(parseCmd(e.target.value))});
+$('#cmdd-form').addEventListener('submit',e=>{e.preventDefault();if(runCmd($('#cmdd-in'),$('#cmdd-hint')))$('#cmdd').close()});
+const openCmd=()=>{$('#cmdd-hint').textContent='';if(!$('#cmdd').open)$('#cmdd').showModal();setTimeout(()=>$('#cmdd-in').focus(),30)};
+$('#kbtn').onclick=openCmd;
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openCmd()}
+ else if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')&&!document.querySelector('dialog[open]')){e.preventDefault();openCmd()}});
+
+/* ---------- spinners ---------- */
+function spin(out,list,btn){
+ if(!list.length){out.textContent='Nothing queued yet';return}
+ const pick=list[Math.floor(Math.random()*list.length)];btn.disabled=true;out.classList.remove('won');
+ let n=0;const steps=RM?1:18;
+ const tick=()=>{n++;const it=n>=steps?pick:list[Math.floor(Math.random()*list.length)];out.textContent=it.title;
+  if(n<steps)setTimeout(tick,40+n*n*1.4);else{out.classList.add('won');btn.disabled=false;const r=btn.getBoundingClientRect();burst(r.left+r.width/2,r.top);toast('Up next: '+pick.title,()=>openEditor(pick.id),'Open')}};
+ tick();
+}
+$('#spin-b-btn').onclick=e=>spin($('#spin-b'),of('book').filter(i=>i.status==='want'),e.currentTarget);
+$('#spin-f-btn').onclick=e=>spin($('#spin-f'),of('film','video').filter(i=>!done(i)),e.currentTarget);
+
+/* ---------- week dialog + drop upload ---------- */
 let wkKey=null,wkPending=null;
 function openWeek(key){
  const w=WEEKS.find(x=>x.key===key);if(!w)return;wkKey=key;wkPending=null;const d=S.weeks[key]||{};
@@ -711,42 +867,59 @@ function openWeek(key){
  const src=photoSrc(d);$('#wk-img').src=src||'';$('#wk-img').classList.toggle('hide',!src);
  $('#wk-file').value='';$('#wk-msg').textContent=mode==='db'&&!assets?'Photo uploads are not available in this view.':'';
  const its=weekItems(w);
- $('#wk-list').innerHTML=its.length?its.sort((a,b)=>when(a).localeCompare(when(b))).map(i=>`<li>${esc(fmt(when(i)))} · ${esc(KINDS[i.kind]?.label)}: <b>${esc(i.title)}</b>${i.by?' — '+esc(i.by):''} ${stars(i.rating)}</li>`).join(''):'<li class="mute" style="list-style:none;margin-left:-18px;color:#6d604c">Nothing logged this week yet.</li>';
+ $('#wk-list').innerHTML=its.length?its.sort((a,b)=>when(a).localeCompare(when(b))).map(i=>`<li>${esc(fmt(when(i)))} · ${esc(KINDS[i.kind]?.label)}: <b>${esc(i.title)}</b>${i.by?' — '+esc(i.by):''} <span class="stars">${stars(i.rating)}</span></li>`).join(''):'<li class="mute" style="list-style:none;margin-left:-18px">Nothing logged this week yet.</li>';
  $('#wk-note').value=d.note||'';$('#wk-copied').checked=!!d.copied;
  $('#wk').showModal();
 }
 function shrink(file,max,q){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);c.toBlob(b=>b?res({blob:b,url:c.toDataURL('image/jpeg',q)}):rej(),'image/jpeg',q)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
+async function preparePhoto(file,key,msg){
+ const isLocal=mode!=='db',r=await shrink(file,isLocal?900:1800,isLocal?.7:.85);
+ if(isLocal)return{pending:{photo:r.url},blob:r.blob};
+ if(!assets)throw new Error('Photo uploads are not available in this view.');
+ msg?.('Uploading…');
+ const a=await assets.upload(new File([r.blob],'techo-'+key+'.jpg',{type:'image/jpeg'}));
+ return{pending:{assetId:a.id},blob:r.blob};
+}
 $('#wk-file').addEventListener('change',async()=>{
- const f=$('#wk-file').files[0];if(!f)return;
- $('#wk-msg').textContent='Preparing photo…';
- try{
-  const local=mode!=='db';const r=await shrink(f,local?900:1800,local?.7:.85);
-  $('#wk-img').src=URL.createObjectURL(r.blob);$('#wk-img').classList.remove('hide');
-  if(local){wkPending={photo:r.url};$('#wk-msg').textContent='Ready. Save the week to keep it.';return}
-  if(!assets){$('#wk-msg').textContent='Photo uploads are not available in this view.';return}
-  $('#wk-msg').textContent='Uploading…';$('#wk-save').disabled=true;
-  const a=await assets.upload(new File([r.blob],'techo-'+wkKey+'.jpg',{type:'image/jpeg'}));
-  wkPending={assetId:a.id};$('#wk-msg').textContent='Uploaded. Save the week to keep it.';
- }catch(e){$('#wk-msg').textContent=e?.message||'That photo could not be used. Try a JPEG or PNG.'}
+ const f=$('#wk-file').files[0];if(!f)return;const m=t=>$('#wk-msg').textContent=t;
+ m('Preparing photo…');$('#wk-save').disabled=true;
+ try{const r=await preparePhoto(f,wkKey,m);wkPending=r.pending;$('#wk-img').src=URL.createObjectURL(r.blob);$('#wk-img').classList.remove('hide');m('Ready. Save the week to keep it.')}
+ catch(e){m(e?.message||'That photo could not be used. Try a JPEG or PNG.')}
  finally{$('#wk-save').disabled=false}
 });
 $('#wk-form').addEventListener('submit',e=>{
- e.preventDefault();const d={...(S.weeks[wkKey]||{})};
+ e.preventDefault();const d={...(S.weeks[wkKey]||{})},had=!!photoSrc(d);
  if(wkPending){delete d.photo;delete d.assetId;Object.assign(d,wkPending)}
  d.note=$('#wk-note').value;d.copied=$('#wk-copied').checked;d.updated=Date.now();
- const k=wkKey;$('#wk').close();wkKey=null;putWeek(k,d);
+ const k=wkKey;$('#wk').close();wkKey=null;putWeek(k,d);if(!had&&wkPending)burst();
 });
 $('#wk-cancel').onclick=()=>{$('#wk').close();wkKey=null};
+const wall=$('#wall');
+wall.addEventListener('dragover',e=>{const p=e.target.closest('.pol');if(!p)return;e.preventDefault();$$('.pol.drop').forEach(x=>x!==p&&x.classList.remove('drop'));p.classList.add('drop')});
+wall.addEventListener('dragleave',e=>{const p=e.target.closest('.pol');if(p&&!p.contains(e.relatedTarget))p.classList.remove('drop')});
+wall.addEventListener('drop',async e=>{
+ const p=e.target.closest('.pol');if(!p)return;e.preventDefault();p.classList.remove('drop');
+ const f=[...(e.dataTransfer?.files||[])].find(x=>x.type.startsWith('image/'));if(!f){toast('Drop an image file.');return}
+ const key=p.dataset.week,n=+key.slice(1);toast('Adding photo to week '+n+'…');
+ try{const r=await preparePhoto(f,key);const d={...(S.weeks[key]||{})};delete d.photo;delete d.assetId;Object.assign(d,r.pending,{updated:Date.now()});await putWeek(key,d);burst(e.clientX,e.clientY);toast('Week '+n+' photo saved.')}
+ catch(err){toast(err?.message||'That photo could not be used.')}
+});
 
 /* ---------- wiring ---------- */
 document.addEventListener('click',e=>{
+ const sp=e.target.closest('.spine');if(sp){e.preventDefault();if(RM){openEditor(sp.dataset.open);return}sp.classList.add('pull');setTimeout(()=>openEditor(sp.dataset.open),260);return}
  const o=e.target.closest('[data-open]');if(o){e.preventDefault();openEditor(o.dataset.open);return}
  const a=e.target.closest('[data-add]');if(a){openEditor(null,a.dataset.add);return}
- const w=e.target.closest('[data-week]');if(w){openWeek(w.dataset.week)}
+ const w=e.target.closest('[data-week]');if(w){openWeek(w.dataset.week);return}
+ const m=e.target.closest('#libmode [data-m]');if(m){libMode=m.dataset.m;render();return}
+ const pb=e.target.closest('[data-pub]');if(pb){pub=pb.dataset.pub;render();return}
+ const pg=e.target.closest('[data-pg]');if(pg){const id=pg.dataset.pg,it={...S.items[id]},n=Math.min(it.pages||Infinity,(it.progress||0)+(+pg.dataset.n));it.progress=n;it.updated=Date.now();
+  if(it.pages&&n>=it.pages){it.status='finished';it.date=it.date||today();put(id,it);burst();toast('Finished “'+it.title+'”! Add a review?',()=>openEditor(id),'Review')}else put(id,it);return}
+ const fi=e.target.closest('[data-finish]');if(fi){const id=fi.dataset.finish,it={...S.items[id],status:'finished',date:today(),updated:Date.now()};if(it.pages)it.progress=it.pages;put(id,it);burst();toast('Finished “'+it.title+'”! Add a review?',()=>openEditor(id),'Review');return}
+ const rn=e.target.closest('[data-readnow]');if(rn){const id=rn.dataset.readnow,it={...S.items[id],status:'read',date:today(),updated:Date.now()};put(id,it);burst();toast('Moved to the racks. Rate it?',()=>openEditor(id),'Rate');return}
 });
 for(const[k,id]of[['lib','#q-lib'],['news','#q-news'],['thr','#q-thr']])$(id).addEventListener('input',e=>{q[k]=e.target.value.trim().toLowerCase();render()});
-const go=()=>{route=location.hash.slice(1);render();scrollTo(0,0)};
-addEventListener('hashchange',go);
+addEventListener('hashchange',()=>{route=location.hash.slice(1);render();scrollTo(0,0)});
 route=location.hash.slice(1);
 
 /* keep an open entry through page updates */
