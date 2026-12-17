@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Consumed 2027</title>
-<meta name="claude:search" content="A personal media diary for the year, styled as a purple neon cyberpunk city at night. Log books, articles, films and YouTube videos, rate them with hearts and write reviews and notes. Books glow on lit shelves in The Stacks, articles hang in a neon newsstand with a scrolling ticker, and films play in a theater whose curtains open. It has a quick-log command bar, levels, badges, random next-pick spinners and a weekly wall of planner photos.">
+<meta name="claude:search" content="A personal media diary for the year, styled as a purple neon cyberpunk city at night. Log books, articles, films and YouTube videos, rate them with hearts and write reviews and notes. Books stand on a wooden library bookcase trimmed with neon, articles hang in a neon newsstand with a scrolling ticker, and films play in a theater whose curtains open. It has a quick-log command bar, levels, badges, random next-pick spinners and a weekly wall of planner photos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Chakra+Petch:wght@500;600;700&family=Monoton&family=Oswald:wght@500;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Chakra+Petch:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Monoton&family=Oswald:wght@500;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0c0714;--bg2:#140b22;--panel:#1a1030;--line:#3a2560;--ink:#f1eaff;--mute:#ad9bd0;--vio:#a855f7;--vio2:#7c3aed;--lil:#d8b4fe;--mag:#ff3ea5;--cyan:#38e8ff;--paper:#f4effa}
 *{box-sizing:border-box;min-width:0}
@@ -110,27 +110,35 @@ h2.room{font:700 clamp(34px,5vw,52px)/1.05 "Chakra Petch",sans-serif;text-shadow
 .chips button[aria-pressed=true]{border-color:var(--mag);color:#fff;box-shadow:0 0 12px #ff3ea566}
 
 /* library */
-#library{background:radial-gradient(ellipse at 20% 0,#2b1150 0,#130a24 55%,#0c0714 100%)}
+#library{background:radial-gradient(ellipse at 75% 0,#5b2a9a55,transparent 55%),repeating-linear-gradient(90deg,#1a1020 0 118px,#120a17 118px 122px),#160d1c}
+#library h2.room{font-family:"Libre Baskerville",serif;font-weight:700}
 .lib{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:24px}
 @media(max-width:920px){.lib{grid-template-columns:minmax(0,1fr)}}
-.case{background:#120a20;border:1px solid #3a2560;border-radius:14px;padding:16px 16px 0;box-shadow:0 0 0 1px #0006,0 30px 70px #000a,inset 0 0 60px #7c3aed22}
-.plate{display:inline-flex;gap:8px;align-items:center;font:600 13px "Chakra Petch",sans-serif;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase;margin:6px 0 8px}
-.plate::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
-.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;row-gap:16px;padding:0 10px 16px;margin:0 -6px 12px;background:repeating-linear-gradient(180deg,#0e0819 0 170px,#2c1b4a 170px 180px,#e9d5ff 180px 181px,#a855f7 181px 183px,#a855f733 183px 186px),#0e0819}
+.case{position:relative;background:linear-gradient(90deg,#24140d,#4a2a1a 3%,#3a2014 50%,#4a2a1a 97%,#24140d);border-radius:10px 10px 0 0;padding:0 18px;box-shadow:0 30px 70px #000a,0 0 40px #a855f733}
+.crown{height:46px;margin:0 -24px 12px;background:linear-gradient(#5a3522,#38200f);border-radius:8px 8px 2px 2px;border-bottom:3px solid #a855f7;box-shadow:0 4px 16px #a855f7aa;display:flex;align-items:center;justify-content:center}
+.crown span{font:700 14px "Libre Baskerville",serif;letter-spacing:.3em;color:#2b1a08;background:linear-gradient(#f0d78f,#b8903c);padding:5px 14px;border-radius:3px;box-shadow:inset 0 1px #fff8}
+.plinth{height:22px;margin:0 -24px;background:linear-gradient(#4a2a1a,#24140d);border-top:3px solid #2b170c}
+.plate{display:inline-block;font:700 13px/1 "Libre Baskerville",serif;color:#2b1a08;background:linear-gradient(#f0d78f,#b8903c);padding:6px 12px;border-radius:3px;margin:6px 0 8px;box-shadow:inset 0 1px #fff8,0 0 10px #f0d78f55}
+.shelf{display:flex;flex-wrap:wrap;align-items:flex-end;row-gap:18px;padding:0 10px 18px;margin:0 -6px 12px;background:repeating-linear-gradient(180deg,#120912 0 170px,#8a5a36 170px 172px,#5e3a22 172px 184px,#e9d5ff 184px 185px,#a855f7 185px 187px,#a855f722 187px 188px),#120912;box-shadow:inset 0 14px 24px #000c,inset 0 0 50px #7c3aed22}
 .slot{height:170px;display:flex;align-items:flex-end}
 .spine{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0 8px;margin-right:3px;border-radius:3px 3px 1px 1px;transition:transform .2s cubic-bezier(.3,1.6,.6,1);position:relative;overflow:hidden;background-image:linear-gradient(90deg,#0007,#fff3 16%,#0000 45%,#0005 92%,#0008)}
-.spine::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:currentColor;opacity:.5}
-.spine::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:2px;background:currentColor;opacity:.5}
+.spine::before,.spine::after{content:"";position:absolute;left:0;right:0;height:3px;border-top:1px solid #e3c06acc;border-bottom:1px solid #e3c06acc}
+.spine::before{top:14px}.spine::after{bottom:22px}
 .spine:hover,.spine:focus-visible{transform:translateY(-12px)}
 .spine.pull{transform:translateY(-40px) rotate(-6deg)}
 .spine:focus-visible{outline:2px solid var(--cyan)}
-.spine .t{writing-mode:vertical-rl;transform:rotate(180deg);font:600 13px/1.1 "Chakra Petch",sans-serif;max-height:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-top:6px}
+.spine .t{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;line-height:1.1;max-height:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-top:6px}
 .spine .a{font-size:9.5px;opacity:.85;writing-mode:vertical-rl;transform:rotate(180deg);max-height:40px;overflow:hidden;white-space:nowrap}
 .spine .r{font-size:9px}
-.endcap{width:6px;height:150px;border-radius:3px;background:linear-gradient(var(--cyan),var(--vio));box-shadow:0 0 12px var(--vio);margin-left:10px}
+.endcap{width:18px;height:118px;border-radius:2px 10px 0 0;background:linear-gradient(90deg,#8a6a2a,#f0d78f 45%,#9a7a34);box-shadow:3px 0 0 #a855f7,0 0 14px #a855f788;margin-left:10px}
 .empty-shelf{color:var(--mute);align-self:center;padding:0 16px;height:170px;display:flex;align-items:center}
-.side h3{font:700 17px "Chakra Petch",sans-serif;margin-bottom:12px;letter-spacing:.04em}
-.desk{background:linear-gradient(160deg,#1d1236,#140b26);border:1px solid var(--line);border-radius:16px;padding:16px}
+.side h3{font:700 18px "Libre Baskerville",serif;margin-bottom:12px;letter-spacing:.04em}
+.desk{background:linear-gradient(#4a2a1a,#2e1a10);border-radius:14px;padding:16px;box-shadow:0 18px 40px #000a,0 0 24px #a855f733}
+.lamp{display:block;width:96px;margin:-6px auto 4px}
+.tbrbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tbrbar h3{margin:0}
+.more{all:unset;cursor:pointer;font-size:14px;color:var(--lil);padding:8px 0;text-decoration:underline}
+#imp-prev ul{margin:6px 0 0;padding-left:18px;max-height:180px;overflow:auto}
 .reading{display:grid;gap:12px}
 .rb{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;background:#0d0719;border:1px solid #2a1a48;border-radius:12px;padding:10px}
 .ring{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:700 13px "Chakra Petch",sans-serif;background:conic-gradient(var(--mag) calc(var(--p)*1%),#2a1a48 0);position:relative}
@@ -231,6 +239,24 @@ h2.room{font:700 clamp(34px,5vw,52px)/1.05 "Chakra Petch",sans-serif;text-shadow
 .ticket .stub{writing-mode:vertical-rl;transform:rotate(180deg);font:700 12px "Chakra Petch",sans-serif;letter-spacing:.14em;text-align:center;border-left:2px dashed #a855f788;background:#1a0f30;color:var(--mag)}
 .ticket .tb{padding:10px 12px}
 .ticket b{display:block;font-family:"Chakra Petch",sans-serif;font-size:16px;line-height:1.15}
+.premhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between;margin:34px 0 14px}
+.premhead h3{font:700 clamp(24px,3vw,32px)/1.1 "Chakra Petch",sans-serif;color:#fff;text-shadow:0 0 18px #a855f7}
+.premhead p{margin:4px 0 0;color:var(--mute)}
+.premieres{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.prem{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:start;background:linear-gradient(160deg,#1d1236,#120a22);border:1px solid #6d3fb0;border-radius:14px;padding:12px;box-shadow:0 0 22px #a855f72a}
+.prem.out{border-color:var(--mag);box-shadow:0 0 26px #ff3ea566}
+.prem .pp{all:unset;cursor:pointer;display:block;aspect-ratio:2/3;border-radius:6px;box-shadow:0 0 0 1px #e9d5ff66}
+.prem .pp:focus-visible{outline:2px solid var(--cyan)}
+.prem .pt{all:unset;cursor:pointer;display:block;font:700 18px/1.15 "Chakra Petch",sans-serif}
+.prem .pt:hover{color:var(--lil)}
+.prem .pt:focus-visible{outline:2px solid var(--cyan)}
+.prem .pdt{font-size:14px;color:var(--mute)}
+.cd{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.cd span{background:#05030a;border:1px solid #38e8ff55;border-radius:6px;padding:6px 4px 4px;text-align:center;min-width:46px;font:700 22px/1 "Chakra Petch",sans-serif;color:var(--cyan);text-shadow:0 0 8px #38e8ff99;font-variant-numeric:tabular-nums}
+.cd small{display:block;font:600 10px Outfit,sans-serif;color:var(--mute);letter-spacing:.12em;margin-top:4px;text-shadow:none}
+.outnow{display:inline-block;margin-top:10px;font:700 14px "Chakra Petch",sans-serif;letter-spacing:.14em;color:#fff;background:linear-gradient(135deg,var(--vio2),var(--mag));padding:6px 10px;border-radius:6px;box-shadow:0 0 16px #ff3ea588}
+.prem .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.prem-empty{border:1px dashed #6d3fb0;border-radius:14px;padding:18px;color:var(--mute)}
 .soon{background:#05030a;border:1px solid #4a2a7a;border-radius:10px;padding:12px 14px;font:600 15px/1.8 "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.05em}
 .soon button{all:unset;cursor:pointer;display:block;color:#e9d5ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .soon button:hover{color:var(--mag)}
@@ -288,7 +314,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 <header id="top"><div class="wrap">
  <a id="brand" href="#">Consumed 27</a>
  <nav id="nav" aria-label="Rooms">
-  <a href="#" data-r="">Street</a><a href="#library" data-r="library">Stacks</a><a href="#newsstand" data-r="newsstand">Newsstand</a><a href="#theater" data-r="theater">Theater</a><a href="#techo" data-r="techo">Techo</a>
+  <a href="#" data-r="">Street</a><a href="#library" data-r="library">Library</a><a href="#newsstand" data-r="newsstand">Newsstand</a><a href="#theater" data-r="theater">Theater</a><a href="#techo" data-r="techo">Techo</a>
  </nav>
  <button class="btn sm" id="kbtn" title="Quick log (Ctrl or Cmd + K)">Quick log</button>
 </div><div id="status" class="hide"></div></header>
@@ -297,7 +323,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 <!-- HOME -->
 <section id="v-home">
  <div id="street">
- <svg id="city" viewBox="0 0 1200 500" role="img" aria-label="A purple neon city at night with The Stacks library, a newsstand and the Bijou theater">
+ <svg id="city" viewBox="0 0 1200 500" role="img" aria-label="A purple neon city at night with a library, a newsstand and the Bijou theater">
   <defs>
    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07040d"/><stop offset=".6" stop-color="#2b0f4f"/><stop offset="1" stop-color="#6b2397"/></linearGradient>
    <linearGradient id="wet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1048"/><stop offset="1" stop-color="#0a0612"/></linearGradient>
@@ -313,19 +339,22 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
   <g opacity=".22" pointer-events="none"><rect x="56" y="462" width="338" height="30" fill="#a855f7"/><rect x="500" y="462" width="240" height="30" fill="#ff3ea5"/><rect x="826" y="462" width="58" height="34" fill="#38e8ff"/><rect x="802" y="462" width="356" height="12" fill="#a855f7"/></g>
   <rect x="0" y="400" width="1200" height="2" fill="#a855f7" opacity=".6"/>
   <g id="front">
-   <a href="#library" aria-label="Enter The Stacks library">
+   <a href="#library" aria-label="Enter the library">
+    <polygon points="20,150 225,92 430,150" fill="#1d1236" stroke="#a855f7" stroke-width="2"/>
+    <circle cx="225" cy="128" r="12" fill="none" stroke="#38e8ff" stroke-width="2"/>
     <rect x="30" y="150" width="390" height="250" fill="#170d2c"/>
     <rect x="30" y="150" width="390" height="250" fill="none" stroke="#a855f7" stroke-width="2"/>
     <rect class="hov" x="26" y="146" width="398" height="258" fill="none" stroke="#e9d5ff" stroke-width="2"/>
     <rect x="30" y="150" width="390" height="40" fill="#0d0719"/>
-    <text x="225" y="178" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="22" letter-spacing="8" fill="#a855f7" opacity=".45" stroke="#a855f7" stroke-width="5">THE STACKS</text>
-    <text class="flk" x="225" y="178" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="22" letter-spacing="8" fill="#f3e8ff">THE STACKS</text>
+    <text x="225" y="178" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="22" letter-spacing="10" fill="#a855f7" opacity=".45" stroke="#a855f7" stroke-width="5">LIBRARY</text>
+    <text class="flk" x="225" y="178" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="22" letter-spacing="10" fill="#f3e8ff">LIBRARY</text>
     <rect x="56" y="210" width="338" height="160" fill="url(#glass)" stroke="#6d3fb0"/>
     <g fill="#a855f7"><rect x="56" y="262" width="338" height="3"/><rect x="56" y="316" width="338" height="3"/><rect x="56" y="367" width="338" height="3"/></g>
     <g id="libspines"></g>
-    <rect x="180" y="210" width="2" height="160" fill="#6d3fb0"/><rect x="290" y="210" width="2" height="160" fill="#6d3fb0"/>
+    <g fill="#24163e" stroke="#a855f7"><rect x="38" y="196" width="16" height="182"/><rect x="172" y="196" width="16" height="182"/><rect x="284" y="196" width="16" height="182"/><rect x="396" y="196" width="16" height="182"/></g>
+    <g fill="#1d1236" stroke="#6d3fb0"><rect x="30" y="378" width="390" height="8"/><rect x="22" y="386" width="406" height="8"/></g>
     <rect x="40" y="408" width="214" height="44" rx="8" fill="#0d0719" stroke="#a855f7"/>
-    <text class="sv-l" x="54" y="426">THE STACKS</text><text class="sv-c" id="c-lib" x="54" y="443">Books</text>
+    <text class="sv-l" x="54" y="426">LIBRARY</text><text class="sv-c" id="c-lib" x="54" y="443">Books</text>
    </a>
    <rect x="455" y="200" width="4" height="200" fill="#3a2560"/><rect x="440" y="196" width="34" height="6" rx="3" fill="#38e8ff"/><ellipse cx="457" cy="210" rx="40" ry="16" fill="#38e8ff" opacity=".12"/>
    <a href="#newsstand" aria-label="Go to the newsstand">
@@ -393,17 +422,17 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 <section id="v-library" class="hide">
  <div id="library" class="band"><div class="wrap">
   <div class="roomhead">
-   <div><h2 class="room">The Stacks</h2><p id="lib-sub">Click a spine to pull it off the shelf.</p></div>
+   <div><h2 class="room">The Library</h2><p id="lib-sub">Finished books are shelved here. Click a spine to pull it off the shelf.</p></div>
    <div class="tools">
     <div class="seg" role="group" aria-label="Shelve by" id="libmode"><button data-m="month" aria-pressed="true">Month</button><button data-m="rating" aria-pressed="false">Rating</button><button data-m="color" aria-pressed="false">Color</button><button data-m="author" aria-pressed="false">Author</button></div>
     <input id="q-lib" class="search" type="search" placeholder="Search books" aria-label="Search books"><button class="btn y" data-add="book">+ Book</button>
    </div>
   </div>
   <div class="lib">
-   <div class="case"><div id="shelves"></div></div>
+   <div class="case"><div class="crown"><span>LIBRARY</span></div><div id="shelves"></div><div class="plinth"></div></div>
    <aside class="side">
-    <div class="desk"><h3>Reading now</h3><div class="reading" id="reading"></div></div>
-    <div class="tbr"><h3>To be read</h3><div class="stack" id="tbr"></div>
+    <div class="desk"><svg class="lamp" viewBox="0 0 96 64" aria-hidden="true"><ellipse cx="48" cy="34" rx="40" ry="8" fill="#a855f7" opacity=".35"/><path d="M12 32Q48 2 84 32z" fill="#7c3aed"/><path d="M12 32Q48 10 84 32" fill="none" stroke="#e9d5ff" stroke-width="2" opacity=".7"/><rect x="45" y="32" width="6" height="22" fill="#d6b35a"/><rect x="28" y="54" width="40" height="7" rx="3" fill="#d6b35a"/></svg><h3>Reading now</h3><div class="reading" id="reading"></div></div>
+    <div class="tbr"><div class="tbrbar"><h3>To be read</h3><button class="btn sm" data-import="1">Import TBR</button></div><div class="stack" id="tbr"></div>
      <div class="spin"><output id="spin-b">Can’t decide?</output><button class="btn y" id="spin-b-btn">Spin for my next read</button></div>
     </div>
    </aside>
@@ -444,11 +473,13 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
   </div>
   <div class="marquee"><div class="bulbs"></div><div class="mname">BIJOU</div><div class="mboard" id="mboard"></div></div>
   <div class="stage" id="stage"><div class="valance"></div><div class="drape l"></div><div class="drape r"></div><div class="screen" id="screen"></div><div class="seats"></div></div>
+  <div class="premhead"><div><h3>Coming soon</h3><p>Movies you can’t wait to see, counting down to release day.</p></div><button class="btn y" data-addrel="1">+ Upcoming release</button></div>
+  <div class="premieres" id="premieres"></div>
   <div class="lobby">
    <div><h3>Screen 1 · Films</h3><div class="posters" id="posters"></div></div>
    <div>
     <h3>Screen 2 · YouTube</h3><div class="tickets" id="tickets"></div>
-    <h3 style="margin-top:26px">Coming soon</h3><div class="soon" id="soon"></div>
+    <h3 style="margin-top:26px">On the watchlist</h3><div class="soon" id="soon"></div>
     <div class="spin"><output id="spin-f">Movie night?</output><button class="btn y" id="spin-f-btn">Roll the reel</button></div>
    </div>
   </div>
@@ -483,6 +514,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
    <label>Pages<input id="f-pages" type="number" min="0" inputmode="numeric"></label>
    <label>Current page<input id="f-progress" type="number" min="0" inputmode="numeric"></label>
   </div>
+  <label data-k="film video" id="l-rel">Release date <span class="mute" style="font-weight:400">(leave empty if it’s already out)</span><input id="f-release" type="date"></label>
   <div class="two">
    <label data-k="book">Started<input id="f-start" type="date"></label>
    <label><span id="t-date">Finished on</span><input id="f-date" type="date"></label>
@@ -511,12 +543,23 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
  </form>
 </dialog>
 
+<dialog id="imp">
+ <form id="imp-form" method="dialog">
+  <h3>Import your TBR</h3>
+  <p class="small mute" style="margin:0">Paste one book per line, like “Piranesi by Susanna Clarke”, or upload a file. Goodreads and StoryGraph CSV exports work too: only books on your to-read shelf are added. Books already in your library are skipped.</p>
+  <label>Upload a list (.csv or .txt)<input id="imp-file" type="file" accept=".csv,.txt,text/csv,text/plain"></label>
+  <label>Or paste a list<textarea id="imp-text" rows="7" placeholder="Piranesi by Susanna Clarke&#10;Dune - Frank Herbert&#10;Beloved, Toni Morrison"></textarea></label>
+  <div id="imp-prev" class="small"></div>
+  <div class="row"><button type="button" class="btn" id="imp-cancel">Cancel</button><button type="submit" class="btn y" id="imp-go" disabled>Add books</button></div>
+ </form>
+</dialog>
+
 <dialog id="cmdd">
  <form id="cmdd-form" method="dialog">
   <h3>Quick log</h3>
   <label class="cmd" for="cmdd-in" style="margin:0"><span>&gt;</span><input id="cmdd-in" autocomplete="off" placeholder="film Past Lives by Celine Song 5/5" aria-label="Quick log"></label>
   <div class="cmd-hint" id="cmdd-hint"></div>
-  <p class="small mute" style="margin:0">Start with book, article, film, video or note. Add “reading”, “want”, “saved” or “watchlist” after it to queue instead of finish. End with “by Name” and a rating like 4/5.</p>
+  <p class="small mute" style="margin:0">Start with book, article, film, video or note. Add “reading”, “want”, “saved” or “watchlist” after it to queue instead of finish. End with “by Name” and a rating like 4/5. For a movie not out yet, end with its release date: film Dune Messiah 2027-12-17.</p>
  </form>
 </dialog>
 <div id="toast" class="hide" role="status"></div>
@@ -627,7 +670,7 @@ const of=(...k)=>all().filter(i=>k.includes(i.kind));
 const done=i=>i.status===KINDS[i.kind]?.done;
 const when=i=>i.date||(i.created?iso(new Date(i.created)):'');
 const byDate=(a,b)=>(when(b)+String(b.updated||0)).localeCompare(when(a)+String(a.updated||0));
-const q={lib:'',news:'',thr:''};let libMode='month',pub='';
+const q={lib:'',news:'',thr:''};let libMode='month',pub='',tbrAll=false;
 const match=(i,s)=>!s||[i.title,i.by,i.review,i.notes].join(' ').toLowerCase().includes(s);
 const empty=t=>'<p class="mute small">'+t+'</p>';
 function streak(){const set=new Set(S.visits);let n=0;const d=new Date();while(set.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
@@ -710,22 +753,23 @@ function rLib(){
  $('#reading').innerHTML=reading.length?reading.map(i=>{const p=i.pages?Math.min(100,Math.round(100*(i.progress||0)/i.pages)):0;
   return `<div class="rb"><div class="ring" style="--p:${p}"><span>${i.pages?p+'%':'—'}</span></div><div><button class="tl" data-open="${esc(i.id)}">${esc(i.title)}</button><span class="small mute">${esc(i.by)}${i.pages?' · p. '+(i.progress||0)+' of '+i.pages:''}</span>
    <div class="acts">${i.pages?`<button class="btn sm" data-pg="${esc(i.id)}" data-n="10">+10 p</button><button class="btn sm" data-pg="${esc(i.id)}" data-n="25">+25 p</button>`:''}<button class="btn sm" data-finish="${esc(i.id)}">Finished</button></div></div></div>`}).join(''):empty('Nothing open. Mark a book as Reading to track it here.');
- $('#tbr').innerHTML=want.length?want.slice(0,12).map(i=>{const h=hash(i.title),c=colorOf(i);return `<button class="lying" data-open="${esc(i.id)}" style="background:${c};color:${lum(c)>.6?'#1a1026':'#fff'};width:${70+h%30}%">${esc(i.title)}</button>`}).join('')+(want.length>12?`<span class="small mute">and ${want.length-12} more</span>`:''):empty('Your to-be-read pile is empty.');
+ const tbrN=tbrAll?want.length:12;
+ $('#tbr').innerHTML=want.length?want.slice(0,tbrN).map(i=>{const h=hash(i.title),c=colorOf(i);return `<button class="lying" data-open="${esc(i.id)}" style="background:${c};color:${lum(c)>.6?'#1a1026':'#fff'};width:${70+h%30}%">${esc(i.title)}</button>`}).join('')+(want.length>12?`<button class="more" data-tbrall="1">${tbrAll?'Show fewer':'Show all '+want.length}</button>`:''):empty('Your to-be-read pile is empty. Import a list or add books one by one.');
  const groups=new Map(),add=(k,l,i)=>{if(!groups.has(k))groups.set(k,{l,items:[]});groups.get(k).items.push(i)};
  if(libMode==='month')for(const i of fin){if(i.date){const d=parse(i.date);add(d.getFullYear()+'-'+pad(d.getMonth()),MONTHS[d.getMonth()]+' '+d.getFullYear(),i)}else add('x','Undated',i)}
  if(libMode==='rating')for(const i of [...fin].sort((a,b)=>(b.rating||0)-(a.rating||0)))add(i.rating||0,i.rating?stars(i.rating):'Unrated',i);
  if(libMode==='color')for(const i of [...fin].sort((a,b)=>hue(colorOf(a))-hue(colorOf(b))))add('c','Spectrum',i);
  if(libMode==='author')for(const i of [...fin].sort((a,b)=>(a.by||'~').localeCompare(b.by||'~')))add(i.by||'~',i.by||'Unknown author',i);
  const keys=[...groups.keys()];if(libMode==='month')keys.sort();
- const spine=i=>{const h=hash(i.title+i.by),c=colorOf(i),dark=lum(c)<.6,w=i.pages?Math.max(26,Math.min(60,i.pages/11)):28+h%22,ht=128+(h>>5)%40;
-  return `<div class="slot"><button class="spine" data-open="${esc(i.id)}" aria-label="${esc(i.title)}${i.by?' by '+esc(i.by):''}" style="width:${w|0}px;height:${ht}px;background-color:${c};color:${dark?'#fff':'#1a1026'};box-shadow:0 0 12px ${c}66"><span class="t">${esc(i.title)}</span><span class="a">${esc((i.by||'').split(' ').pop())}</span><span class="r">${i.rating?H+i.rating:''}</span></button></div>`};
+ const spine=i=>{const h=hash(i.title+i.by),c=colorOf(i),dark=lum(c)<.6,w=i.pages?Math.max(26,Math.min(60,i.pages/11)):28+h%22,ht=128+(h>>>5)%40;
+  return `<div class="slot"><button class="spine" data-open="${esc(i.id)}" aria-label="${esc(i.title)}${i.by?' by '+esc(i.by):''}" style="width:${w|0}px;height:${ht}px;background-color:${c};color:${dark?'#fff':'#1a1026'};box-shadow:0 0 12px ${c}55;font-family:${(h>>>9)%2?'Libre Baskerville,serif':'Chakra Petch,sans-serif'}"><span class="t">${esc(i.title)}</span><span class="a">${esc((i.by||'').split(' ').pop())}</span><span class="r">${i.rating?H+i.rating:''}</span></button></div>`};
  $('#shelves').innerHTML=keys.length?keys.map(k=>{const g=groups.get(k);return `<div class="plate">${esc(g.l)} · ${g.items.length}</div><div class="shelf">${g.items.map(spine).join('')}<div class="slot"><div class="endcap"></div></div></div>`}).join('')
-  :`<div class="plate">${s?'No match':MONTHS[new Date().getMonth()]}</div><div class="shelf"><div class="empty-shelf">${s?'No finished book matches that search.':'Your first finished book of 2027 lights up here.'}</div><div class="slot"><div class="endcap"></div></div></div><div class="shelf"><div class="slot" style="width:100%"></div></div>`;
- $('#lib-sub').textContent=fin.length?fin.length+' finished · '+reading.length+' reading · '+want.length+' waiting':'Click a spine to pull it off the shelf.';
+  :`<div class="plate">${s?'No match':MONTHS[new Date().getMonth()]}</div><div class="shelf"><div class="empty-shelf">${s?'No finished book matches that search.':'Your first finished book of 2027 goes on this shelf.'}</div><div class="slot"><div class="endcap"></div></div></div><div class="shelf"><div class="slot" style="width:100%"></div></div>`;
+ $('#lib-sub').textContent=fin.length?fin.length+' finished · '+reading.length+' reading · '+want.length+' waiting':'Finished books are shelved here. Click a spine to pull it off the shelf.';
 }
 
 function paper(i){
- const h=hash(i.title+i.by),t=h%3,r=(((h>>4)%7)-3)*.8,s=stars(i.rating),st=`data-rot="${r}" style="transform:rotate(${r}deg)`;
+ const h=hash(i.title+i.by),t=h%3,r=(((h>>>4)%7)-3)*.8,s=stars(i.rating),st=`data-rot="${r}" style="transform:rotate(${r}deg)`;
  if(t===1){const c=MAG[h%MAG.length];return `<button class="paper mag" data-open="${esc(i.id)}" ${st};background:linear-gradient(160deg,${c},#1a1026)"><span class="m">${esc(i.by||'Magazine')}</span><span class="h">${esc(i.title)}</span><span class="s">${s}</span></button>`}
  if(t===2)return `<button class="paper tab" data-open="${esc(i.id)}" ${st}"><span class="m">${esc(i.by||'Daily')}</span><span class="h">${esc(i.title)}</span><span class="cols"></span><span class="s">${s}</span></button>`;
  return `<button class="paper" data-open="${esc(i.id)}" ${st}"><span class="m">${esc(i.by||'The Daily')}</span><span class="h">${esc(i.title)}</span><span class="cols"></span><span class="s">${s} ${fmt(i.date)}</span></button>`;
@@ -744,9 +788,13 @@ function rNews(){
 }
 
 function poster(i,big){
- const h=hash(i.title+i.by),c1=MAG[h%MAG.length],c2=CLOTH[(h>>3)%CLOTH.length],tag=big?'div':'button';
+ const h=hash(i.title+i.by),c1=MAG[h%MAG.length],c2=CLOTH[(h>>>3)%CLOTH.length],tag=big?'div':'button';
  return `<${tag} class="poster"${big?'':` data-open="${esc(i.id)}"`} style="background:linear-gradient(${150+h%60}deg,${c1},${c2} 65%,#0c0714)"><span class="pd">${esc(i.by||'')}</span><span class="pt">${esc(i.title)}</span><span><span class="stars">${stars(i.rating)}</span><br><span class="pd">${fmt(i.date)}</span></span></${tag}>`;
 }
+const relMs=r=>parse(r).getTime()-Date.now();
+function cdHTML(r){let ms=Math.max(0,relMs(r));const d=Math.floor(ms/864e5);ms%=864e5;const hh=Math.floor(ms/36e5);ms%=36e5;const mm=Math.floor(ms/6e4),ss=Math.floor(ms%6e4/1e3);
+ return [[d,'DAYS'],[pad(hh),'HRS'],[pad(mm),'MIN'],[pad(ss),'SEC']].map(([v,l])=>`<span>${v}<small>${l}</small></span>`).join('')}
+setInterval(()=>{const cds=$$('.cd[data-rel]');if(!cds.length)return;let flip=false;for(const c of cds){if(relMs(c.dataset.rel)<=0)flip=true;else c.innerHTML=cdHTML(c.dataset.rel)}if(flip)render()},1000);
 function rThr(){
  const s=q.thr,fs=of('film').filter(i=>match(i,s)),vs=of('video').filter(i=>match(i,s));
  const wf=fs.filter(done).sort(byDate),wv=vs.filter(done).sort(byDate),latest=[...wf,...wv].sort(byDate)[0];
@@ -756,7 +804,11 @@ function rThr(){
   :`<div></div><div><h3>House lights are up</h3><p>Add a film or a YouTube video you watched and it plays here.</p></div>`;
  $('#posters').innerHTML=wf.length?wf.map(i=>poster(i)).join(''):empty(s?'No film matches that search.':'No films yet. Your posters will hang here.');
  $('#tickets').innerHTML=wv.length?wv.slice(0,30).map(i=>`<button class="ticket" data-open="${esc(i.id)}"><span class="stub">ADMIT ONE</span><span class="tb"><b>${esc(i.title)}</b><span class="small mute">${esc(i.by)} · ${fmt(i.date)}</span> <span class="stars">${stars(i.rating)}</span></span></button>`).join(''):empty('No videos yet. Each one you log prints a ticket.');
- const soon=[...fs,...vs].filter(i=>!done(i));
+ const soonAll=[...fs,...vs].filter(i=>!done(i)),rel=soonAll.filter(i=>i.release).sort((a,b)=>a.release.localeCompare(b.release)),soon=soonAll.filter(i=>!i.release);
+ $('#premieres').innerHTML=rel.length?rel.map(i=>{const h=hash(i.title+i.by),out=relMs(i.release)<=0;
+  return `<div class="prem${out?' out':''}"><button class="pp" data-open="${esc(i.id)}" aria-label="Edit ${esc(i.title)}" style="background:linear-gradient(${150+h%60}deg,${MAG[h%MAG.length]},${CLOTH[(h>>>3)%CLOTH.length]} 70%,#0c0714)"></button><div><button class="pt" data-open="${esc(i.id)}">${esc(i.title)}</button><div class="pdt">${i.by?esc(i.by)+' · ':''}${parse(i.release).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</div>
+   ${out?`<span class="outnow">OUT NOW</span><div class="acts"><button class="btn sm y" data-watched="${esc(i.id)}">I watched it</button></div>`:`<div class="cd" data-rel="${esc(i.release)}">${cdHTML(i.release)}</div>`}</div></div>`}).join('')
+  :`<div class="prem-empty">${s?'No upcoming release matches that search.':'Add a movie that hasn’t come out yet and its release date. A live countdown clock appears here.'}</div>`;
  $('#soon').innerHTML=soon.length?soon.map(i=>`<button data-open="${esc(i.id)}">${esc(i.title)}${i.kind==='video'?' · YT':''}</button>`).join(''):'<span class="mute">Nothing on the watchlist</span>';
 }
 
@@ -786,7 +838,8 @@ function openEditor(id,kind,draft){
  $('#f-title').value=it.title||'';$('#f-by').value=it.by||'';$('#f-status').value=it.status||def;$('#f-url').value=it.url||'';
  $('#f-pages').value=it.pages||'';$('#f-progress').value=it.progress||'';$('#f-start').value=it.start||(id?'':edKind==='book'?today():'');
  $('#f-date').value=it.date||(!id&&($('#f-status').value===K.done)?today():'');
- $('#f-review').value=it.review||'';$('#f-notes').value=it.notes||'';
+ $('#f-date').closest('label').classList.toggle('hide',(edKind==='film'||edKind==='video')&&$('#f-status').value!==K.done);
+ $('#f-review').value=it.review||'';$('#f-notes').value=it.notes||'';$('#f-release').value=it.release||'';
  edRating=it.rating||0;drawRate();
  $('#ed-del').classList.toggle('hide',!id);
  if(!$('#ed').open)$('#ed').showModal();
@@ -795,7 +848,7 @@ function openEditor(id,kind,draft){
 function readEditor(){
  const num=v=>v===''?null:Math.max(0,+v||0);
  return{kind:edKind,title:$('#f-title').value.trim(),by:$('#f-by').value.trim(),status:edKind==='note'?'note':$('#f-status').value,url:$('#f-url').value.trim(),
-  pages:num($('#f-pages').value),progress:num($('#f-progress').value),start:$('#f-start').value,date:$('#f-date').value,rating:edRating,review:$('#f-review').value,notes:$('#f-notes').value};
+  pages:num($('#f-pages').value),progress:num($('#f-progress').value),start:$('#f-start').value,date:$('#f-date').value,rating:edRating,review:$('#f-review').value,notes:$('#f-notes').value,release:(edKind==='film'||edKind==='video')?$('#f-release').value:''};
 }
 function finalize(o,old){
  if(o.status===KINDS[o.kind].done&&!o.date)o.date=today();
@@ -805,7 +858,7 @@ function finalize(o,old){
  o.created=old?.created||Date.now();o.updated=Date.now();
  return o.kind!=='note'&&((done(o)&&!(old&&done(old)))||(o.rating===5&&old?.rating!==5));
 }
-$('#f-status').addEventListener('change',()=>{if($('#f-status').value===KINDS[edKind].done&&!$('#f-date').value)$('#f-date').value=today()});
+$('#f-status').addEventListener('change',()=>{const d=$('#f-status').value===KINDS[edKind].done;if(d&&!$('#f-date').value)$('#f-date').value=today();if(edKind==='film'||edKind==='video')$('#f-date').closest('label').classList.toggle('hide',!d)});
 $('#rate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=+b.dataset.r;edRating=edRating===n?0:n;drawRate();$(`#rate [data-r="${n}"]`).focus()});
 $('#ed-form').addEventListener('submit',e=>{
  e.preventDefault();const o=readEditor();
@@ -819,20 +872,21 @@ $('#ed-del').onclick=()=>{const id=edId;$('#ed').close();edId=null;if(id)del(id)
 
 /* ---------- quick log command ---------- */
 const KW={book:'book',b:'book',books:'book',article:'article',a:'article',art:'article',film:'film',f:'film',movie:'film',m:'film',video:'video',v:'video',yt:'video',youtube:'video',note:'note',n:'note',memo:'note'};
-const QSTAT={book:{reading:'reading',want:'want',tbr:'want'},article:{saved:'saved',later:'saved',queue:'saved'},film:{watchlist:'watchlist',later:'watchlist'},video:{watchlist:'watchlist',later:'watchlist'}};
+const QSTAT={book:{reading:'reading',want:'want',tbr:'want'},article:{saved:'saved',later:'saved',queue:'saved'},film:{watchlist:'watchlist',later:'watchlist',soon:'watchlist'},video:{watchlist:'watchlist',later:'watchlist'}};
 function parseCmd(str){
  let t=str.trim();if(!t)return null;
  const w0=t.split(/\s+/)[0],kind0=KW[w0.toLowerCase()],kind=kind0||'note';
  if(kind0)t=t.slice(w0.length).trim();
  let status=KINDS[kind].done;const w2=(t.split(/\s+/)[0]||'').toLowerCase();
  if(QSTAT[kind]?.[w2]){status=QSTAT[kind][w2];t=t.slice(w2.length).trim()}
+ let release='';const dm=t.match(/\s+(?:out\s+)?(\d{4}-\d{2}-\d{2})\s*$/i);if(dm&&(kind==='film'||kind==='video')){release=dm[1];status='watchlist';t=t.slice(0,dm.index).trim()}
  let rating=0;const rm=t.match(/\s*([1-5])\s*\/\s*5\s*$/);
  if(rm){rating=+rm[1];t=t.slice(0,rm.index).trim()}
  let by='';const bm=t.match(/\s+by\s+(.+)$/i);if(bm){by=bm[1].trim();t=t.slice(0,bm.index).trim()}
  if(!t)return null;
- return{kind,title:t,by,status:kind==='note'?'note':status,rating,url:'',pages:null,progress:null,start:kind==='book'&&status==='reading'?today():'',date:'',review:'',notes:''};
+ return{kind,title:t,by,status:kind==='note'?'note':status,rating,url:'',pages:null,progress:null,start:kind==='book'&&status==='reading'?today():'',date:'',review:'',notes:'',release};
 }
-const describe=o=>o?`Will log <b>${esc(KINDS[o.kind].label)}</b> · ${esc(o.title)}${o.by?' · '+esc(o.by):''}${o.rating?' · '+stars(o.rating):''} · ${esc(KINDS[o.kind].st.find(s=>s[0]===o.status)?.[1]||'')}${o.status===KINDS[o.kind].done&&o.kind!=='note'?' today':''}. Press Enter.`:'';
+const describe=o=>o?`Will log <b>${esc(KINDS[o.kind].label)}</b> · ${esc(o.title)}${o.by?' · '+esc(o.by):''}${o.rating?' · '+stars(o.rating):''} · ${esc(KINDS[o.kind].st.find(s=>s[0]===o.status)?.[1]||'')}${o.status===KINDS[o.kind].done&&o.kind!=='note'?' today':''}${o.release?' · out '+esc(fmt(o.release)):''}. Press Enter.`:'';
 function runCmd(input,hint){
  const o=parseCmd(input.value);if(!o){input.focus();return false}
  const id=newId(),cel=finalize(o,null);put(id,o);input.value='';hint.innerHTML='Logged. Type the next one.';
@@ -857,7 +911,7 @@ function spin(out,list,btn){
  tick();
 }
 $('#spin-b-btn').onclick=e=>spin($('#spin-b'),of('book').filter(i=>i.status==='want'),e.currentTarget);
-$('#spin-f-btn').onclick=e=>spin($('#spin-f'),of('film','video').filter(i=>!done(i)),e.currentTarget);
+$('#spin-f-btn').onclick=e=>spin($('#spin-f'),of('film','video').filter(i=>!done(i)&&(!i.release||relMs(i.release)<=0)),e.currentTarget);
 
 /* ---------- week dialog + drop upload ---------- */
 let wkKey=null,wkPending=null;
@@ -905,11 +959,51 @@ wall.addEventListener('drop',async e=>{
  catch(err){toast(err?.message||'That photo could not be used.')}
 });
 
+/* ---------- TBR import ---------- */
+function csvRows(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
+ if(f||row.length){row.push(f);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+function parseTBR(text){
+ const out=[],first=(text.split(/\r?\n/)[0]||'').toLowerCase();
+ if(/(^|,)\s*"?title"?\s*(,|$)/.test(first)){
+  const rows=csvRows(text),h=rows.shift().map(x=>x.trim().toLowerCase()),col=(...n)=>{for(const k of n){const i=h.indexOf(k);if(i>=0)return i}return -1};
+  const ti=col('title'),ai=col('author','authors','author name'),si=col('exclusive shelf','read status','shelf','status'),pi=col('number of pages','pages');
+  for(const r of rows){const shelf=si>=0?(r[si]||'').trim().toLowerCase():'';if(si>=0&&!/^(to-read|to read|want to read|tbr)$/.test(shelf))continue;
+   const title=(r[ti]||'').trim();if(title)out.push({title,by:ai>=0?(r[ai]||'').split(',')[0].trim():'',pages:pi>=0&&+r[pi]?+r[pi]:null})}
+  return out}
+ for(let l of text.split(/\r?\n/)){l=l.replace(/^\s*(?:[-*•]|\d+[.)]|\[[ x]?\])\s*/i,'').trim();if(!l)continue;
+  let title=l,by='';const m=l.match(/^(.*)\s+by\s+(.+)$/i)||l.match(/^(.*?)\s+[-–—]\s+(.+)$/)||l.match(/^(.*),\s*([^,]+)$/);
+  if(m){title=m[1].trim();by=m[2].trim()}title=title.replace(/^["“]|["”]$/g,'').trim();if(title)out.push({title,by,pages:null})}
+ return out}
+let impList=[];
+function impPreview(){
+ const have=new Set(of('book').map(i=>i.title.trim().toLowerCase())),seen=new Set();let skip=0;
+ impList=parseTBR($('#imp-text').value).filter(b=>{const k=b.title.toLowerCase();if(have.has(k)||seen.has(k)){skip++;return false}seen.add(k);return true});
+ $('#imp-prev').innerHTML=impList.length?`<b>${impList.length} book${impList.length>1?'s':''} ready to add</b>${skip?` · ${skip} already in your library or listed twice, skipped`:''}<ul>${impList.slice(0,40).map(b=>`<li>${esc(b.title)}${b.by?' — '+esc(b.by):''}</li>`).join('')}${impList.length>40?`<li>and ${impList.length-40} more</li>`:''}</ul>`:($('#imp-text').value.trim()?(skip?`All ${skip} books are already in your library.`:'No books found. Put one book per line.'):'');
+ const go=$('#imp-go');go.disabled=!impList.length;go.textContent=impList.length?`Add ${impList.length} book${impList.length>1?'s':''} to my TBR`:'Add books';
+}
+function openImport(){$('#imp-text').value='';$('#imp-file').value='';impPreview();$('#imp').showModal()}
+$('#imp-text').addEventListener('input',impPreview);
+$('#imp-file').addEventListener('change',async()=>{const f=$('#imp-file').files[0];if(!f)return;try{$('#imp-text').value=await f.text();impPreview()}catch{$('#imp-prev').textContent='That file could not be read.'}});
+$('#imp-cancel').onclick=()=>$('#imp').close();
+$('#imp-form').addEventListener('submit',async e=>{
+ e.preventDefault();const list=impList.slice(),go=$('#imp-go');if(!list.length)return;go.disabled=true;$('#imp-cancel').disabled=true;
+ const now=Date.now();let n=0;
+ for(const b of list){n++;go.textContent=`Adding ${n} of ${list.length}…`;
+  await put(newId(),{kind:'book',title:b.title,by:b.by,status:'want',url:'',pages:b.pages,progress:null,start:'',date:'',rating:0,review:'',notes:'',created:now+n,updated:now+n})}
+ $('#imp-cancel').disabled=false;$('#imp').close();burst();toast(`Added ${list.length} book${list.length>1?'s':''} to your TBR. Spin for your next read!`);
+});
+
 /* ---------- wiring ---------- */
 document.addEventListener('click',e=>{
  const sp=e.target.closest('.spine');if(sp){e.preventDefault();if(RM){openEditor(sp.dataset.open);return}sp.classList.add('pull');setTimeout(()=>openEditor(sp.dataset.open),260);return}
  const o=e.target.closest('[data-open]');if(o){e.preventDefault();openEditor(o.dataset.open);return}
  const a=e.target.closest('[data-add]');if(a){openEditor(null,a.dataset.add);return}
+ if(e.target.closest('[data-addrel]')){openEditor(null,'film',{kind:'film',status:'watchlist'});setTimeout(()=>$('#f-release').focus(),60);return}
+ const wd=e.target.closest('[data-watched]');if(wd){const id=wd.dataset.watched,it={...S.items[id],status:'watched',date:today(),updated:Date.now()};put(id,it);burst();toast('Enjoy the show! Rate “'+it.title+'”?',()=>openEditor(id),'Rate');return}
+ const im=e.target.closest('[data-import]');if(im){openImport();return}
+ if(e.target.closest('[data-tbrall]')){tbrAll=!tbrAll;render();return}
  const w=e.target.closest('[data-week]');if(w){openWeek(w.dataset.week);return}
  const m=e.target.closest('#libmode [data-m]');if(m){libMode=m.dataset.m;render();return}
  const pb=e.target.closest('[data-pub]');if(pb){pub=pb.dataset.pub;render();return}
