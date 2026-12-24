@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Consumed 2027</title>
-<meta name="claude:search" content="A personal media diary for the year, styled as a purple neon cyberpunk city at night. Log books, articles, films and YouTube videos, rate them with hearts and write reviews and notes. Books stand on a wooden library bookcase trimmed with neon, articles become newspapers and magazines with cover pictures on a neon newsstand, films play in a theater whose curtains open, and podcasts spin on a 1970s turntable. Audiobooks share the library shelves. A schoolhouse brings finished items back for spaced review with three questions each. It has a quick-log command bar, levels, badges, random next-pick spinners and a weekly wall of planner photos.">
+<meta name="claude:search" content="A personal media diary for the year, styled as a purple neon cyberpunk city at night. Log books, articles, films and YouTube videos, rate them with hearts and write reviews and notes. Books stand on a wooden library bookcase trimmed with neon, articles become newspapers and magazines with cover pictures on a neon newsstand, films play in a theater whose curtains open, and podcasts spin on a 1970s turntable. Audiobooks share the library shelves. A schoolhouse brings finished items back for spaced review with three questions each. It has a quick-log command bar, levels, badges, random next-pick spinners and a day-by-day calendar of planner page photos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Chakra+Petch:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Monoton&family=Oswald:wght@500;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
@@ -391,10 +391,29 @@ h2.room{font:700 clamp(34px,5vw,52px)/1.05 "Chakra Petch",sans-serif;text-shadow
 
 /* techo */
 #techo{background:linear-gradient(#a855f712 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,#a855f712 1px,transparent 1px) 0 0/28px 28px,#0e0819}
-#yearbar{display:grid;grid-template-columns:repeat(53,minmax(0,1fr));gap:2px;margin:0 0 24px}
-#yearbar i{height:14px;border-radius:2px;background:#24163e}
-#yearbar i.on{background:linear-gradient(var(--mag),var(--vio));box-shadow:0 0 8px #ff3ea588}
-#yearbar i.now{outline:1px solid var(--cyan)}
+#months{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:12px}
+#months button{all:unset;box-sizing:border-box;cursor:pointer;flex:1 0 62px;min-height:52px;padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:#140b22;text-align:center;font:600 15px/1.2 "Chakra Petch",sans-serif}
+#months button[aria-pressed=true]{border-color:var(--mag);background:#2a1650;box-shadow:0 0 14px #ff3ea555}
+#months button:focus-visible{outline:2px solid var(--cyan)}
+#months small{display:block;font:500 12px Outfit,sans-serif;color:var(--mute)}
+#mon-h{font:700 clamp(26px,3.4vw,36px)/1.1 "Chakra Petch",sans-serif;margin-bottom:12px}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dow{margin-bottom:6px;font:600 13px "Chakra Petch",sans-serif;color:var(--mute);text-align:center}
+.day{all:unset;box-sizing:border-box;cursor:pointer;position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:4px;color:#1a1026;background:linear-gradient(#a855f726 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,#a855f726 1px,transparent 1px) 0 0/10px 10px,#f6f0ff;box-shadow:0 6px 14px #0009;transition:transform .15s}
+.day:hover{transform:translateY(-3px)}
+.day:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.day img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.day .dn{position:absolute;left:0;top:0;min-width:30px;padding:4px 7px;box-sizing:border-box;text-align:center;font:700 18px/1.1 "Chakra Petch",sans-serif;background:#f6f0ff;border-radius:0 0 6px 0}
+.day .dl2{position:absolute;left:6px;right:6px;top:34px;font-size:12px;line-height:1.3;color:#4b3a6b}
+.day .dl2 span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day .df{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:4px;padding:4px 7px;font:600 13px/1.2 "Chakra Petch",sans-serif;background:#f6f0ffe8;color:#4b3a6b}
+.day .ok{color:#b3126b}
+.day.now{box-shadow:0 0 0 3px var(--mag),0 0 24px #ff3ea577}
+.day.fut{opacity:.42}
+.day.drop{box-shadow:0 0 0 3px var(--cyan),0 0 30px #38e8ff88}
+@media(max-width:700px){.dow,.days{gap:4px}.day{aspect-ratio:3/4.4}.day .dl2,.day .df .w{display:none}.day .dn{font-size:15px;padding:3px 5px;min-width:24px}.day .df{padding:2px 4px;font-size:12px}}
+#oldweeks{margin-top:44px}
+#oldweeks h3{margin-bottom:24px}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:26px 20px}
 .pol{all:unset;box-sizing:border-box;cursor:pointer;background:#f6f0ff;color:#1a1026;padding:10px 10px 8px;box-shadow:0 8px 20px #000a;position:relative;transform:rotate(var(--r,0deg));transition:transform .15s,box-shadow .15s}
 .pol:hover,.pol:focus-visible{transform:rotate(0) scale(1.03)}
@@ -421,6 +440,8 @@ dialog textarea{min-height:96px;resize:vertical}
 dialog .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
 dialog .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 dialog .btn.danger{margin-right:auto}
+#wk-nav{display:flex;gap:8px}
+#wk-nav .btn{flex:1}
 #rate{display:flex;gap:2px;align-items:center}
 #rate button{all:unset;cursor:pointer;font-size:30px;line-height:44px;width:40px;text-align:center;color:#3a2560;transition:transform .12s}
 #rate button:hover{transform:scale(1.2)}
@@ -685,11 +706,14 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 <section id="v-techo" class="hide">
  <div id="techo" class="band"><div class="wrap">
   <div class="roomhead">
-   <div><h2 class="room">Techo wall</h2><p class="mute">One photo of your planner spread each week. Drop a photo onto a week, or open it to see everything you logged, ready to copy onto paper.</p></div>
+   <div><h2 class="room">Techo days</h2><p class="mute">One page a day, just like your planner. Drop a photo onto a day, or open it to see everything you logged, ready to copy onto paper.</p></div>
    <div class="hud" id="techo-count"></div>
   </div>
-  <div id="yearbar" aria-hidden="true"></div>
-  <div class="wall" id="wall"></div>
+  <div id="months" role="group" aria-label="Month"></div>
+  <h3 id="mon-h"></h3>
+  <div class="dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+  <div class="days" id="days"></div>
+  <div id="oldweeks" class="hide"><h3>Earlier weekly spreads</h3><div class="wall" id="wall"></div></div>
  </div></div>
 </section>
 </main>
@@ -740,14 +764,15 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 
 <dialog id="wk">
  <form id="wk-form" method="dialog">
-  <h3 id="wk-h">Week</h3>
-  <img id="wk-img" alt="Planner photo for this week" class="hide">
-  <label>Photo of this week's spread<input id="wk-file" type="file" accept="image/*"></label>
+  <h3 id="wk-h">Day</h3>
+  <div id="wk-nav"><button type="button" class="btn sm" id="wk-prev">‹ Day before</button><button type="button" class="btn sm" id="wk-nextd">Day after ›</button></div>
+  <img id="wk-img" alt="Planner photo" class="hide">
+  <label><span id="wk-pl">Photo of this page</span><input id="wk-file" type="file" accept="image/*"></label>
   <p id="wk-msg" class="small" style="margin:0"></p>
-  <div><div style="font-weight:600;font-size:14px;color:#cbb8ee">Logged this week</div><ul id="wk-list"></ul></div>
+  <div><div style="font-weight:600;font-size:14px;color:#cbb8ee" id="wk-ll">Logged this day</div><ul id="wk-list"></ul></div>
   <label>Planner notes<textarea id="wk-note" placeholder="Anything that only lives on paper"></textarea></label>
   <label style="display:flex;gap:10px;align-items:center;font-weight:500"><input id="wk-copied" type="checkbox" style="width:22px;min-height:22px"> Everything is copied into my Techo</label>
-  <div class="row"><button type="button" class="btn" id="wk-cancel">Cancel</button><button type="submit" class="btn y" id="wk-save">Save week</button></div>
+  <div class="row"><button type="button" class="btn" id="wk-cancel">Cancel</button><button type="submit" class="btn y" id="wk-save">Save page</button></div>
  </form>
 </dialog>
 
@@ -838,7 +863,7 @@ const lum=hex=>{const[r,g,b]=rgb(hex);return(0.3*r+0.59*g+0.11*b)/255};
 const hue=hex=>{const[r,g,b]=rgb(hex).map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return 0;const h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;return(h*60+360)%360};
 const colorOf=i=>CLOTH[hash(i.title+(i.by||''))%CLOTH.length];
 
-const S={items:{},weeks:{},visits:[],goals:{books:52,pages:0}};
+const S={items:{},weeks:{},days:{},visits:[],goals:{books:52,pages:0}};
 let mode='loading',db=null,base='',assets=null,loaded={items:false},visitDone=false;
 
 /* ---------- storage (same keys and paths as before) ---------- */
@@ -868,6 +893,7 @@ async function boot(){
    render();
   },fail);
   db.collection(base+'/lists/weeks').onSnapshot(s=>{S.weeks=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));render()},fail);
+  db.collection(base+'/lists/days').onSnapshot(s=>{S.days=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));render()},fail);
   db.doc(base+'/lists/meta/visits').onSnapshot(s=>{
    S.visits=(s.exists&&s.data().days)||[];
    if(!s.metadata.fromCache&&!visitDone){visitDone=true;const t=today();if(!S.visits.includes(t)){const days=[...S.visits,t].slice(-400);S.visits=days;db.doc(base+'/lists/meta/visits').set({days}).catch(()=>{})}}
@@ -886,6 +912,12 @@ async function del(id){
  const old=S.items[id];delete S.items[id];render();
  if(mode==='db'){try{await db.collection(base).doc(id).delete()}catch{toast('That did not delete. Try again.');return}}else persist();
  toast('Deleted “'+(old.title||'entry')+'”',()=>put(id,old));
+}
+const isWeek=k=>k[0]==='w',pageOf=k=>(isWeek(k)?S.weeks:S.days)[k];
+const putPage=(k,o)=>isWeek(k)?putWeek(k,o):putDay(k,o);
+async function putDay(key,obj){
+ S.days[key]=obj;render();
+ if(mode==='db'){try{await db.collection(base+'/lists/days').doc(key).set(obj)}catch{toast('That page did not save. Try again.')}}else persist();
 }
 async function putWeek(key,obj){
  S.weeks[key]=obj;render();
@@ -956,7 +988,7 @@ function stats(){
   c.xp+={book:50,audiobook:50,article:10,film:25,video:5,podcast:10}[i.kind]+(isBook(i.kind)&&i.pages?Math.round(i.pages/20):0);
   if((i.review||'').trim()){c.reviews++;c.xp+=5}if(i.rating===5)c.five++;
  }
- c.photos=Object.values(S.weeks).filter(w=>w.assetId||w.photo).length;c.xp+=c.photos*20;
+ c.photos=Object.values(S.weeks).filter(photoSrc).length;c.pages=Object.values(S.days).filter(photoSrc).length;c.xp+=c.photos*20+c.pages*3;
  c.streak=streak();c.xp+=Math.min(S.visits.length,400)*2;
  return c;
 }
@@ -964,7 +996,7 @@ const RANKS=['Rookie','Scanner','Collector','Curator','Archivist','Oracle','Lege
 const level=xp=>{const l=Math.floor(Math.sqrt(xp/60))+1,lo=60*(l-1)**2,hi=60*l**2;return{l,p:Math.round(100*(xp-lo)/(hi-lo)),need:hi-xp,rank:RANKS[Math.min(RANKS.length-1,Math.floor((l-1)/2))]}};
 const BADGES=[['FC','First chapter','Finish a book',c=>c.book>=1],['BW','Bookworm','Finish 12 books',c=>c.book>=12],['PT','Paper trail','Read 25 articles',c=>c.article>=25],['NO','Night owl','Watch 10 films',c=>c.film>=10],
  ['BM','Binge mode','Watch 30 videos',c=>c.video>=30],['CR','Critic','Write 10 reviews',c=>c.reviews>=10],['5'+H,'Perfect 5','Give 5 hearts',c=>c.five>=1],['7D','On fire','7-day streak',c=>c.streak>=7],
- ['TK','Techo keeper','Photograph 4 weeks',c=>c.photos>=4],['PM','Polymath','Log every kind',c=>c.book&&c.article&&c.film&&c.video&&c.note],
+ ['TK','Techo keeper','Photograph 28 daily pages',c=>c.pages+c.photos*7>=28],['PM','Polymath','Log every kind',c=>c.book&&c.article&&c.film&&c.video&&c.note],
  ['A+','Sharp','Complete your first review',c=>c.reviewed>=1],['RC','Recall','10 items passed their 1-month review',c=>c.month>=10],['AS','Archivist of Self','25 items passed their 3-month review',c=>c.quarter>=25]];
 
 /* ---------- city skyline (drawn once) ---------- */
@@ -1010,9 +1042,9 @@ $('#gl-cancel').onclick=()=>$('#gl').close();
 $('#gl-form').addEventListener('submit',e=>{e.preventDefault();const n=id=>Math.max(0,Math.floor(+$(id).value||0));$('#gl').close();putGoals({books:n('#gl-books'),pages:n('#gl-pages')})});
 
 function rHome(){
- const now=new Date(),wk=weekOf(today()),c=stats(),L=level(c.xp);
+ const now=new Date(),c=stats(),L=level(c.xp);
  $('#today-date').textContent=now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
- $('#today-sub').textContent=wk?'WEEK '+wk.n+' OF 2027':'2027 BOOTS UP FRIDAY, JAN 1';
+ $('#today-sub').textContent=today().startsWith('2027')?'DAY '+(Math.round((parse(today())-parse('2027-01-01'))/864e5)+1)+' OF 365':today()<'2027'?'2027 BOOTS UP FRIDAY, JAN 1':'2027 IS A WRAP';
  $('#lvl').innerHTML=`<b>LV ${L.l}</b><span>${L.rank}</span><span class="xp" title="${c.xp} XP"><i style="width:${L.p}%"></i></span><span class="mute small">${L.need} XP to LV ${L.l+1}</span>`;
  $('#streak').innerHTML=c.streak>1?`<b>${c.streak}</b> day streak. Keep it glowing.`:'Visit again tomorrow to start a streak.';
  const b=of('book','audiobook'),a=of('article'),f=of('film'),v=of('video'),pd=of('podcast');
@@ -1035,10 +1067,10 @@ function rHome(){
  const feed=all().sort((p,q)=>(q.updated||0)-(p.updated||0)).slice(0,6);
  $('#feed').innerHTML=feed.length?feed.map(i=>`<li><span class="tag">${esc(i.kind==='video'?'YouTube':KINDS[i.kind]?.label||i.kind)}</span><button data-open="${esc(i.id)}">${esc(i.title)}</button><span class="stars">${stars(i.rating)}</span></li>`).join(''):'<li class="mute">Nothing logged yet. Try the command bar above.</li>';
  const t=$('#techo-due');
- if(!wk){t.innerHTML='<b>Techo wall</b><br><span class="mute">Your weekly photo wall opens with Week 1, starting Monday, December 28.</span> <a href="#techo">See the wall</a>';return}
- const w=S.weeks[wk.key],day=now.getDay();
- t.innerHTML=w?.photo||w?.assetId?`<b>Week ${wk.n} is photographed.</b> ${w.copied?'<span class="check">All copied into your Techo.</span>':'<span class="mute">Still to copy into your Techo.</span>'} <a href="#techo">Open the wall</a>`
-  :`<b>${day===0||day>=5?'Time to photograph this week’s spread.':'This week’s Techo photo is due Sunday.'}</b><br><button class="btn y" style="margin-top:10px" data-week="${wk.key}">Add Week ${wk.n} photo</button>`;
+ const k=today();
+ if(!MON.includes(k.slice(0,7))){t.innerHTML='<b>Techo days</b><br><a href="#techo">Look back through your year</a>';return}
+ const d=S.days[k],n=dayItems(k).length,miss=[1,2,3,4,5,6,7].map(x=>inDays(-x)).filter(x=>x>='2027-01-01'&&!photoSrc(S.days[x]));
+ t.innerHTML=`<b>${photoSrc(d)?'Today’s page is photographed.':'Today’s Techo page'}</b><br><span class="mute">${n?n+' to copy onto paper':'Nothing logged yet today'}${d?.copied?' · <span class="check">copied ✓</span>':''}</span><br><button class="btn y" style="margin-top:10px" data-week="${k}">Open today’s page</button>${miss.length?`<p class="small" style="margin:12px 0 0">${miss.length} page${miss.length>1?'s':''} from the last 7 days ${miss.length>1?'have':'has'} no photo. <button class="more" style="padding:0" data-week="${miss[miss.length-1]}">Catch up</button></p>`:''}`;
 }
 
 const PHONES='<svg class="hp" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="2" y="13" width="6" height="9" rx="2.5" fill="currentColor"/><rect x="16" y="13" width="6" height="9" rx="2.5" fill="currentColor"/></svg>';
@@ -1228,13 +1260,28 @@ $('#rev-ask').onclick=async()=>{
 
 function weekItems(w){return all().filter(i=>i.kind!=='note'?(done(i)&&i.date>=w.a&&i.date<=w.b):(when(i)>=w.a&&when(i)<=w.b))}
 const photoSrc=w=>w?.assetId?'/_blob/'+encodeURIComponent(w.assetId):(w?.photo||'');
+const MON=['2026-12',...Array.from({length:12},(_,i)=>'2027-'+pad(i+1))];let mon='';
+const inTecho=k=>MON.includes(k.slice(0,7));
+const stepDay=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return iso(d)};
+/* what belongs on one planner page: finished, started and reviewed that day, plus memos */
+function dayItems(k){const out=[];for(const i of all()){
+ if(i.kind==='note'){if(when(i)===k)out.push({i,v:'Memo'});continue}
+ if(done(i)&&i.date===k)out.push({i,v:{book:'Finished',audiobook:'Finished',article:'Read',podcast:'Heard'}[i.kind]||'Watched'});
+ else if(i.start===k)out.push({i,v:'Started'});
+ if(i.srs?.log?.some(l=>l.d===k))out.push({i,v:'Reviewed'})}
+ return out}
 function rTecho(){
- const t=today();let n=0;
- $('#yearbar').innerHTML=WEEKS.map(w=>{const on=!!photoSrc(S.weeks[w.key]);n+=on;return `<i class="${on?'on':''}${t>=w.a&&t<=w.b?' now':''}"></i>`}).join('');
- $('#techo-count').innerHTML=`<b style="font-size:28px;color:var(--mag)">${n}</b> / 53 weeks photographed`;
- $('#wall').innerHTML=WEEKS.map(w=>{const d=S.weeks[w.key],src=photoSrc(d),c=weekItems(w).length,h=hash(w.key);
-  const cls=(t>=w.a&&t<=w.b?' now':'')+(w.a>t?' fut':'');
-  return `<button class="pol${cls}" data-week="${w.key}" style="--r:${(h%7-3)*.6}deg" aria-label="Week ${w.n}"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:(w.a>t?'':'Drop a photo<br>or tap to add')}</div><div class="wl"><span>Week ${w.n}</span><span>${d?.copied?'<span class="check">✓</span>':''}</span></div><div class="wd">${fmt(w.a)} – ${fmt(w.b)}${c?' · '+c+' logged':''}</div></button>`}).join('');
+ const t=today(),shot=k=>!!photoSrc(S.days[k]);if(!mon)mon=inTecho(t)?t.slice(0,7):t<'2027'?'2026-12':'2027-12';
+ const len=m=>new Date(+m.slice(0,4),+m.slice(5),0).getDate(),per=Object.keys(S.days).filter(shot);
+ $('#techo-count').innerHTML=`<b style="font-size:28px;color:var(--mag)">${per.filter(k=>k.startsWith('2027')).length}</b> / 365 pages photographed`;
+ $('#months').innerHTML=MON.map(m=>`<button data-mon="${m}" aria-pressed="${m===mon}">${MONTHS[+m.slice(5)-1].slice(0,3)}${m<'2027'?' ’26':''}<small>${per.filter(k=>k.startsWith(m)).length}/${len(m)}</small></button>`).join('');
+ $('#mon-h').textContent=MONTHS[+mon.slice(5)-1]+' '+mon.slice(0,4);
+ const first=(parse(mon+'-01').getDay()+6)%7;
+ $('#days').innerHTML='<i></i>'.repeat(first)+Array.from({length:len(mon)},(_,n)=>{const k=mon+'-'+pad(n+1),d=S.days[k],src=photoSrc(d),its=dayItems(k),c=its.length;
+  return `<button class="day${k===t?' now':k>t?' fut':''}" data-week="${k}" aria-label="${parse(k).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}, ${c} logged${src?', photographed':''}${d?.copied?', copied':''}">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:`<span class="dl2">${its.slice(0,3).map(x=>`<span>${esc(x.i.title)}</span>`).join('')}</span>`}<span class="dn">${n+1}</span>${c||d?.copied?`<span class="df"><span>${c?c+'<span class="w"> logged</span>':''}</span><span class="ok">${d?.copied?'✓':''}</span></span>`:''}</button>`}).join('');
+ const old=WEEKS.filter(w=>S.weeks[w.key]&&(photoSrc(S.weeks[w.key])||S.weeks[w.key].note));
+ $('#oldweeks').classList.toggle('hide',!old.length);
+ $('#wall').innerHTML=old.map(w=>{const d=S.weeks[w.key],src=photoSrc(d);return `<button class="pol" data-week="${w.key}" aria-label="Week ${w.n}"><div class="ph">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:'Notes only'}</div><div class="wl"><span>Week ${w.n}</span><span>${d.copied?'<span class="check">✓</span>':''}</span></div><div class="wd">${fmt(w.a)} – ${fmt(w.b)}</div></button>`}).join('');
 }
 
 /* ---------- editor ---------- */
@@ -1361,18 +1408,28 @@ function spin(out,list,btn){
 $('#spin-b-btn').onclick=e=>spin($('#spin-b'),of('book','audiobook').filter(i=>i.status==='want'),e.currentTarget);
 $('#spin-f-btn').onclick=e=>spin($('#spin-f'),of('film','video').filter(i=>!done(i)&&(!i.release||relMs(i.release)<=0)),e.currentTarget);
 
-/* ---------- week dialog + drop upload ---------- */
+/* ---------- planner page dialog + drop upload (days, and any earlier weekly spreads) ---------- */
 let wkKey=null,wkPending=null;
-function openWeek(key){
- const w=WEEKS.find(x=>x.key===key);if(!w)return;wkKey=key;wkPending=null;const d=S.weeks[key]||{};
- $('#wk-h').textContent='Week '+w.n+' · '+fmt(w.a)+' – '+fmt(w.b);
- const src=photoSrc(d);$('#wk-img').src=src||'';$('#wk-img').classList.toggle('hide',!src);
+function openPage(key){
+ const wk=isWeek(key),w=wk?WEEKS.find(x=>x.key===key):null;if(wk?!w:!inTecho(key))return;wkKey=key;wkPending=null;const d=pageOf(key)||{};
+ $('#wk-h').textContent=wk?'Week '+w.n+' · '+fmt(w.a)+' – '+fmt(w.b):parse(key).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+ $('#wk-nav').classList.toggle('hide',wk);if(!wk){$('#wk-prev').disabled=!inTecho(stepDay(key,-1));$('#wk-nextd').disabled=!inTecho(stepDay(key,1))}
+ $('#wk-ll').textContent=wk?'Logged this week':'Logged this day';$('#wk-save').disabled=false;
+ const src=photoSrc(d);if(src)$('#wk-img').src=src;else $('#wk-img').removeAttribute('src');$('#wk-img').classList.toggle('hide',!src);
  $('#wk-file').value='';$('#wk-msg').textContent=mode==='db'&&!assets?'Photo uploads are not available in this view.':'';
- const its=weekItems(w);
- $('#wk-list').innerHTML=its.length?its.sort((a,b)=>when(a).localeCompare(when(b))).map(i=>`<li>${esc(fmt(when(i)))} · ${esc(KINDS[i.kind]?.label)}: <b>${esc(i.title)}</b>${i.by?' — '+esc(i.by):''} <span class="stars">${stars(i.rating)}</span></li>`).join(''):'<li class="mute" style="list-style:none;margin-left:-18px">Nothing logged this week yet.</li>';
+ const its=wk?weekItems(w).sort((a,b)=>when(a).localeCompare(when(b))).map(i=>({i,v:fmt(when(i))+' · '+(KINDS[i.kind]?.label||'')})):dayItems(key).map(x=>({i:x.i,v:x.v==='Memo'?'Memo':x.v+' '+(KINDS[x.i.kind]?.label||'')}));
+ $('#wk-list').innerHTML=its.length?its.map(({i,v})=>`<li>${esc(v)}: <b>${esc(i.title)}</b>${i.by?' — '+esc(i.by):''} <span class="stars">${stars(i.rating)}</span>${i.takeaway&&!v.startsWith('Started')?`<br><span class="mute">${esc(i.takeaway)}</span>`:''}</li>`).join(''):`<li class="mute" style="list-style:none;margin-left:-18px">Nothing logged ${wk?'this week':'on this day'}.</li>`;
  $('#wk-note').value=d.note||'';$('#wk-copied').checked=!!d.copied;
- $('#wk').showModal();
+ if(!$('#wk').open)$('#wk').showModal();$('#wk').scrollTop=0;
 }
+/* writes only when something changed, so flipping between days leaves no empty pages */
+function savePage(){
+ const k=wkKey,old=pageOf(k)||{},had=!!photoSrc(old),note=$('#wk-note').value,copied=$('#wk-copied').checked,shot=wkPending;
+ if(!shot&&note===(old.note||'')&&copied===!!old.copied)return;
+ const d={...old};if(shot){delete d.photo;delete d.assetId;Object.assign(d,shot)}
+ putPage(k,Object.assign(d,{note,copied,updated:Date.now()}));wkPending=null;if(!had&&shot)burst();
+}
+for(const[id,n]of[['#wk-prev',-1],['#wk-nextd',1]])$(id).onclick=()=>{const to=stepDay(wkKey,n);savePage();mon=to.slice(0,7);openPage(to);render()};
 function shrink(file,max,q){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k|0;c.height=img.height*k|0;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);c.toBlob(b=>b?res({blob:b,url:c.toDataURL('image/jpeg',q)}):rej(),'image/jpeg',q)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
 async function preparePhoto(file,key,msg){
  const isLocal=mode!=='db',r=await shrink(file,isLocal?900:1800,isLocal?.7:.85);
@@ -1383,27 +1440,23 @@ async function preparePhoto(file,key,msg){
  return{pending:{assetId:a.id},blob:r.blob};
 }
 $('#wk-file').addEventListener('change',async()=>{
- const f=$('#wk-file').files[0];if(!f)return;const m=t=>$('#wk-msg').textContent=t;
- m('Preparing photo…');$('#wk-save').disabled=true;
- try{const r=await preparePhoto(f,wkKey,m);wkPending=r.pending;$('#wk-img').src=URL.createObjectURL(r.blob);$('#wk-img').classList.remove('hide');m('Ready. Save the week to keep it.')}
+ const f=$('#wk-file').files[0],key=wkKey;if(!f)return;const m=t=>{if(wkKey===key)$('#wk-msg').textContent=t};
+ m('Preparing photo…');for(const b of['#wk-save','#wk-prev','#wk-nextd'])$(b).disabled=true;
+ try{const r=await preparePhoto(f,key,m);if(wkKey!==key)return;wkPending=r.pending;$('#wk-img').src=URL.createObjectURL(r.blob);$('#wk-img').classList.remove('hide');m('Ready. Save the page to keep it.')}
  catch(e){m(e?.message||'That photo could not be used. Try a JPEG or PNG.')}
- finally{$('#wk-save').disabled=false}
+ finally{if(wkKey===key){$('#wk-save').disabled=false;if(!isWeek(key)){$('#wk-prev').disabled=!inTecho(stepDay(key,-1));$('#wk-nextd').disabled=!inTecho(stepDay(key,1))}}}
 });
-$('#wk-form').addEventListener('submit',e=>{
- e.preventDefault();const d={...(S.weeks[wkKey]||{})},had=!!photoSrc(d);
- if(wkPending){delete d.photo;delete d.assetId;Object.assign(d,wkPending)}
- d.note=$('#wk-note').value;d.copied=$('#wk-copied').checked;d.updated=Date.now();
- const k=wkKey;$('#wk').close();wkKey=null;putWeek(k,d);if(!had&&wkPending)burst();
-});
-$('#wk-cancel').onclick=()=>{$('#wk').close();wkKey=null};
-const wall=$('#wall');
-wall.addEventListener('dragover',e=>{const p=e.target.closest('.pol');if(!p)return;e.preventDefault();$$('.pol.drop').forEach(x=>x!==p&&x.classList.remove('drop'));p.classList.add('drop')});
-wall.addEventListener('dragleave',e=>{const p=e.target.closest('.pol');if(p&&!p.contains(e.relatedTarget))p.classList.remove('drop')});
+$('#wk-form').addEventListener('submit',e=>{e.preventDefault();savePage();$('#wk').close()});
+$('#wk-cancel').onclick=()=>$('#wk').close();
+$('#wk').addEventListener('close',()=>{wkKey=null;wkPending=null});
+const wall=$('#techo');
+wall.addEventListener('dragover',e=>{const p=e.target.closest('.pol,.day');if(!p)return;e.preventDefault();$$('.pol.drop,.day.drop').forEach(x=>x!==p&&x.classList.remove('drop'));p.classList.add('drop')});
+wall.addEventListener('dragleave',e=>{const p=e.target.closest('.pol,.day');if(p&&!p.contains(e.relatedTarget))p.classList.remove('drop')});
 wall.addEventListener('drop',async e=>{
- const p=e.target.closest('.pol');if(!p)return;e.preventDefault();p.classList.remove('drop');
+ const p=e.target.closest('.pol,.day');if(!p)return;e.preventDefault();p.classList.remove('drop');
  const f=[...(e.dataTransfer?.files||[])].find(x=>x.type.startsWith('image/'));if(!f){toast('Drop an image file.');return}
- const key=p.dataset.week,n=+key.slice(1);toast('Adding photo to week '+n+'…');
- try{const r=await preparePhoto(f,key);const d={...(S.weeks[key]||{})};delete d.photo;delete d.assetId;Object.assign(d,r.pending,{updated:Date.now()});await putWeek(key,d);burst(e.clientX,e.clientY);toast('Week '+n+' photo saved.')}
+ const key=p.dataset.week,n=isWeek(key)?'Week '+ +key.slice(1):fmt(key);toast('Adding photo to '+n+'…');
+ try{const r=await preparePhoto(f,key);const d={...(pageOf(key)||{})};delete d.photo;delete d.assetId;Object.assign(d,r.pending,{updated:Date.now()});await putPage(key,d);burst(e.clientX,e.clientY);toast(n+' photo saved.')}
  catch(err){toast(err?.message||'That photo could not be used.')}
 });
 
@@ -1547,7 +1600,8 @@ document.addEventListener('click',e=>{
  const im=e.target.closest('[data-import]');if(im){openImport();return}
  if(e.target.closest('[data-importart]')){openArts();return}
  if(e.target.closest('[data-tbrall]')){tbrAll=!tbrAll;render();return}
- const w=e.target.closest('[data-week]');if(w){openWeek(w.dataset.week);return}
+ const w=e.target.closest('[data-week]');if(w){openPage(w.dataset.week);return}
+ const mb=e.target.closest('[data-mon]');if(mb){const x=$('#months').scrollLeft;mon=mb.dataset.mon;render();$('#months').scrollLeft=x;$(`#months [data-mon="${mon}"]`).focus({preventScroll:true});return}
  const m=e.target.closest('#libmode [data-m]');if(m){libMode=m.dataset.m;render();return}
  const pb=e.target.closest('[data-pub]');if(pb){pub=pb.dataset.pub;render();return}
  const pg=e.target.closest('[data-pg]');if(pg){const id=pg.dataset.pg,it={...S.items[id]},n=Math.min(total(it)||Infinity,(it.progress||0)+(+pg.dataset.n));it.progress=n;it.updated=Date.now();
@@ -1559,7 +1613,7 @@ document.addEventListener('click',e=>{
  const rn=e.target.closest('[data-readnow]');if(rn){const id=rn.dataset.readnow,it={...S.items[id],status:'read',date:today(),updated:Date.now()};put(id,it);burst();toast('Moved to the racks. Rate it?',()=>openEditor(id),'Rate');return}
 });
 for(const[k,id]of[['lib','#q-lib'],['news','#q-news'],['thr','#q-thr'],['pod','#q-pod']])$(id).addEventListener('input',e=>{q[k]=e.target.value.trim().toLowerCase();render()});
-addEventListener('hashchange',()=>{route=location.hash.slice(1);render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{route=location.hash.slice(1);render();scrollTo(0,0);if(route==='techo'){const b=$('#months [aria-pressed=true]'),m=$('#months');if(b)m.scrollLeft+=b.getBoundingClientRect().left-m.getBoundingClientRect().left-70}});
 route=location.hash.slice(1);
 
 /* keep an open entry through page updates */
