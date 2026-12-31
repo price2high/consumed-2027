@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Consumed 2027</title>
-<meta name="claude:search" content="A personal media diary for the year, styled as a purple neon cyberpunk city at night. Log books, articles, films and YouTube videos, rate them with hearts and write reviews and notes. Books stand on a wooden library bookcase trimmed with neon, articles become newspapers and magazines with cover pictures on a neon newsstand, films play in a theater whose curtains open, and podcasts spin on a 1970s turntable. Audiobooks share the library shelves. A schoolhouse brings finished items back for spaced review with three questions each. It has a quick-log command bar, levels, badges, random next-pick spinners and a day-by-day calendar of planner page photos.">
+<meta name="claude:search" content="A personal media diary for the year, opening on a pink and purple dollhouse whose six rooms lead to each part of the diary, with neon touches. Log books, articles, films and YouTube videos, rate them with hearts and write reviews and notes. Books stand on a wooden library bookcase trimmed with neon, articles become newspapers and magazines with cover pictures on a neon newsstand, films play in a theater whose curtains open, and podcasts spin on a 1970s turntable. Audiobooks share the library shelves. A schoolhouse brings finished items back for spaced review with three questions each. It has a quick-log command bar, levels, badges, random next-pick spinners and a day-by-day calendar of planner page photos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Chakra+Petch:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Monoton&family=Oswald:wght@500;700&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
@@ -45,24 +45,28 @@ h1,h2,h3{line-height:1.05;margin:0}
 
 @media(max-width:640px){#nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#nav a{flex:none}}
 
-/* street */
-#street{position:relative;background:#07040d;overflow:hidden}
-#street svg{display:block;width:100%;height:auto;max-height:64vh}
-#rain{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 9px,#d8b4fe1c 9px 10px,transparent 10px 46px);background-size:240px 240px;animation:rain 1s linear infinite;opacity:.8}
-@keyframes rain{to{background-position:-60px 240px}}
-#car{animation:fly 14s linear infinite}
-#car2{animation:fly2 21s linear infinite 4s}
-@keyframes fly{from{transform:translate(-200px,150px)}to{transform:translate(1900px,110px)}}
-@keyframes fly2{from{transform:translate(1900px,70px)}to{transform:translate(-200px,95px)}}
+/* home: a dollhouse, one room per section */
+#v-home{background:#cfa3ff}
+#street{background:linear-gradient(#cfa3ff 0 calc(100% - 46px),#ff9dd0 calc(100% - 46px));padding:22px max(4vw,16px) 24px}
+#street svg{display:block;width:100%}
+#house{width:min(100%,1040px,132vh);margin-inline:auto}
+#roof{height:auto}
+#rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 14px 0 -4px #d9629f}
+.rm{display:flex;flex-direction:column;overflow:hidden;border-radius:4px;color:#fff;text-decoration:none;background:var(--c)}
+.rm svg{aspect-ratio:400/220;height:auto;transition:transform .35s}
+.rm:hover svg,.rm:focus-visible svg{transform:scale(1.07)}
+.rm:focus-visible{outline:4px solid #26104a;outline-offset:2px}
+.rm .cap{position:relative;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;justify-content:space-between;padding:7px 12px 8px;background:var(--c);font-size:14px;line-height:1.3;flex:1}
+.rm b{font:700 17px/1.3 "Chakra Petch",sans-serif}
+.lit{opacity:.18;transition:opacity .3s}
+.rm:hover .lit{opacity:.55}
+.cur{transition:transform .6s}
+.rm:hover .cur.l{transform:translateX(-34px)}.rm:hover .cur.r{transform:translateX(34px)}
+.rec{transform-box:fill-box;transform-origin:center}
+.rm:hover .rec{animation:rpm 1.8s linear infinite}
 .flk{animation:flk 6s infinite}
 @keyframes flk{0%,92%,96%,100%{opacity:1}94%{opacity:.35}98%{opacity:.6}}
-#street a{cursor:pointer}
-#street a .hov{opacity:0;transition:opacity .2s}
-#street a:hover .hov,#street a:focus .hov{opacity:1}
-.sv-l{font:700 15px "Chakra Petch",sans-serif;fill:#f1eaff;letter-spacing:.08em}
-.sv-c{font:500 13px Outfit,sans-serif;fill:#cbb8ee}
-
-@media(max-width:760px){#walkway{overflow-x:auto}#street #walkway svg{width:1000px;max-width:none;max-height:none}}
+@media(max-width:640px){#street{padding-top:16px}#rooms{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}.rm .cap{padding:6px 9px 8px}.rm b{font-size:16px;width:100%}}
 #due{display:flex;gap:14px;align-items:center;margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#0d0719;color:var(--ink);text-decoration:none}
 #due b{font:700 34px/1 "Chakra Petch",sans-serif;color:var(--mute);min-width:34px;text-align:center}
 #due strong,#due small{display:block}
@@ -480,7 +484,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 <header id="top"><div class="wrap">
  <a id="brand" href="#">Consumed 27</a>
  <nav id="nav" aria-label="Rooms">
-  <a href="#" data-r="">Street</a><a href="#library" data-r="library">Library</a><a href="#newsstand" data-r="newsstand">Newsstand</a><a href="#theater" data-r="theater">Theater</a><a href="#listening" data-r="listening">Listening</a><a href="#schoolhouse" data-r="schoolhouse">School</a><a href="#techo" data-r="techo">Techo</a>
+  <a href="#" data-r="">Home</a><a href="#library" data-r="library">Library</a><a href="#newsstand" data-r="newsstand">Newsstand</a><a href="#theater" data-r="theater">Theater</a><a href="#listening" data-r="listening">Listening</a><a href="#schoolhouse" data-r="schoolhouse">School</a><a href="#techo" data-r="techo">Techo</a>
  </nav>
  <button class="btn sm" id="kbtn" title="Quick log (Ctrl or Cmd + K)">Quick log</button>
 </div><div id="status" class="hide"></div></header>
@@ -489,97 +493,84 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 40px
 <!-- HOME -->
 <section id="v-home">
  <div id="street">
- <div id="walkway"><svg id="city" viewBox="0 0 1770 500" role="img" aria-label="A purple neon city at night with a library, a newsstand, the Bijou theater, a listening room and a schoolhouse">
-  <defs>
-   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07040d"/><stop offset=".6" stop-color="#2b0f4f"/><stop offset="1" stop-color="#6b2397"/></linearGradient>
-   <linearGradient id="wet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1048"/><stop offset="1" stop-color="#0a0612"/></linearGradient>
-   <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3ea5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
-   <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1a6e"/><stop offset="1" stop-color="#1a0f30"/></linearGradient>
-  </defs>
-  <rect width="1770" height="500" fill="url(#sky)"/>
-  <circle cx="985" cy="100" r="56" fill="#f3e3ff" opacity=".12"/><circle cx="985" cy="100" r="40" fill="none" stroke="#d8b4fe" stroke-width="2" opacity=".5"/><circle cx="985" cy="100" r="70" fill="none" stroke="#d8b4fe" stroke-width="1" opacity=".2"/>
-  <g id="far"></g>
-  <g id="mid"></g>
-  <g><g id="car"><ellipse cx="40" cy="22" rx="46" ry="6" fill="#38e8ff" opacity=".25"/><path d="M0 14q10-14 40-14t40 14q-2 6-12 6H12Q2 20 0 14z" fill="#e9d5ff"/><path d="M24 6q16-6 32 0v6H24z" fill="#38e8ff" opacity=".7"/></g><g id="car2"><ellipse cx="30" cy="16" rx="34" ry="5" fill="#ff3ea5" opacity=".3"/><path d="M0 10q8-10 30-10t30 10q-2 5-9 5H9Q2 15 0 10z" fill="#c084fc"/></g></g>
-  <rect x="0" y="400" width="1770" height="100" fill="url(#wet)" opacity=".85" pointer-events="none"/>
-  <g opacity=".22" pointer-events="none"><rect x="56" y="462" width="338" height="30" fill="#a855f7"/><rect x="500" y="462" width="240" height="30" fill="#ff3ea5"/><rect x="826" y="462" width="58" height="34" fill="#38e8ff"/><rect x="802" y="462" width="356" height="12" fill="#a855f7"/><rect x="1226" y="462" width="208" height="30" fill="#ff9d5c"/><rect x="1500" y="462" width="220" height="30" fill="#38e8ff"/></g>
-  <rect x="0" y="400" width="1770" height="2" fill="#a855f7" opacity=".6"/>
-  <g id="front">
-   <a href="#library" aria-label="Enter the library">
-    <polygon points="20,150 225,92 430,150" fill="#1d1236" stroke="#a855f7" stroke-width="2"/>
-    <circle cx="225" cy="128" r="12" fill="none" stroke="#38e8ff" stroke-width="2"/>
-    <rect x="30" y="150" width="390" height="250" fill="#170d2c"/>
-    <rect x="30" y="150" width="390" height="250" fill="none" stroke="#a855f7" stroke-width="2"/>
-    <rect class="hov" x="26" y="146" width="398" height="258" fill="none" stroke="#e9d5ff" stroke-width="2"/>
-    <rect x="30" y="150" width="390" height="40" fill="#0d0719"/>
-    <text x="225" y="178" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="22" letter-spacing="10" fill="#a855f7" opacity=".45" stroke="#a855f7" stroke-width="5">LIBRARY</text>
-    <text class="flk" x="225" y="178" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="22" letter-spacing="10" fill="#f3e8ff">LIBRARY</text>
-    <rect x="56" y="210" width="338" height="160" fill="url(#glass)" stroke="#6d3fb0"/>
-    <g fill="#a855f7"><rect x="56" y="262" width="338" height="3"/><rect x="56" y="316" width="338" height="3"/><rect x="56" y="367" width="338" height="3"/></g>
-    <g id="libspines"></g>
-    <g fill="#24163e" stroke="#a855f7"><rect x="38" y="196" width="16" height="182"/><rect x="172" y="196" width="16" height="182"/><rect x="284" y="196" width="16" height="182"/><rect x="396" y="196" width="16" height="182"/></g>
-    <g fill="#1d1236" stroke="#6d3fb0"><rect x="30" y="378" width="390" height="8"/><rect x="22" y="386" width="406" height="8"/></g>
-    <rect x="40" y="408" width="214" height="44" rx="8" fill="#0d0719" stroke="#a855f7"/>
-    <text class="sv-l" x="54" y="426">LIBRARY</text><text class="sv-c" id="c-lib" x="54" y="443">Books</text>
-   </a>
-   <rect x="455" y="200" width="4" height="200" fill="#3a2560"/><rect x="440" y="196" width="34" height="6" rx="3" fill="#38e8ff"/><ellipse cx="457" cy="210" rx="40" ry="16" fill="#38e8ff" opacity=".12"/>
-   <a href="#newsstand" aria-label="Go to the newsstand">
-    <rect x="490" y="246" width="262" height="154" fill="#1a0f30" stroke="#ff3ea5" stroke-width="2"/>
-    <rect class="hov" x="486" y="242" width="270" height="162" fill="none" stroke="#ffd1ea" stroke-width="2"/>
-    <rect x="480" y="236" width="282" height="12" rx="4" fill="#2a1650"/><rect x="480" y="246" width="282" height="3" fill="#ff3ea5"/>
-    <text x="621" y="288" text-anchor="middle" font-family="Monoton,sans-serif" font-size="30" fill="#ff3ea5" opacity=".4" stroke="#ff3ea5" stroke-width="5">NEWS</text>
-    <text class="flk" x="621" y="288" text-anchor="middle" font-family="Monoton,sans-serif" font-size="30" fill="#ffe1f1">NEWS</text>
-    <rect x="502" y="300" width="238" height="70" fill="#2a1650"/>
-    <g id="newsmags"></g>
-    <rect x="502" y="372" width="238" height="14" fill="#05030a"/><text id="tk" x="508" y="383" font-family="Chakra Petch,sans-serif" font-size="10" fill="#38e8ff">LATEST HEADLINES</text>
-    <rect x="512" y="408" width="214" height="44" rx="8" fill="#0d0719" stroke="#ff3ea5"/>
-    <text class="sv-l" x="526" y="426">NEWSSTAND</text><text class="sv-c" id="c-news" x="526" y="443">Articles</text>
-   </a>
-   <a href="#theater" aria-label="Enter the Bijou theater">
-    <rect x="790" y="90" width="380" height="310" fill="#140b26" stroke="#7c3aed" stroke-width="2"/>
-    <rect class="hov" x="786" y="86" width="388" height="318" fill="none" stroke="#e9d5ff" stroke-width="2"/>
-    <g stroke="#a855f722"><path d="M790 120h380M790 150h380M790 180h380M790 210h380"/></g>
-    <rect x="826" y="50" width="58" height="190" rx="8" fill="#0d0719" stroke="#38e8ff" stroke-width="2"/>
-    <g font-family="Monoton,sans-serif" font-size="28" text-anchor="middle" fill="#38e8ff" opacity=".4" stroke="#38e8ff" stroke-width="5"><text x="855" y="92">B</text><text x="855" y="128">I</text><text x="855" y="164">J</text><text x="855" y="200">O</text><text x="855" y="232">U</text></g>
-    <g class="flk" font-family="Monoton,sans-serif" font-size="28" text-anchor="middle" fill="#e6fdff"><text x="855" y="92">B</text><text x="855" y="128">I</text><text x="855" y="164">J</text><text x="855" y="200">O</text><text x="855" y="232">U</text></g>
-    <polygon points="800,244 1160,244 1176,268 784,268" fill="#2a1650"/>
-    <g id="bulbs" fill="#ff3ea5"></g>
-    <rect x="802" y="268" width="356" height="58" fill="#05030a" stroke="#a855f7"/>
-    <text x="980" y="288" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-size="12" letter-spacing="5" fill="#ff3ea5">NOW SHOWING</text>
-    <text id="mq" x="980" y="315" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="22" fill="#38e8ff">YOUR 2027 PICTURES</text>
-    <rect x="900" y="334" width="160" height="66" fill="#5b2a9a" opacity=".6"/><rect x="978" y="334" width="4" height="66" fill="#140b26"/>
-    <rect x="820" y="340" width="56" height="54" fill="url(#holo)" opacity=".85"/><rect x="1084" y="340" width="56" height="54" fill="#38e8ff" opacity=".5"/>
-    <rect x="932" y="408" width="214" height="44" rx="8" fill="#0d0719" stroke="#38e8ff"/>
-    <text class="sv-l" x="946" y="426">BIJOU THEATER</text><text class="sv-c" id="c-thr" x="946" y="443">Films and videos</text>
-   </a>
-   <a href="#listening" aria-label="Enter the listening room">
-    <rect x="1206" y="190" width="244" height="210" fill="#1a0f30" stroke="#ff9d5c" stroke-width="2"/>
-    <rect class="hov" x="1202" y="186" width="252" height="218" fill="none" stroke="#ffe2cc" stroke-width="2"/>
-    <g fill="none" stroke-linecap="round"><path d="M1268 168V150a60 60 0 0 1 120 0v18" stroke="#ff9d5c" stroke-width="16" opacity=".25"/><path class="flk" d="M1268 168V150a60 60 0 0 1 120 0v18" stroke="#ffd9bd" stroke-width="6"/></g>
-    <rect x="1254" y="150" width="28" height="44" rx="12" fill="#ff3ea5"/><rect x="1374" y="150" width="28" height="44" rx="12" fill="#ff3ea5"/>
-    <text x="1328" y="222" text-anchor="middle" font-family="Monoton,sans-serif" font-size="24" fill="#ffe2cc">LISTEN</text>
-    <rect x="1224" y="236" width="208" height="134" fill="url(#glass)" stroke="#6d3fb0"/>
-    <g fill="none" stroke-width="7"><path d="M1224 356h40q18 0 18-18v-102" stroke="#ff9d5c"/><path d="M1224 346h31q17 0 17-17v-93" stroke="#ff3ea5"/><path d="M1224 336h22q16 0 16-16v-84" stroke="#a855f7"/></g>
-    <rect x="1292" y="262" width="128" height="94" rx="6" fill="#6b3d22"/><circle cx="1342" cy="309" r="38" fill="#0a0612"/><g fill="none" stroke="#4a2a7a"><circle cx="1342" cy="309" r="31"/><circle cx="1342" cy="309" r="24"/></g><circle cx="1342" cy="309" r="13" fill="#ff3ea5"/><circle cx="1342" cy="309" r="2" fill="#fff"/><path d="M1402 274v42l-26 18" fill="none" stroke="#e9d5ff" stroke-width="4"/>
-    <rect x="1224" y="408" width="208" height="44" rx="8" fill="#0d0719" stroke="#ff9d5c"/>
-    <text class="sv-l" x="1238" y="426">LISTENING ROOM</text><text class="sv-c" id="c-pod" x="1238" y="443">Podcasts</text>
-   </a>
-   <a href="#schoolhouse" aria-label="Enter the schoolhouse">
-    <rect x="1586" y="76" width="48" height="60" fill="#1d1236" stroke="#38e8ff" stroke-width="2"/><polygon points="1578,76 1610,40 1642,76" fill="#2a1650" stroke="#38e8ff" stroke-width="2"/>
-    <path d="M1598 116q0-24 12-24t12 24z" fill="#f0d78f"/><circle cx="1610" cy="119" r="4" fill="#b8903c"/>
-    <polygon points="1472,206 1610,122 1748,206" fill="#1d1236" stroke="#38e8ff" stroke-width="2"/>
-    <circle cx="1610" cy="176" r="19" fill="#05030a" stroke="#ff3ea5" stroke-width="2"/><path d="M1610 164v12l9 6" fill="none" stroke="#ffd1ea" stroke-width="2"/>
-    <rect x="1486" y="206" width="248" height="194" fill="#170d2c" stroke="#38e8ff" stroke-width="2"/>
-    <rect class="hov" x="1482" y="202" width="256" height="202" fill="none" stroke="#e6fdff" stroke-width="2"/>
-    <rect x="1494" y="214" width="232" height="30" fill="#05030a"/><text x="1612" y="236" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="19" letter-spacing="4" fill="#38e8ff" opacity=".45" stroke="#38e8ff" stroke-width="5">SCHOOLHOUSE</text><text class="flk" x="1612" y="236" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="19" letter-spacing="4" fill="#e6fdff">SCHOOLHOUSE</text>
-    <g fill="#ffe9a8" opacity=".85"><rect x="1504" y="262" width="58" height="72"/><rect x="1658" y="262" width="58" height="72"/></g><g stroke="#170d2c" stroke-width="3"><path d="M1533 262v72M1504 298h58M1687 262v72M1658 298h58"/></g>
-    <path d="M1582 400V300a28 28 0 0 1 56 0v100z" fill="#5b2a9a" stroke="#a855f7" stroke-width="2"/><circle cx="1628" cy="350" r="3" fill="#f0d78f"/>
-    <rect x="1500" y="408" width="220" height="44" rx="8" fill="#0d0719" stroke="#38e8ff"/>
-    <text class="sv-l" x="1514" y="426">SCHOOLHOUSE</text><text class="sv-c" id="c-sch" x="1514" y="443">Nothing due</text>
-   </a>
-  </g>
- </svg></div>
- <div id="rain"></div>
+ <div id="house">
+  <svg id="roof" viewBox="0 0 1000 150" role="img" aria-label="A pink dollhouse with six rooms you can enter">
+   <defs>
+    <pattern id="shing" width="40" height="36" patternUnits="userSpaceOnUse"><rect width="40" height="36" fill="#d61f86"/><path d="M0 0h40v6a20 14 0 0 1-40 0z" fill="#ff5fb0"/><path d="M-20 18h40v6a20 14 0 0 1-40 0zM20 18h40v6a20 14 0 0 1-40 0z" fill="#ff7cc0"/></pattern>
+    <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3ea5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+   </defs>
+   <path d="M0 150L170 34H830L1000 150z" fill="url(#shing)"/>
+   <path d="M634 34H830L1000 150H634z" fill="#7a0f5a" opacity=".13"/>
+   <rect x="160" y="22" width="680" height="16" rx="8" fill="#fff"/><path d="M0 150L166 36" stroke="#fff" stroke-width="12"/><path d="M1000 150L834 36" stroke="#fff" stroke-width="12"/>
+   <path d="M366 150V84L500 4l134 80v66z" fill="#fff"/><path d="M382 150V92L500 22l118 70v58z" fill="#6a1fb8"/>
+   <g fill="none" stroke-linejoin="round"><path id="hrt" d="M500 136c-46-28-58-46-58-62a27 27 0 0 1 58-10 27 27 0 0 1 58 10c0 16-12 34-58 62z" stroke="#ff3ea5" stroke-width="12" opacity=".45"/><path class="flk" d="M500 136c-46-28-58-46-58-62a27 27 0 0 1 58-10 27 27 0 0 1 58 10c0 16-12 34-58 62z" stroke="#ffe1f1" stroke-width="4"/></g>
+   <text x="500" y="98" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="25" fill="#fff">2027</text>
+  </svg>
+  <div id="rooms">
+   <a class="rm" href="#library" style="--c:#6d28c9"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="400" height="220" fill="#8d45e0"/><g fill="#7c34d1"><rect x="20" width="20" height="186"/><rect x="300" width="20" height="186"/><rect x="340" width="20" height="186"/><rect x="380" width="20" height="186"/></g>
+    <rect y="186" width="400" height="34" fill="#c98a55"/><path d="M0 198h400M0 210h400" stroke="#a96c3c" stroke-width="2"/>
+    <rect x="28" y="14" width="250" height="176" rx="4" fill="#7a4526"/><rect x="38" y="24" width="230" height="156" fill="#3f1f12"/><g id="libspines"></g>
+    <g fill="#9a5a34"><rect x="34" y="60" width="238" height="6"/><rect x="34" y="99" width="238" height="6"/><rect x="34" y="138" width="238" height="6"/><rect x="28" y="177" width="250" height="13"/></g>
+    <ellipse cx="338" cy="204" rx="58" ry="9" fill="#ff8ac6"/>
+    <path class="lit" d="M322 60h48l26 126H296z" fill="#ffe9a8" opacity=".28"/><path d="M330 34h32l12 28h-56z" fill="#ffd1ea"/><rect x="344" y="62" width="4" height="130" fill="#e3c06a"/>
+    <path d="M300 138q0-24 26-24t26 24v24h-52z" fill="#ff5fae"/><rect x="290" y="146" width="16" height="42" rx="8" fill="#ff86c4"/><rect x="346" y="146" width="16" height="42" rx="8" fill="#d63a8c"/><rect x="302" y="158" width="48" height="26" rx="6" fill="#ff9bd0"/><path d="M302 188v8M352 188v8" stroke="#7a4526" stroke-width="5"/>
+   </svg><span class="cap"><b>Library</b><span id="c-lib">Books</span></span></a>
+
+   <a class="rm" href="#newsstand" style="--c:#c4176f"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="400" height="220" fill="#ff8fc6"/><path d="M0 30h400M0 60h400M0 90h400M0 120h400M0 150h400M40 0v30M120 0v30M200 0v30M280 0v30M360 0v30M0 30M80 30v30M160 30v30M240 30v30M320 30v30M40 60v30M360 60v30M20 90v30M380 90v30M40 120v30M360 120v30M20 150v36M380 150v36" stroke="#ffb0d7" stroke-width="3"/>
+    <rect y="186" width="400" height="34" fill="#f7e6ff"/><g fill="#c4176f"><path d="M0 186h40l-12 17H0zM80 186h40l-6 17H68zM160 186h40v17h-46zM240 186h40l6 17h-46zM320 186h40l12 17h-46zM28 203h40l-10 17H14zM114 203h40l-4 17h-46zM200 203h40l4 17h-44zM286 203h40l10 17h-46zM372 203h28v17h-14z"/></g>
+    <rect x="58" y="62" width="284" height="130" fill="#0f6b63"/><rect x="70" y="72" width="260" height="78" fill="#083f3b"/><g id="newsmags"></g>
+    <rect x="52" y="150" width="296" height="12" fill="#ffd84a"/><rect x="58" y="162" width="284" height="14" fill="#083f3b"/><text id="tk" x="66" y="173" font-family="Chakra Petch,sans-serif" font-weight="600" font-size="11" fill="#ffd84a">LATEST HEADLINES</text>
+    <g><path d="M44 34h312l14 30H30z" fill="#fff"/><g fill="#16897f"><path d="M44 34h39l-10 30H30zM122 34h39l-5 30h-43zM200 34h39l5 30h-44zM278 34h39l10 30h-43z"/></g><path d="M30 64h43a21 12 0 0 1-43 0zM113 64h43a21 12 0 0 1-43 0zM200 64h44a22 12 0 0 1-44 0zM284 64h43a21 12 0 0 1-43 0z" fill="#16897f"/><path d="M73 64h40a20 12 0 0 1-40 0zM156 64h44a22 12 0 0 1-44 0zM244 64h40a20 12 0 0 1-40 0zM327 64h43a21 12 0 0 1-43 0z" fill="#fff"/></g>
+    <rect x="118" y="6" width="164" height="34" rx="6" fill="#26104a"/><text class="flk" x="200" y="32" text-anchor="middle" font-family="Monoton,sans-serif" font-size="25" fill="#ffd1ea">NEWS</text>
+    <g><rect x="14" y="160" width="36" height="34" fill="#f1ece1"/><path d="M14 166h36M14 172h36M14 178h36M14 184h36M14 190h36" stroke="#b9ad98" stroke-width="2"/><path d="M30 160v34" stroke="#c4176f" stroke-width="3"/></g>
+   </svg><span class="cap"><b>Newsstand</b><span id="c-news">Articles</span></span></a>
+
+   <a class="rm" href="#theater" style="--c:#8b0f3f"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="400" height="220" fill="#5c0a2c"/><rect x="62" y="20" width="276" height="126" fill="#fff6e6"/><path class="lit" d="M62 20h276v126H62z" fill="#ffd84a" opacity=".18"/>
+    <text x="200" y="74" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-size="13" fill="#8b0f3f">Now showing</text><text id="mq" x="200" y="102" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="19" fill="#3a0720">YOUR 2027 PICTURES</text>
+    <g class="cur l"><rect x="0" y="0" width="86" height="160" fill="#d3204f"/><path d="M14 0v160M42 0v160M70 0v160" stroke="#a3123a" stroke-width="10"/><path d="M28 0v160M56 0v160" stroke="#ee4a74" stroke-width="5"/></g>
+    <g class="cur r"><rect x="314" y="0" width="86" height="160" fill="#d3204f"/><path d="M330 0v160M358 0v160M386 0v160" stroke="#a3123a" stroke-width="10"/><path d="M344 0v160M372 0v160" stroke="#ee4a74" stroke-width="5"/></g>
+    <path d="M0 0h400v18a33 18 0 0 1-66 0 33 18 0 0 1-67 0 33 18 0 0 1-67 0 33 18 0 0 1-67 0 33 18 0 0 1-67 0 33 18 0 0 1-66 0z" fill="#b5163f"/><g id="bulbs" fill="#ffe08a"></g>
+    <rect y="156" width="400" height="10" fill="#e3a94a"/><rect y="166" width="400" height="54" fill="#3a0720"/>
+    <g fill="#ff6f9c"><path d="M22 220v-26q0-16 20-16t20 16v26zM82 220v-26q0-16 20-16t20 16v26zM142 220v-26q0-16 20-16t20 16v26zM218 220v-26q0-16 20-16t20 16v26zM278 220v-26q0-16 20-16t20 16v26zM338 220v-26q0-16 20-16t20 16v26z"/></g>
+   </svg><span class="cap"><b>Bijou theater</b><span id="c-thr">Films and videos</span></span></a>
+
+   <a class="rm" href="#listening" style="--c:#b8450f"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="400" height="220" fill="#ffd9a0"/><g fill="none" stroke-width="16"><path d="M0 144h70q40 0 40-40V0" stroke="#e4572e"/><path d="M0 128h64q30 0 30-30V0" stroke="#f59332"/><path d="M0 112h58q20 0 20-20V0" stroke="#ff5fae"/></g>
+    <rect y="186" width="400" height="34" fill="#a2542a"/><ellipse cx="210" cy="205" rx="150" ry="11" fill="#ff8a5c"/>
+    <g fill="none" stroke="#7a2f10" stroke-width="7" stroke-linecap="round"><path d="M318 62V48a26 26 0 0 1 52 0v14"/></g><rect x="308" y="54" width="18" height="32" rx="8" fill="#ff3ea5"/><rect x="362" y="54" width="18" height="32" rx="8" fill="#ff3ea5"/>
+    <rect x="132" y="130" width="184" height="56" rx="5" fill="#7a3d1c"/><path d="M224 136v44M138 158h80M230 158h80" stroke="#542610" stroke-width="3"/><path d="M146 186v14M302 186v14" stroke="#542610" stroke-width="7"/>
+    <path d="M150 58h148l-8 60H158z" fill="#fff" opacity=".35"/><rect x="146" y="112" width="156" height="20" rx="4" fill="#54210c"/>
+    <g class="rec"><circle cx="212" cy="72" r="40" fill="#1d1020"/><g fill="none" stroke="#4d3752" stroke-width="1.5"><circle cx="212" cy="72" r="33"/><circle cx="212" cy="72" r="26"/></g><path d="M212 32a40 40 0 0 1 28 12l-16 16a17 17 0 0 0-12-5z" fill="#fff" opacity=".16"/><circle cx="212" cy="72" r="15" fill="#ff3ea5"/><circle cx="212" cy="64" r="2.5" fill="#fff"/><circle cx="212" cy="72" r="2.5" fill="#fff"/></g>
+    <path d="M284 110V52l-38 26" fill="none" stroke="#8d7f98" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="284" cy="52" r="6" fill="#54210c"/>
+    <rect x="334" y="106" width="50" height="86" rx="5" fill="#54210c"/><circle cx="359" cy="130" r="11" fill="#f59332"/><circle cx="359" cy="164" r="17" fill="#f59332"/><circle cx="359" cy="164" r="7" fill="#54210c"/>
+    <path d="M44 190l6-34h28l6 34z" fill="#ff5fae"/><path d="M64 158q-34-14-30-48 26 8 30 48zM64 158q-4-44 16-62 14 34-16 62zM64 158q14-34 42-32-6 30-42 32z" fill="#16897f"/>
+   </svg><span class="cap"><b>Listening room</b><span id="c-pod">Podcasts</span></span></a>
+
+   <a class="rm" href="#schoolhouse" style="--c:#0b6f70"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="400" height="220" fill="#8fe6e0"/><rect y="130" width="400" height="56" fill="#4cc3bd"/><rect y="126" width="400" height="6" fill="#fff"/><rect y="186" width="400" height="34" fill="#f0c48a"/><path d="M0 203h400" stroke="#d6a263" stroke-width="2"/>
+    <rect x="92" y="18" width="216" height="104" rx="4" fill="#9a5a34"/><rect x="101" y="27" width="198" height="86" fill="#14403a"/>
+    <text id="sch-n" x="200" y="76" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="38" fill="#f4fffb">Class of 2027</text><path d="M136 90q64 9 128 0" fill="none" stroke="#ff9bd0" stroke-width="3" stroke-linecap="round"/><rect x="230" y="110" width="30" height="6" rx="2" fill="#fff"/>
+    <circle cx="46" cy="48" r="24" fill="#fff"/><circle cx="46" cy="48" r="24" fill="none" stroke="#ff3ea5" stroke-width="6"/><path d="M46 34v14l10 7" fill="none" stroke="#26104a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M336 26l48 12-48 14z" fill="#ff3ea5"/><path d="M336 22v60" stroke="#fff" stroke-width="4"/>
+    <rect x="118" y="146" width="164" height="12" rx="3" fill="#b06a3a"/><rect x="128" y="158" width="144" height="38" fill="#8a4d26"/><rect x="184" y="166" width="32" height="14" rx="2" fill="#b06a3a"/>
+    <path d="M150 146c-14 0-15-22 0-20 15-2 14 20 0 20z" fill="#e6261f"/><path d="M150 127q1-7 7-8" fill="none" stroke="#14403a" stroke-width="3"/>
+    <g><rect x="196" y="138" width="44" height="8" fill="#ff5fae"/><rect x="200" y="130" width="38" height="8" fill="#ffd84a"/><rect x="198" y="122" width="40" height="8" fill="#7c3aed"/></g>
+   </svg><span class="cap"><b>Schoolhouse</b><span id="c-sch">Nothing due</span></span></a>
+
+   <a class="rm" href="#techo" style="--c:#4a2bb0"><svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="400" height="220" fill="#f3e6ff"/><path d="M0 22h400M0 44h400M0 66h400M0 88h400M0 110h400M0 132h400M22 0v148M44 0v148M66 0v148M88 0v148M110 0v148M132 0v148M154 0v148M176 0v148M198 0v148M220 0v148M242 0v148M264 0v148M286 0v148M308 0v148M330 0v148M352 0v148M374 0v148M396 0v148" stroke="#e0c8fb" stroke-width="1.5"/>
+    <rect y="148" width="400" height="72" fill="#ff8fc6"/><rect y="148" width="400" height="8" fill="#ffc4e2"/>
+    <g transform="translate(200 0)"><path d="M-122 196L-104 40q54-14 104 2 50-16 104-2l18 156q-62-14-122 2-60-16-122-2z" fill="#4a2bb0"/><path d="M-112 188L-96 44q50-12 96 2v146q-54-14-112-4z" fill="#fff"/><path d="M112 188L96 44Q46 32 0 46v146q54-14 112-4z" fill="#fdf7ff"/><path d="M0 46v146" stroke="#d9c4f5" stroke-width="4"/>
+     <text id="tp-m" x="-54" y="76" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="17" fill="#c4176f">Jan</text><text id="tp-d" x="-54" y="140" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="66" fill="#26104a">1</text>
+     <path d="M14 70h74M14 86h76M14 102h78M14 118h80M14 134h81M14 150h82M14 166h84" stroke="#cdb2f0" stroke-width="2"/><path d="M18 82q10-9 20 0t20 0M18 98q12-9 24 0t22 0 18 0" fill="none" stroke="#7c3aed" stroke-width="2.5"/><rect x="50" y="122" width="38" height="32" fill="#8fe6e0" transform="rotate(5 69 138)"/><rect x="54" y="116" width="28" height="9" fill="#ff3ea5" opacity=".8" transform="rotate(5 69 121)"/></g>
+    <path d="M346 206l22-98 12 3-22 98-9 8z" fill="#7c3aed"/><path d="M346 206l12 3-9 8z" fill="#26104a"/>
+    <path d="M22 146h44v42q0 10-10 10H32q-10 0-10-10z" fill="#fff"/><path d="M22 156q-16 0-14 14 2 12 16 10" fill="none" stroke="#fff" stroke-width="6"/><path d="M44 184c-12-8-14-12-14-17a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-2 9-14 17z" fill="#ff3ea5"/>
+   </svg><span class="cap"><b>Techo desk</b><span id="c-tec">Today’s page</span></span></a>
+  </div>
+ </div>
  </div>
  <div class="band"><div class="wrap" id="home-grid">
   <div class="card">
@@ -1044,22 +1035,7 @@ const BADGES=[['FC','First chapter','Finish a book',c=>c.book>=1],['BW','Bookwor
  ['TK','Techo keeper','Photograph 28 daily pages',c=>c.pages+c.photos*7>=28],['PM','Polymath','Log every kind',c=>c.book&&c.article&&c.film&&c.video&&c.note],
  ['A+','Sharp','Complete your first review',c=>c.reviewed>=1],['RC','Recall','10 items passed their 1-month review',c=>c.month>=10],['AS','Archivist of Self','25 items passed their 3-month review',c=>c.quarter>=25]];
 
-/* ---------- city skyline (drawn once) ---------- */
-{
- let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- const tower=(x,w,h,fill,win)=>{let s=`<rect x="${x|0}" y="${(400-h)|0}" width="${w|0}" height="${h|0}" fill="${fill}"/>`;
-  for(let y=400-h+12;y<392;y+=14)for(let xx=x+6;xx<x+w-6;xx+=12)if(rnd()<.32)s+=`<rect x="${xx|0}" y="${y|0}" width="5" height="6" fill="${win}" opacity="${(.3+rnd()*.6).toFixed(2)}"/>`;
-  return s};
- let f='';for(let x=-20;x<1220;x+=60+rnd()*40)f+=tower(x,50+rnd()*50,180+rnd()*170,'#1a0d33','#c084fc');
- let m='';for(let x=-30;x<1230;x+=90+rnd()*70){const w=70+rnd()*60,h=130+rnd()*160;m+=tower(x,w,h,'#120926','#ff8fd0');if(rnd()<.5)m+=`<rect x="${x|0}" y="${(400-h)|0}" width="${w|0}" height="2" fill="#a855f7"/>`}
- m+=`<rect x="600" y="70" width="150" height="64" rx="4" fill="url(#holo)" opacity=".85"/><text x="675" y="100" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-weight="700" font-size="18" fill="#fff">CONSUME</text><text x="675" y="122" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-size="13" letter-spacing="6" fill="#fff">2027</text><rect x="672" y="134" width="6" height="40" fill="#120926"/>`;
- for(let x=1250;x<1780;x+=60+rnd()*40)f+=tower(x,50+rnd()*50,180+rnd()*170,'#1a0d33','#c084fc');
- for(let x=1260;x<1780;x+=90+rnd()*70)m+=tower(x,70+rnd()*60,130+rnd()*160,'#120926','#ff8fd0');
- $('#far').innerHTML=f;$('#mid').innerHTML=m;
- $('#bulbs').innerHTML=Array.from({length:12},(_,i)=>`<circle cx="${812+i*30}" cy="256" r="4"${i%2?' class="flk"':''}/>`).join('');
- const city=$('#city');
- if(!RM)city.addEventListener('pointermove',e=>{const r=city.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;$('#far').setAttribute('transform',`translate(${(-x*14).toFixed(1)} 0)`);$('#mid').setAttribute('transform',`translate(${(-x*28).toFixed(1)} 0)`)});
-}
+$('#bulbs').innerHTML=Array.from({length:13},(_,i)=>`<circle cx="${8+i*32}" cy="7" r="3.5"${i%2?' class="flk"':''}/>`).join('');
 
 /* ---------- render ---------- */
 let route='',lastRoute=null;
@@ -1096,16 +1072,22 @@ function rHome(){
  const y=x=>x.filter(i=>done(i)&&String(i.date).startsWith('2027'));
  $('#c-lib').textContent=b.filter(done).length+' read · '+b.filter(i=>i.status==='reading').length+' open';
  $('#c-news').textContent=a.filter(done).length+' read · '+of('note').length+' memos';
- $('#c-thr').textContent=f.filter(done).length+' films · '+v.filter(done).length+' videos';
+ $('#c-thr').textContent=f.filter(done).length+(f.filter(done).length===1?' film · ':' films · ')+v.filter(done).length+(v.filter(done).length===1?' video':' videos');
  $('#c-pod').textContent=pd.filter(done).length+' heard · '+pd.filter(i=>!done(i)).length+' to play';
  const dn=dueItems().length,nx=all().filter(i=>done(i)&&i.srs?.due>today()).map(i=>i.srs.due).sort()[0];
  $('#c-sch').textContent=dn?dn+' due for review':'Nothing due';
  $('#due').classList.toggle('on',!!dn);$('#due-n').textContent=dn;$('#due-sub').textContent=dn?'Head to the Schoolhouse':nx?'Next one '+fmt(nx):'Finish something to start';
  const lastFilm=f.filter(done).sort(byDate)[0];
- $('#mq').textContent=(lastFilm?lastFilm.title:'Your 2027 pictures').toUpperCase().slice(0,24);
+ $('#mq').textContent=(lastFilm?lastFilm.title:'Your 2027 pictures').toUpperCase().slice(0,22);
  const lastArt=a.filter(done).sort(byDate)[0];$('#tk').textContent=(lastArt?lastArt.title:'Latest headlines').toUpperCase().slice(0,40);
- $('#libspines').innerHTML=b.filter(done).slice(0,36).map((x,i)=>{const col=i%3,row=Math.floor(i/3)%3,k=Math.floor(i/9);return `<rect x="${66+col*110+k*9}" y="${[234,288,339][row]}" width="7" height="28" fill="${colorOf(x)}"/>`}).join('');
- $('#newsmags').innerHTML=a.filter(done).slice(0,10).map((x,i)=>`<rect x="${508+i*23}" y="${306+(i%2)*6}" width="20" height="28" fill="${MAG[hash(x.title)%MAG.length]}"/>`).join('');
+ /* one slot per week of the year: blank spines fill with color as books are finished */
+ const shelf=b.filter(done).sort(byDate).reverse().slice(-52);
+ $('#libspines').innerHTML=Array.from({length:52},(_,n)=>{const x=shelf[n],h=22+(n*7)%11;return `<rect x="${42+(n%13)*17.3}" y="${[60,99,138,177][Math.floor(n/13)]-h}" width="14" height="${h}" rx="1.5" fill="${x?colorOf(x):'#6b3f2a'}"/>`}).join('');
+ const mags=a.filter(done).sort(byDate).slice(0,14);
+ $('#newsmags').innerHTML=Array.from({length:14},(_,n)=>{const x=mags[n];return `<rect x="${77+(n%7)*36}" y="${n<7?80:117}" width="29" height="${n<7?33:30}" fill="${x?MAG[hash(x.title)%MAG.length]:'#125a54'}"/>${x?`<rect x="${80+(n%7)*36}" y="${n<7?84:121}" width="23" height="5" fill="#fff"/>`:''}`}).join('');
+ $('#sch-n').textContent=dn?dn+' due today':'Class of 2027';
+ $('#tp-m').textContent=MONTHS[now.getMonth()].slice(0,3);$('#tp-d').textContent=now.getDate();
+ const tn=dayItems(today()).length;$('#c-tec').textContent=photoSrc(S.days[today()])?'Today’s page is in':tn?tn+' to copy today':'Today’s page';
  $('#year').innerHTML=[[y(b).length,'books finished'],[y(a).length,'articles read'],[y(f).length,'films watched'],[y(v).length,'videos watched'],[y(pd).length,'podcasts heard'],[y(b).reduce((n,i)=>n+(+i.pages||0),0).toLocaleString(),'pages read']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
  rGoals(y(b).length,y(b).reduce((n,i)=>n+(+i.pages||0),0));
  $('#badges').innerHTML=BADGES.map(([ic,n,d,t])=>`<div class="bdg${t(c)?' on':''}" title="${d}"><i>${ic}</i>${n}</div>`).join('');
